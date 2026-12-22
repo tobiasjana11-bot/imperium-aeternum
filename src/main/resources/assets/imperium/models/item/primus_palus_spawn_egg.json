@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imperium:item/primus_palus_spawn_egg"
+  }
+}

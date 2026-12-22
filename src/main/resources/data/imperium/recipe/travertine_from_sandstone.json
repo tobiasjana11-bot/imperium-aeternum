@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SC",
+    "CS"
+  ],
+  "key": {
+    "S": "minecraft:sandstone",
+    "C": "minecraft:calcite"
+  },
+  "result": {
+    "id": "imperium:travertine",
+    "count": 4
+  }
+}

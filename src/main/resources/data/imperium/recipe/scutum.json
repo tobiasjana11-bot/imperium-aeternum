@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RGR",
+    "RSR",
+    "RGR"
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:shield"
+  },
+  "result": {
+    "id": "imperium:scutum",
+    "count": 1
+  }
+}

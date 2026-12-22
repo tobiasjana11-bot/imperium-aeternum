@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IPI",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "imperium:edict_bronze"
+  },
+  "result": {
+    "id": "imperium:edict_silver",
+    "count": 1
+  }
+}

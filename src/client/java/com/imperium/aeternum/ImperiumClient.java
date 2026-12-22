@@ -1,0 +1,79 @@
+package com.imperium.aeternum;
+
+import com.imperium.aeternum.client.gui.CursusHonorumScreen;
+import com.imperium.aeternum.client.render.FactionWarriorRenderer;
+import com.imperium.aeternum.client.render.PrimusPalusRenderer;
+import com.imperium.aeternum.client.render.WarElephantRenderer;
+import com.imperium.aeternum.network.ImperiumNetworking;
+import com.imperium.aeternum.registry.ModEntities;
+import com.imperium.aeternum.talent.CursusHonorumData;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.HashSet;
+
+public class ImperiumClient implements ClientModInitializer {
+    private static KeyBinding openTalentKey;
+    private static final CursusHonorumData CLIENT_DATA = new CursusHonorumData();
+
+    @Override
+    public void onInitializeClient() {
+        // 3D GeckoLib Boss Renderers
+        EntityRendererRegistry.register(ModEntities.WAR_ELEPHANT, WarElephantRenderer::new);
+        EntityRendererRegistry.register(ModEntities.PRIMUS_PALUS, PrimusPalusRenderer::new);
+
+        // 14 Faction Warrior & Arena Entity Renderers
+        EntityRendererRegistry.register(ModEntities.ROMAN_LEGIONARY, ctx -> new FactionWarriorRenderer(ctx, "roman_legionary"));
+        EntityRendererRegistry.register(ModEntities.ROMAN_CENTURION, ctx -> new FactionWarriorRenderer(ctx, "roman_centurion"));
+        EntityRendererRegistry.register(ModEntities.GLADIATOR, ctx -> new FactionWarriorRenderer(ctx, "gladiator"));
+        EntityRendererRegistry.register(ModEntities.PUNIC_SPEARMAN, ctx -> new FactionWarriorRenderer(ctx, "punic_spearman"));
+        EntityRendererRegistry.register(ModEntities.GERMANIC_BERSERKER, ctx -> new FactionWarriorRenderer(ctx, "germanic_berserker"));
+        EntityRendererRegistry.register(ModEntities.CELTIC_WARRIOR, ctx -> new FactionWarriorRenderer(ctx, "celtic_warrior"));
+        EntityRendererRegistry.register(ModEntities.CELTIC_DRUID, ctx -> new FactionWarriorRenderer(ctx, "celtic_druid"));
+        EntityRendererRegistry.register(ModEntities.PARTHIAN_CATAPHRACT, ctx -> new FactionWarriorRenderer(ctx, "parthian_cataphract"));
+        EntityRendererRegistry.register(ModEntities.EGYPTIAN_GUARDIAN, ctx -> new FactionWarriorRenderer(ctx, "egyptian_guardian"));
+        EntityRendererRegistry.register(ModEntities.GREEK_HOPLITE, ctx -> new FactionWarriorRenderer(ctx, "greek_hoplite"));
+        EntityRendererRegistry.register(ModEntities.DACIAN_FALXMAN, ctx -> new FactionWarriorRenderer(ctx, "dacian_falxman"));
+        EntityRendererRegistry.register(ModEntities.REBEL_LEGIONARY, ctx -> new FactionWarriorRenderer(ctx, "rebel_legionary"));
+        EntityRendererRegistry.register(ModEntities.NUMIDIAN_SKIRMISHER, ctx -> new FactionWarriorRenderer(ctx, "numidian_skirmisher"));
+        EntityRendererRegistry.register(ModEntities.ARENA_LION, ctx -> new FactionWarriorRenderer(ctx, "arena_lion"));
+
+        // Keybind [K] to open Cursus Honorum Talent Tree
+        openTalentKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.imperium.cursus_honorum",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_K,
+                "key.categories.imperium"
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openTalentKey.wasPressed()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(new ImperiumNetworking.RequestSyncPayload(true));
+                }
+            }
+        });
+
+        ClientPlayNetworking.registerGlobalReceiver(ImperiumNetworking.SyncTalentPayload.ID, (payload, context) ->
+                context.client().execute(() -> {
+                    CLIENT_DATA.setGloria(payload.gloria());
+                    CLIENT_DATA.setSpentPoints(payload.spentPoints());
+                    CLIENT_DATA.loadUnlocked(new HashSet<>(payload.unlocked()));
+                    MinecraftClient mc = context.client();
+                    if (payload.openGui()) {
+                        mc.setScreen(new CursusHonorumScreen(CLIENT_DATA));
+                    } else if (mc.currentScreen instanceof CursusHonorumScreen screen) {
+                        screen.updateData(CLIENT_DATA);
+                    }
+                }));
+
+        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM — Client renderers (GeckoLib 4 + 10 Factions) & Cursus Honorum GUI registered!");
+    }
+}

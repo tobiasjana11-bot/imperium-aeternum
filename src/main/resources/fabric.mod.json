@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "imperium",
+  "version": "${version}",
+  "name": "IMPERIUM: AETERNUM",
+  "description": "AAA Ancient Rome expansion for Minecraft 1.21.4 (Fabric): 10 historical factions, 11 biomes in a dedicated Antiquity dimension, procedural Amphitheater wave boss arenas, 3D GeckoLib War Elephant & bosses, Cursus Honorum talent tree, Roman cuisine, and ancient villagers.",
+  "authors": [
+    "Imperium Studio"
+  ],
+  "contact": {
+    "homepage": "https://github.com/tobiasjana11-bot/imperium-aeternum",
+    "sources": "https://github.com/tobiasjana11-bot/imperium-aeternum"
+  },
+  "license": "MIT",
+  "icon": "assets/imperium/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.imperium.aeternum.ImperiumMod"
+    ],
+    "client": [
+      "com.imperium.aeternum.ImperiumClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.8.0"
+  }
+}

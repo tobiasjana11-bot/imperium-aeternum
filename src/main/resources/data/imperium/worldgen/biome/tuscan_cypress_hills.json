@@ -1,0 +1,78 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.45,
+  "effects": {
+    "sky_color": 8042751,
+    "fog_color": 14872319,
+    "water_color": 3051736,
+    "water_fog_color": 1325148,
+    "grass_color": 8103496,
+    "foliage_color": 5143096
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "imperium:roman_legionary",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "imperium:gladiator",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "creature": [
+      {
+        "type": "minecraft:sheep",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:horse",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_copper",
+      "minecraft:ore_diamond"
+    ],
+    [],
+    [],
+    [
+      "minecraft:trees_plains",
+      "minecraft:patch_grass_plain"
+    ]
+  ]
+}

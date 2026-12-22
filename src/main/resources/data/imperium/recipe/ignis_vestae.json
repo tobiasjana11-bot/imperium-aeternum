@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "BFB",
+    " S "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "B": "minecraft:blaze_powder",
+    "F": "minecraft:flint_and_steel",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "imperium:ignis_vestae",
+    "count": 1
+  }
+}

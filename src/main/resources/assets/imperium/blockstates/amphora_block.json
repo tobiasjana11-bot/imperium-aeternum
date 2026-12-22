@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "imperium:block/amphora_block"
+    }
+  }
+}

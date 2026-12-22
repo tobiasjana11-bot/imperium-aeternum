@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "imperium:lorica_musculata"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "imperium:lorica_musculata"
+      }
+    ]
+  }
+}

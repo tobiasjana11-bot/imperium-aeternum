@@ -1,0 +1,168 @@
+{
+  "type": "imperium:antiquitas",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "imperium:latium_plains",
+          "parameters": {
+            "temperature": -0.9,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:tuscan_cypress_hills",
+          "parameters": {
+            "temperature": -0.75,
+            "humidity": 0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:vesuvius_basalt_peaks",
+          "parameters": {
+            "temperature": -0.6,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:punic_dunes",
+          "parameters": {
+            "temperature": -0.45,
+            "humidity": 0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:mare_nostrum",
+          "parameters": {
+            "temperature": -0.3,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:teutoburg_forest",
+          "parameters": {
+            "temperature": -0.15,
+            "humidity": 0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:celtic_highlands",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:parthian_steppe",
+          "parameters": {
+            "temperature": 0.15,
+            "humidity": 0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:nile_delta",
+          "parameters": {
+            "temperature": 0.3,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:aegean_coast",
+          "parameters": {
+            "temperature": 0.45,
+            "humidity": 0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:dacian_peaks",
+          "parameters": {
+            "temperature": 0.6,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:rubicon_battlefield",
+          "parameters": {
+            "temperature": 0.75,
+            "humidity": 0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "imperium:numidian_savanna",
+          "parameters": {
+            "temperature": 0.9,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

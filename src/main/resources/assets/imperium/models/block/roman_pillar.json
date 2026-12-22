@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "imperium:block/roman_pillar_top",
+    "side": "imperium:block/roman_pillar"
+  }
+}

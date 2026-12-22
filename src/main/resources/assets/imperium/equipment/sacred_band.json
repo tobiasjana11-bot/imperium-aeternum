@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "imperium:sacred_band"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "imperium:sacred_band"
+      }
+    ]
+  }
+}

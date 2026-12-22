@@ -1,0 +1,85 @@
+package com.imperium.aeternum.network;
+
+import com.imperium.aeternum.ImperiumMod;
+import com.imperium.aeternum.talent.CursusHonorumData;
+import com.imperium.aeternum.talent.TalentManager;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.network.packet.CustomPayload;
+import net.minecraft.server.network.ServerPlayerEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 1.21.4 CustomPayload networking for multiplayer-safe Cursus Honorum talent syncing & unlocking.
+ */
+public final class ImperiumNetworking {
+
+    public record SyncTalentPayload(int gloria, int spentPoints, List<String> unlocked, boolean openGui) implements CustomPayload {
+        public static final Id<SyncTalentPayload> ID = new Id<>(ImperiumMod.id("sync_talent"));
+        public static final PacketCodec<RegistryByteBuf, SyncTalentPayload> CODEC = PacketCodec.tuple(
+                PacketCodecs.VAR_INT, SyncTalentPayload::gloria,
+                PacketCodecs.VAR_INT, SyncTalentPayload::spentPoints,
+                PacketCodecs.STRING.collect(PacketCodecs.toList()), SyncTalentPayload::unlocked,
+                PacketCodecs.BOOLEAN, SyncTalentPayload::openGui,
+                SyncTalentPayload::new
+        );
+
+        @Override
+        public Id<? extends CustomPayload> getId() {
+            return ID;
+        }
+    }
+
+    public record UnlockTalentPayload(String talentId) implements CustomPayload {
+        public static final Id<UnlockTalentPayload> ID = new Id<>(ImperiumMod.id("unlock_talent"));
+        public static final PacketCodec<RegistryByteBuf, UnlockTalentPayload> CODEC = PacketCodec.tuple(
+                PacketCodecs.STRING, UnlockTalentPayload::talentId,
+                UnlockTalentPayload::new
+        );
+
+        @Override
+        public Id<? extends CustomPayload> getId() {
+            return ID;
+        }
+    }
+
+    public record RequestSyncPayload(boolean openGui) implements CustomPayload {
+        public static final Id<RequestSyncPayload> ID = new Id<>(ImperiumMod.id("request_sync"));
+        public static final PacketCodec<RegistryByteBuf, RequestSyncPayload> CODEC = PacketCodec.tuple(
+                PacketCodecs.BOOLEAN, RequestSyncPayload::openGui,
+                RequestSyncPayload::new
+        );
+
+        @Override
+        public Id<? extends CustomPayload> getId() {
+            return ID;
+        }
+    }
+
+    public static void registerPayloads() {
+        PayloadTypeRegistry.playS2C().register(SyncTalentPayload.ID, SyncTalentPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(UnlockTalentPayload.ID, UnlockTalentPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(RequestSyncPayload.ID, RequestSyncPayload.CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(UnlockTalentPayload.ID, (payload, context) ->
+                context.server().execute(() -> TalentManager.tryUnlock(context.player(), payload.talentId())));
+
+        ServerPlayNetworking.registerGlobalReceiver(RequestSyncPayload.ID, (payload, context) ->
+                context.server().execute(() -> syncTalentData(context.player(), payload.openGui())));
+    }
+
+    public static void syncTalentData(ServerPlayerEntity player, boolean openGui) {
+        CursusHonorumData data = TalentManager.get(player);
+        ServerPlayNetworking.send(player, new SyncTalentPayload(
+                data.getGloria(),
+                data.getSpentPoints(),
+                new ArrayList<>(data.getUnlockedTalents()),
+                openGui
+        ));
+    }
+}
