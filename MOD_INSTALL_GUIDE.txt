@@ -1,0 +1,45 @@
+================================================================================
+  🏛️ IMPERIUM: AETERNUM v1.0.0 — Minecraft Java Edition 1.21.4 (Fabric)
+================================================================================
+
+1. INSTALLATION (3 Schritte)
+----------------------------
+  1) Installiere den Fabric Loader (>= 0.16.0) für Minecraft 1.21.4.
+  2) Lege diese 3 .jar-Dateien in deinen Ordner `.minecraft/mods/`:
+     - imperium-aeternum-1.0.0+1.21.4.jar   (diese Datei!)
+     - Fabric API für 1.21.4                (https://modrinth.com/mod/fabric-api)
+     - GeckoLib 4.8.5 für 1.21.4 Fabric     (https://modrinth.com/mod/geckolib)
+  3) Starte Minecraft 1.21.4 (Fabric) — fertig!
+
+2. SOFORT LOSLEGEN IM SPIEL
+---------------------------
+  - Beim ersten Betreten erhältst du automatisch den "Codex Imperii".
+  - Talentbaum öffnen: Taste [K] drücken (oder Rechtsklick auf "Tabula Honorum").
+  - Antike Welt (13 Biome & 10 Fraktionen) betreten:
+      * Rechtsklick mit "Ignis Vestae" auf Travertin → baut & entzündet das Triumphbogen-Portal!
+      * Oder Schleichen + Rechtsklick mit "Ignis Vestae" für Direkt-Reise.
+      * Oder Befehl: /imperium dimension
+  - Monumentales Amphitheater & 5-Wellen-Bossarena:
+      * Platziere "Ara Arenae" → Schleichen + Rechtsklick mit leerer Hand baut das Kolosseum!
+      * Rechtsklick mit Bronze-, Silber- oder Gold-Gladiatoren-Edikt startet 5 eskalierende Wellen
+        (Welle 5 Boss: Maximus, Primus Palus — bzw. im Gold-Edikt: Hannibals 3D-Kriegselefant!).
+      * Oder Befehl: /imperium arena
+  - Weitere Befehle:
+      * /imperium gloria 500   (Gloria-XP & Talentpunkte testen)
+      * /imperium rank         (Aktuellen Cursus-Honorum-Rang anzeigen)
+      * /imperium factions     (Übersicht aller 10 Fraktionen)
+
+3. DIE 10 FRAKTIONEN & 13 BIOME
+-------------------------------
+  1. SPQR (Römisches Reich)            -> Latium-Ebenen, Toskanische Zypressenhügel, Vesuv-Basaltgipfel
+  2. Karthago (Punisches Reich)        -> Punische Küstendünen, Mare Nostrum (inkl. 3D-Kriegselefant!)
+  3. Germania Magna                    -> Teutoburger Urwald (Berserker)
+  4. Gallia & Kelten                   -> Keltisches Hochland (Krieger & Druiden)
+  5. Parther & Sassaniden (Ost-Reich)  -> Parthische Steppen (Schwere Kataphrakte)
+  6. Ptolemäisches Ägypten             -> Nildelta-Oase (Khopesh-Wächter)
+  7. Hellas / Magna Graecia            -> Ägäische Kalksteinküste (Griechische Hopliten)
+  8. Dacia (Daker)                     -> Karpatische Daker-Gipfel (Falx-Krieger)
+  9. Römische Bürgerkriegs-Rebellen    -> Rubikon-Schlachtfeld (kämpfen gegen SPQR & Spieler!)
+ 10. Numidien                          -> Numidische Savanne (Speerwerfer & Arena-Löwen)
+
+AVE IMPERATOR! Viel Spaß beim Spielen!
