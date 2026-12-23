@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMPERIUM: AETERNUM — AAA Antikes-Rom-Mod für Minecraft 1.21.4 (Fabric)</title>
+  <meta name="description" content="Die ultimative Antikes-Rom-Mod für Minecraft 1.21.4 (Fabric + GeckoLib 4): 10 historische Fraktionen, 13 Biome, Amphitheater-Bossarenen, 3D-Kriegselefant & Cursus-Honorum-Talentbaum.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' https://cdn.jsdelivr.net;">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/icon.png" alt="IMPERIUM: AETERNUM Icon" width="38" height="38">
+      <span class="brand-title">IMPERIUM: AETERNUM</span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#viewer-3d">3D-Modelle</a>
+      <a href="#factions">10 Fraktionen</a>
+      <a href="#arena">Amphitheater</a>
+      <a href="#talents">Talentsystem</a>
+      <a href="#codex">Waffen &amp; Küche</a>
+      <a href="#install">Installation</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum/raw/main/releases/imperium-aeternum-1.0.0%2B1.21.4.jar">⬇ .jar Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <img class="hero-bg" src="assets/hero.jpg" alt="Römischer Gladiator gegen Karthagischen Kriegselefanten im Kolosseum" fetchpriority="high" width="1600" height="900">
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="pill-row">
+        <span class="pill">🏛️ Minecraft 1.21.4</span>
+        <span class="pill">🧵 Fabric Loader</span>
+        <span class="pill">🦎 GeckoLib 4.8.5 (3D)</span>
+        <span class="pill">⚔️ v1.0.0 Release</span>
+      </div>
+      <h1>IMPERIUM: AETERNUM</h1>
+      <p class="hero-lead">
+        Tritt durch das <strong>Arcus-Temporis-Portal</strong> in das Antike Rom:
+        <strong>10 historische Fraktionen</strong>, <strong>13 handgefertigte Biome</strong>, monumentale
+        <strong>Amphitheater-Wellen-Bossarenen</strong>, animierte <strong>3D-Kriegselefanten</strong> und der interaktive
+        <strong>Cursus-Honorum-Talentbaum</strong>.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/tobiasjana11-bot/imperium-aeternum/raw/main/releases/imperium-aeternum-1.0.0%2B1.21.4.jar">⬇ Mod herunterladen (.jar · 472 KB)</a>
+        <a class="btn btn-crimson" href="https://drive.google.com/drive/folders/1zM3Wa9fzw6YNdbrzyPI-AI2HajasnDqr" target="_blank" rel="noopener noreferrer">☁️ Google Drive Paket</a>
+        <a class="btn btn-ghost" href="#viewer-3d">🧊 Live 3D-Modelle ansehen</a>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-card"><strong>10</strong><span>Historische Fraktionen</span></div>
+        <div class="stat-card"><strong>13</strong><span>Antike Biome</span></div>
+        <div class="stat-card"><strong>18</strong><span>Cursus-Honorum-Talente</span></div>
+        <div class="stat-card"><strong>517</strong><span>Geprüfte JAR-Entries</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE 3D GECKOLIB VIEWER -->
+  <section id="viewer-3d">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">3D-Modelling &amp; GeckoLib 4 Showcase</div>
+          <h2>Live-3D-Inspektor der echten Mod-Modelle</h2>
+          <p class="section-sub">Drehe und zoome unsere echten <code>.geo.json</code>-Blockbench-/GeckoLib-Dateien direkt im Browser – inklusive Skelett-Animationen und Wireframe-Modus.</p>
+        </div>
+      </div>
+      <div class="viewer-grid">
+        <div class="viewer-stage">
+          <canvas id="three-canvas" aria-label="Interaktiver 3D-Modell-Viewer"></canvas>
+          <div class="viewer-hud">
+            <span class="viewer-badge" id="viewer-meta">Lade 3D-Geometrie…</span>
+            <span class="viewer-badge">🖱️ Ziehen = Drehen · Scroll = Zoom</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="control-group">
+            <label>3D-Boss-Modell wählen</label>
+            <div class="btn-group">
+              <button type="button" class="chip active" data-model="war_elephant">🐘 Karthagischer Kriegselefant</button>
+              <button type="button" class="chip" data-model="primus_palus">⚔️ Maximus, Primus Palus</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>GeckoLib-Animation testen</label>
+            <div class="btn-group">
+              <button type="button" class="chip active" data-anim="idle">Idle</button>
+              <button type="button" class="chip" data-anim="walk">Walk</button>
+              <button type="button" class="chip" data-anim="attack">Attack</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Ansicht &amp; Steuerung (WCAG 2.2.2)</label>
+            <div class="btn-group">
+              <button type="button" class="chip" id="btn-wireframe">🕸 Wireframe</button>
+              <button type="button" class="chip" id="btn-autorotate">⏸ Pause Rotation</button>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:1.1rem 0;">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+            <strong>Echte Ingame-Dateien:</strong> Dieser Viewer lädt 1:1 die Dateien
+            <code>war_elephant.geo.json</code> (mit Howdah-Kampfturm, Stoßzähnen, Rüssel &amp; Bronze-Stirnpanzer) und
+            <code>primus_palus.geo.json</code> (Helmbusch, Umhang, goldener Gladius &amp; 3D-Scutum) aus der kompilierten Mod.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 FACTIONS & 13 BIOMES -->
+  <section id="factions">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Eigene Dimension · imperium:antiquitas</div>
+          <h2>10 Historische Fraktionen &amp; 13 Biome</h2>
+          <p class="section-sub">Jede Großmacht herrscht in ihrem eigenen maßgeschneiderten Biom – inklusive dynamischer Fraktionskämpfe zwischen SPQR, Karthago, Germanen, Kelten, Parthern und Bürgerkriegs-Rebellen.</p>
+        </div>
+        <div class="btn-group" role="group" aria-label="Fraktionen filtern">
+          <button type="button" class="chip active" data-region="all">Alle (10)</button>
+          <button type="button" class="chip" data-region="spqr">SPQR</button>
+          <button type="button" class="chip" data-region="med">Mittelmeer</button>
+          <button type="button" class="chip" data-region="north">Nordeuropa</button>
+          <button type="button" class="chip" data-region="east">Orient &amp; Afrika</button>
+          <button type="button" class="chip" data-region="civil">Bürgerkrieg</button>
+        </div>
+      </div>
+      <img class="media-banner" src="assets/factions.jpg" alt="Panorama der antiken Biome: Latium, Karthago, Nildelta, Teutoburger Wald und Vesuv" loading="lazy" width="1600" height="700">
+      <div class="cards-grid" id="factions-grid"></div>
+    </div>
+  </section>
+
+  <!-- AMPHITHEATER WAVE SIMULATOR -->
+  <section id="arena">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Prozedurales Kolosseum &amp; 5-Wellen-Bosskämpfe</div>
+          <h2>Amphitheater-Bossarenen (Ara Arenae)</h2>
+          <p class="section-sub">Errichte ein monumentales elliptisches Travertin-Kolosseum per Knopfdruck und wähle dein Gladiatoren-Edikt.</p>
+        </div>
+        <div class="btn-group" role="group" aria-label="Arena-Edikt wählen">
+          <button type="button" class="chip" data-tier="1">🥉 Bronze-Edikt</button>
+          <button type="button" class="chip" data-tier="2">🥈 Silber-Edikt</button>
+          <button type="button" class="chip active" data-tier="3">🥇 Gold-Edikt (Elefant)</button>
+        </div>
+      </div>
+      <div class="arena-layout">
+        <div>
+          <img class="media-banner" style="aspect-ratio:16/10; margin-bottom:0.8rem;" src="assets/colosseum.jpg" alt="Maximus Primus Palus im brennenden Kolosseum" loading="lazy" width="1200" height="750">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+            Unser prozeduraler Java-<code>AmphitheaterGenerator</code> umgeht das Minecraft-48×48-NBT-Limit und erschafft
+            jederzeit ein komplettes elliptisches Kolosseum mit Rängen, Bögen, Bronzeschalen, Arena-Sand und Triumph-Schatztruhe.
+          </p>
+        </div>
+        <div id="arena-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CURSUS HONORUM TALENT SIMULATOR -->
+  <section id="talents">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Interaktiver Browser-Simulator · Taste [K] im Spiel</div>
+          <h2>Cursus Honorum — Römisches Talentsystem</h2>
+          <p class="section-sub">Probiere den echten Talentbaum direkt hier aus: Schiebe den Gloria-XP-Regler, steige vom <em>Tiro</em> bis zum <em>Imperator Aeternus</em> auf und schalte Talente frei!</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-talents">↺ Zurücksetzen</button>
+      </div>
+
+      <div class="talent-topbar">
+        <div style="flex:1; min-width:240px;">
+          <label for="gloria-slider" style="display:block; font-size:0.86rem; margin-bottom:0.35rem;">
+            <strong>Gloria-XP simulieren:</strong> <span id="sim-gloria-val" style="color:var(--gold-bright);">800</span> XP · Rang: <strong id="sim-rank" style="color:var(--gold-bright);">Centurio</strong> · Freie Punkte: <strong id="sim-points" style="color:var(--success);">9</strong>
+          </label>
+          <input id="gloria-slider" type="range" min="0" max="4000" step="100" value="800" style="width:100%; accent-color:var(--gold);">
+        </div>
+        <div class="talent-stats">
+          <div class="t-stat">Leben: <strong id="stat-hp">+0 ♥</strong></div>
+          <div class="t-stat">Schaden: <strong id="stat-dmg">+0.0</strong></div>
+          <div class="t-stat">Rüstung: <strong id="stat-armor">+0</strong></div>
+          <div class="t-stat">Tempo: <strong id="stat-spd">+0%</strong></div>
+        </div>
+      </div>
+
+      <div class="talent-branches" id="talent-branches"></div>
+    </div>
+  </section>
+
+  <!-- ARMORY, CUISINE & VILLAGERS CODEX -->
+  <section id="codex">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Enzyklopädie · 102 Minecraft 1.21.4 Items</div>
+          <h2>Waffenkammer, Rüstungen, Römische Küche &amp; Villager</h2>
+        </div>
+        <div class="btn-group" role="tablist" aria-label="Kodex-Kategorien">
+          <button type="button" class="chip active" data-codex="weapons">⚔️ Waffen &amp; Schilde</button>
+          <button type="button" class="chip" data-codex="armor">🛡️ Rüstungen</button>
+          <button type="button" class="chip" data-codex="cuisine">🍷 Römische Küche</button>
+          <button type="button" class="chip" data-codex="villagers">🏛️ 5 Antike Villager</button>
+        </div>
+      </div>
+      <img class="media-banner" src="assets/armory.jpg" alt="Römische Waffenkammer und Marmorsaal mit Amphoren, Scutum-Schilden und Goldmünzen" loading="lazy" width="1600" height="700">
+      <div class="cards-grid" id="codex-grid"></div>
+    </div>
+  </section>
+
+  <!-- 30-SECOND INSTALL & DEVELOPER SPECS -->
+  <section id="install">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Besucher- &amp; Developer-Guide</div>
+          <h2>In 30 Sekunden spielbereit + Technik-Specs</h2>
+          <p class="section-sub">Kompiliert mit Java 21, Gradle 8.12.1 &amp; Fabric Loom 1.9.2 – verifiziert durch 100 % Asset-Checks &amp; JUnit-5-Tests.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="panel">
+          <div class="eyebrow">Schritt 1</div>
+          <h3>Fabric 1.21.4 installieren</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Installiere den offiziellen Fabric Loader (<code>&gt;= 0.16.0</code>) für <strong>Minecraft Java Edition 1.21.4</strong>.</p>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">Schritt 2</div>
+          <h3>3 .jar-Dateien in mods/</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            1. <a href="https://github.com/tobiasjana11-bot/imperium-aeternum/raw/main/releases/imperium-aeternum-1.0.0%2B1.21.4.jar">imperium-aeternum-1.0.0+1.21.4.jar</a><br>
+            2. <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer">Fabric API (1.21.4)</a><br>
+            3. <a href="https://modrinth.com/mod/geckolib" target="_blank" rel="noopener noreferrer">GeckoLib 4.8.5 (1.21.4 Fabric)</a>
+          </p>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">Schritt 3</div>
+          <h3>Losspielen &amp; Testen</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Beim ersten Join erhältst du den <strong>Codex Imperii</strong>. Drücke <strong>[K]</strong> für den Talentbaum oder nutze die Schnellbefehle unten!</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:0.85rem;">⚡ Ingame-Befehle (1-Klick-Kopie)</h3>
+        <div class="cmd-box"><code>/imperium dimension</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium dimension">Kopieren</button></div>
+        <div class="cmd-box"><code>/imperium arena</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium arena">Kopieren</button></div>
+        <div class="cmd-box"><code>/imperium gloria 500</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium gloria 500">Kopieren</button></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1.2rem;">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum" target="_blank" rel="noopener noreferrer">💻 GitHub Quellcode</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">🏷️ Release v1.0.0</a>
+          <a class="btn btn-ghost btn-sm" href="https://canva.link/v6gv8bs28llktdf" target="_blank" rel="noopener noreferrer">🎨 Canva Showcase-Poster</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-dialog">🛡️ Datenschutz &amp; Technik-Info</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>🏛️ <strong>IMPERIUM: AETERNUM</strong> · Minecraft 1.21.4 Fabric + GeckoLib 4 · MIT License</span>
+    <span>0 Cookies · 0 Tracker · Gebaut mit dem 8-Perspektiven-Rat</span>
+  </div>
+</footer>
+
+<dialog id="info-dialog" closedby="any" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h3 id="dialog-title" style="color:var(--gold-bright);">🛡️ Datenschutz, Sicherheit &amp; Technik</h3>
+    <p style="font-size:0.9rem; color:var(--text-muted);">
+      Diese Seite speichert <strong>keine Cookies</strong>, nutzt <strong>keine Tracking-Skripte</strong> und schützt Besucher mit einer strikten Content-Security-Policy (CSP).
+      Der 3D-Viewer lädt ausschließlich Three.js (jsDelivr CDN) und die lokalen <code>.geo.json</code>-Modelle dieser Mod.
+    </p>
+    <p style="font-size:0.85rem; color:var(--text-muted);">
+      Minecraft ist eine Marke von Mojang Synergies AB. IMPERIUM: AETERNUM ist ein unabhängiges Community-Projekt unter MIT-Lizenz.
+    </p>
+    <button type="submit" class="btn btn-primary btn-sm">Schließen</button>
+  </form>
+</dialog>
+
+<script src="app.js" defer></script>
+<script type="module" src="viewer3d.js"></script>
+</body>
+</html>
