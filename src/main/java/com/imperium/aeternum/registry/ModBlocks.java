@@ -49,11 +49,11 @@ public final class ModBlocks {
     public static final Block CULINA_PRESS = register("culina_press", Block::new,
             AbstractBlock.Settings.create().mapColor(MapColor.OAK_TAN).strength(2.5f, 6.0f).sounds(BlockSoundGroup.WOOD));
     public static final Block ROMAN_BRAZIER = register("roman_brazier", Block::new,
-            AbstractBlock.Settings.create().mapColor(MapColor.GOLD).strength(3.0f, 6.0f).luminance(s -> 15).sounds(BlockSoundGroup.METAL));
+            AbstractBlock.Settings.create().mapColor(MapColor.GOLD).strength(3.0f, 6.0f).luminance(s -> 15).nonOpaque().sounds(BlockSoundGroup.METAL));
     public static final Block AMPHORA_BLOCK = register("amphora_block", Block::new,
-            AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.2f, 4.0f).sounds(BlockSoundGroup.DECORATED_POT));
+            AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.2f, 4.0f).nonOpaque().sounds(BlockSoundGroup.DECORATED_POT));
     public static final Block ANTIQUITAS_PORTAL = register("antiquitas_portal", AntiquitasPortalBlock::new,
-            AbstractBlock.Settings.create().mapColor(MapColor.GOLD).noCollision().strength(-1.0f, 3600000.0f).luminance(s -> 14).sounds(BlockSoundGroup.GLASS));
+            AbstractBlock.Settings.create().mapColor(MapColor.GOLD).noCollision().nonOpaque().strength(-1.0f, 3600000.0f).luminance(s -> 14).sounds(BlockSoundGroup.GLASS));
 
     private static Block register(String name, Function<AbstractBlock.Settings, Block> factory, AbstractBlock.Settings settings) {
         RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, ImperiumMod.id(name));

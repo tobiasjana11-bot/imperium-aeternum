@@ -8,9 +8,10 @@
 
 1. Install **Fabric Loader** (`>= 0.16.0`) for **Minecraft 1.21.4**.
 2. Place these 3 `.jar` files into your `.minecraft/mods/` folder:
-   - **`imperium-aeternum-1.0.0+1.21.4.jar`** *(from GitHub Releases or Google Drive)*
+   - **`imperium-aeternum-1.1.0+1.21.4.jar`** *(32x HD + Native Iris LabPBR 1.3 — from GitHub Releases or Google Drive)*
    - **Fabric API (`1.21.4`)** — https://modrinth.com/mod/fabric-api
    - **GeckoLib 4 (`4.8.5` for 1.21.4 Fabric)** — https://modrinth.com/mod/geckolib
+   - *(Optional for Next-Gen Graphics)* **Sodium + Iris Shaders** with **Complementary / BSL / Bliss** (*enable Integrated PBR / LabPBR in shader options!*)
 3. Launch Minecraft 1.21.4! On first join you automatically receive the **Codex Imperii** guidebook.
 
 ---

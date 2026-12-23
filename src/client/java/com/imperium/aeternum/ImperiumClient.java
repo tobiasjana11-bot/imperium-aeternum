@@ -8,12 +8,15 @@ import com.imperium.aeternum.network.ImperiumNetworking;
 import com.imperium.aeternum.registry.ModEntities;
 import com.imperium.aeternum.talent.CursusHonorumData;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import com.imperium.aeternum.registry.ModBlocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
@@ -25,7 +28,12 @@ public class ImperiumClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // 3D GeckoLib Boss Renderers
+        // Iris Shader & Vanilla Render Layers for Translucent Portal & 3D Sculpted Blocks
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ANTIQUITAS_PORTAL, RenderLayer.getTranslucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ROMAN_BRAZIER, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.AMPHORA_BLOCK, RenderLayer.getCutout());
+
+        // 3D GeckoLib Boss Renderers (with Iris-compatible AutoGlowingGeoLayer!)
         EntityRendererRegistry.register(ModEntities.WAR_ELEPHANT, WarElephantRenderer::new);
         EntityRendererRegistry.register(ModEntities.PRIMUS_PALUS, PrimusPalusRenderer::new);
 
