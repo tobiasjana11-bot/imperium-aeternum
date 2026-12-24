@@ -1,0 +1,23 @@
+{
+  "parent": "imperium:root",
+  "display": {
+    "icon": {
+      "id": "imperium:gladius"
+    },
+    "title": "Veni, Vidi, Vici",
+    "description": "Schmiede oder erbeute einen Römischen Gladius.",
+    "frame": "task"
+  },
+  "criteria": {
+    "has_gladius": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "imperium:gladius"
+          }
+        ]
+      }
+    }
+  }
+}

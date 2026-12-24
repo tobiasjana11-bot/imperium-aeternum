@@ -1,10 +1,13 @@
 package com.imperium.aeternum;
 
+import com.imperium.aeternum.client.gui.CodexImperiiScreen;
 import com.imperium.aeternum.client.gui.CursusHonorumScreen;
+import com.imperium.aeternum.client.gui.ImperiumConfigScreen;
 import com.imperium.aeternum.client.render.FactionWarriorRenderer;
 import com.imperium.aeternum.client.render.PrimusPalusRenderer;
 import com.imperium.aeternum.client.render.WarElephantRenderer;
 import com.imperium.aeternum.network.ImperiumNetworking;
+import com.imperium.aeternum.registry.ModBlocks;
 import com.imperium.aeternum.registry.ModEntities;
 import com.imperium.aeternum.talent.CursusHonorumData;
 import net.fabricmc.api.ClientModInitializer;
@@ -13,7 +16,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import com.imperium.aeternum.registry.ModBlocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderLayer;
@@ -24,6 +26,7 @@ import java.util.HashSet;
 
 public class ImperiumClient implements ClientModInitializer {
     private static KeyBinding openTalentKey;
+    private static KeyBinding openConfigKey;
     private static final CursusHonorumData CLIENT_DATA = new CursusHonorumData();
 
     @Override
@@ -53,18 +56,21 @@ public class ImperiumClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.NUMIDIAN_SKIRMISHER, ctx -> new FactionWarriorRenderer(ctx, "numidian_skirmisher"));
         EntityRendererRegistry.register(ModEntities.ARENA_LION, ctx -> new FactionWarriorRenderer(ctx, "arena_lion"));
 
-        // Keybind [K] to open Cursus Honorum Talent Tree
+        // Keybind [K] -> Cursus Honorum Talent Tree; [O] -> Imperium Settings GUI
         openTalentKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.imperium.cursus_honorum",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_K,
-                "key.categories.imperium"
-        ));
+                "key.imperium.cursus_honorum", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.imperium"));
+        openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.imperium.config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_O, "key.categories.imperium"));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openTalentKey.wasPressed()) {
                 if (client.player != null) {
                     ClientPlayNetworking.send(new ImperiumNetworking.RequestSyncPayload(true));
+                }
+            }
+            while (openConfigKey.wasPressed()) {
+                if (client.player != null) {
+                    client.setScreen(new ImperiumConfigScreen(null));
                 }
             }
         });
@@ -82,6 +88,9 @@ public class ImperiumClient implements ClientModInitializer {
                     }
                 }));
 
-        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM — Client renderers (GeckoLib 4 + 10 Factions) & Cursus Honorum GUI registered!");
+        ClientPlayNetworking.registerGlobalReceiver(ImperiumNetworking.OpenCodexPayload.ID, (payload, context) ->
+                context.client().execute(() -> context.client().setScreen(new CodexImperiiScreen())));
+
+        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM v1.2.0 — Client renderers, Book GUI, Config GUI [O] & Talent GUI [K] registered!");
     }
 }

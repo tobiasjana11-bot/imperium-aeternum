@@ -32,7 +32,8 @@ public class WarHornItem extends Item {
             for (LivingEntity ally : world.getEntitiesByClass(LivingEntity.class, new Box(user.getBlockPos()).expand(14), e -> e instanceof PlayerEntity)) {
                 ally.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 240, 0));
             }
-            user.playSound(SoundEvents.EVENT_RAID_HORN.value(), 1.5f, 0.9f);
+            world.playSound(null, user.getBlockPos(), com.imperium.aeternum.registry.ModSounds.WAR_HORN,
+                    net.minecraft.sound.SoundCategory.PLAYERS, 1.4f, 1.0f);
             user.sendMessage(Text.literal("📯 " + battleCry).formatted(Formatting.GOLD), true);
             user.getItemCooldownManager().set(user.getStackInHand(hand), 300);
         }

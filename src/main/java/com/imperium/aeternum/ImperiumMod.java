@@ -2,10 +2,12 @@ package com.imperium.aeternum;
 
 import com.imperium.aeternum.arena.ArenaWaveManager;
 import com.imperium.aeternum.command.ImperiumCommands;
+import com.imperium.aeternum.config.ImperiumConfig;
 import com.imperium.aeternum.network.ImperiumNetworking;
 import com.imperium.aeternum.registry.ModBlocks;
 import com.imperium.aeternum.registry.ModEntities;
 import com.imperium.aeternum.registry.ModItems;
+import com.imperium.aeternum.registry.ModSounds;
 import com.imperium.aeternum.talent.TalentManager;
 import com.imperium.aeternum.villager.ModVillagers;
 import net.fabricmc.api.ModInitializer;
@@ -26,8 +28,10 @@ public class ImperiumMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("IMPERIUM: AETERNUM — Initializing AAA Ancient Rome Expansion for Minecraft 1.21.4 (Fabric)!");
+        LOGGER.info("IMPERIUM: AETERNUM v1.2.0 Pro-Studio — Initializing for Minecraft 1.21.4 (Fabric)!");
 
+        ImperiumConfig.load();
+        ModSounds.initialize();
         ModBlocks.initialize();
         ModItems.initialize();
         ModEntities.initialize();
@@ -42,11 +46,13 @@ public class ImperiumMod implements ModInitializer {
             var player = handler.getPlayer();
             TalentManager.applyAttributes(player, TalentManager.get(player));
             ImperiumNetworking.syncTalentData(player, false);
-            if (!player.getInventory().contains(new ItemStack(ModItems.CODEX_IMPERII)) && TalentManager.get(player).getGloria() == 0) {
+            if (ImperiumConfig.get().giveStarterCodex
+                    && !player.getInventory().contains(new ItemStack(ModItems.CODEX_IMPERII))
+                    && TalentManager.get(player).getGloria() == 0) {
                 player.getInventory().offerOrDrop(new ItemStack(ModItems.CODEX_IMPERII));
             }
         });
 
-        LOGGER.info("IMPERIUM: AETERNUM — Ready! 10 Factions, 13 Biomes, Amphitheater Arena, 3D GeckoLib Bosses & Cursus Honorum loaded.");
+        LOGGER.info("IMPERIUM: AETERNUM v1.2.0 Ready! 32x HD + Iris LabPBR 1.3 + 6 Custom .ogg Sounds + Book & Config GUIs + 8 Advancements.");
     }
 }

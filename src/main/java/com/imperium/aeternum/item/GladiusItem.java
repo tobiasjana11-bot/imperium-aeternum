@@ -26,6 +26,8 @@ public class GladiusItem extends SwordItem {
             attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 60, 0, true, false));
             target.damage(attacker.getWorld() instanceof net.minecraft.server.world.ServerWorld sw ? sw : null,
                     attacker.getDamageSources().mobAttack(attacker), legendary ? 3.5f : 1.5f);
+            attacker.getWorld().playSound(null, attacker.getBlockPos(), com.imperium.aeternum.registry.ModSounds.GLADIUS_CLASH,
+                    net.minecraft.sound.SoundCategory.PLAYERS, 0.85f, 1.0f);
         }
         if (legendary) {
             attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 80, 0, true, false));

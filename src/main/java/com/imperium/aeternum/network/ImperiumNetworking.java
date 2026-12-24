@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 1.21.4 CustomPayload networking for multiplayer-safe Cursus Honorum talent syncing & unlocking.
+ * 1.21.4 CustomPayload networking for Cursus Honorum talent sync & Codex Imperii book GUI.
  */
 public final class ImperiumNetworking {
 
@@ -30,9 +30,7 @@ public final class ImperiumNetworking {
         );
 
         @Override
-        public Id<? extends CustomPayload> getId() {
-            return ID;
-        }
+        public Id<? extends CustomPayload> getId() { return ID; }
     }
 
     public record UnlockTalentPayload(String talentId) implements CustomPayload {
@@ -43,9 +41,7 @@ public final class ImperiumNetworking {
         );
 
         @Override
-        public Id<? extends CustomPayload> getId() {
-            return ID;
-        }
+        public Id<? extends CustomPayload> getId() { return ID; }
     }
 
     public record RequestSyncPayload(boolean openGui) implements CustomPayload {
@@ -56,13 +52,23 @@ public final class ImperiumNetworking {
         );
 
         @Override
-        public Id<? extends CustomPayload> getId() {
-            return ID;
-        }
+        public Id<? extends CustomPayload> getId() { return ID; }
+    }
+
+    public record OpenCodexPayload(boolean open) implements CustomPayload {
+        public static final Id<OpenCodexPayload> ID = new Id<>(ImperiumMod.id("open_codex"));
+        public static final PacketCodec<RegistryByteBuf, OpenCodexPayload> CODEC = PacketCodec.tuple(
+                PacketCodecs.BOOLEAN, OpenCodexPayload::open,
+                OpenCodexPayload::new
+        );
+
+        @Override
+        public Id<? extends CustomPayload> getId() { return ID; }
     }
 
     public static void registerPayloads() {
         PayloadTypeRegistry.playS2C().register(SyncTalentPayload.ID, SyncTalentPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(OpenCodexPayload.ID, OpenCodexPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(UnlockTalentPayload.ID, UnlockTalentPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(RequestSyncPayload.ID, RequestSyncPayload.CODEC);
 
@@ -81,5 +87,9 @@ public final class ImperiumNetworking {
                 new ArrayList<>(data.getUnlockedTalents()),
                 openGui
         ));
+    }
+
+    public static void openCodexGui(ServerPlayerEntity player) {
+        ServerPlayNetworking.send(player, new OpenCodexPayload(true));
     }
 }

@@ -67,6 +67,10 @@ public final class ImperiumDimension {
         targetWorld.setBlockState(landing.add(2, 0, 2), ModBlocks.ROMAN_BRAZIER.getDefaultState());
 
         player.teleport(targetWorld, landing.getX() + 0.5, landing.getY() + 0.2, landing.getZ() + 0.5, Set.of(), player.getYaw(), player.getPitch(), false);
+        if (com.imperium.aeternum.config.ImperiumConfig.get().enableCustomSounds) {
+            targetWorld.playSound(null, landing, com.imperium.aeternum.registry.ModSounds.PORTAL_HUM,
+                    net.minecraft.sound.SoundCategory.AMBIENT, 1.3f, 1.0f);
+        }
         if (!inAntiquitas) {
             player.sendMessage(Text.literal("🏛️ AVE! Du hast die Antike Welt (IMPERIUM: AETERNUM) betreten — 10 Fraktionen & 13 Biome erwarten dich!").formatted(Formatting.GOLD, Formatting.BOLD), false);
         } else {

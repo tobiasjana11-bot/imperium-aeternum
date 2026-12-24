@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "imperium:gladius"
+    },
+    "title": "IMPERIUM: AETERNUM",
+    "description": "Erhalte den Codex Imperii und betritt das Zeitalter des Antiken Roms!",
+    "background": "imperium:textures/block/travertine_bricks.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "codex": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "imperium:codex_imperii"
+          }
+        ]
+      }
+    }
+  }
+}

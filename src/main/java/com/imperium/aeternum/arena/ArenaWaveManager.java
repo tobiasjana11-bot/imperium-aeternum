@@ -58,7 +58,9 @@ public final class ArenaWaveManager {
         }
         ActiveArena arena = new ActiveArena(world, altarPos, player, tier);
         ACTIVE_ARENAS.put(altarPos, arena);
-        world.playSound(null, altarPos, SoundEvents.EVENT_RAID_HORN.value(), SoundCategory.HOSTILE, 2.0f, 0.85f);
+        if (com.imperium.aeternum.config.ImperiumConfig.get().enableCustomSounds) {
+            world.playSound(null, altarPos, com.imperium.aeternum.registry.ModSounds.ARENA_CROWD_ROAR, SoundCategory.HOSTILE, 2.0f, 1.0f);
+        }
         String tierName = tier == 3 ? "GOLD (Hannibals Kriegselefant)" : (tier == 2 ? "SILBER (Meister-Gladiatoren)" : "BRONZE (Arena-Prüfung)");
         player.sendMessage(Text.literal("🏟️ AVE CAESAR! Arena-Kampf gestartet — Stufe: " + tierName).formatted(Formatting.GOLD, Formatting.BOLD), false);
         spawnNextWave(arena);
@@ -70,7 +72,6 @@ public final class ArenaWaveManager {
         Iterator<Map.Entry<BlockPos, ActiveArena>> it = ACTIVE_ARENAS.entrySet().iterator();
         while (it.hasNext()) {
             ActiveArena arena = it.next().getValue();
-            // Keep nearby players attached to the bossbar
             for (ServerPlayerEntity p : arena.world.getPlayers()) {
                 if (p.getBlockPos().isWithinDistance(arena.altarPos, 40)) {
                     arena.bossBar.addPlayer(p);
@@ -79,7 +80,6 @@ public final class ArenaWaveManager {
                 }
             }
 
-            // Prune dead/removed wave mobs
             arena.waveMobs.removeIf(uuid -> {
                 Entity e = arena.world.getEntity(uuid);
                 return e == null || !e.isAlive();
@@ -101,7 +101,9 @@ public final class ArenaWaveManager {
         arena.currentWave++;
         arena.bossBar.setName(Text.literal("🏟️ AMPHITHEATER — Welle " + arena.currentWave + "/5").formatted(Formatting.GOLD, Formatting.BOLD));
         arena.bossBar.setPercent(arena.currentWave / 5.0f);
-        arena.world.playSound(null, arena.altarPos, SoundEvents.EVENT_RAID_HORN.value(), SoundCategory.HOSTILE, 1.5f, 1.0f + arena.currentWave * 0.08f);
+        if (com.imperium.aeternum.config.ImperiumConfig.get().enableCustomSounds) {
+            arena.world.playSound(null, arena.altarPos, com.imperium.aeternum.registry.ModSounds.WAR_HORN, SoundCategory.HOSTILE, 1.6f, 0.95f + arena.currentWave * 0.05f);
+        }
 
         List<EntityType<? extends MobEntity>> spawns = switch (arena.currentWave) {
             case 1 -> List.of(ModEntities.GLADIATOR, ModEntities.GLADIATOR, ModEntities.GLADIATOR);
@@ -113,7 +115,7 @@ public final class ArenaWaveManager {
                     : List.of(ModEntities.PRIMUS_PALUS, ModEntities.GLADIATOR, ModEntities.ARENA_LION);
         };
 
-        int extra = arena.tier - 1;
+        int extra = (arena.tier - 1) + com.imperium.aeternum.config.ImperiumConfig.get().arenaExtraMobs;
         for (int i = 0; i < spawns.size() + (arena.currentWave < 5 ? extra : 0); i++) {
             EntityType<? extends MobEntity> type = spawns.get(i % spawns.size());
             double angle = (2.0 * Math.PI * i) / Math.max(1, spawns.size());
@@ -129,7 +131,9 @@ public final class ArenaWaveManager {
     }
 
     private static void finishArenaVictory(ActiveArena arena) {
-        arena.world.playSound(null, arena.altarPos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.5f, 1.0f);
+        if (com.imperium.aeternum.config.ImperiumConfig.get().enableCustomSounds) {
+            arena.world.playSound(null, arena.altarPos, com.imperium.aeternum.registry.ModSounds.TRIUMPH_FANFARE, SoundCategory.PLAYERS, 1.8f, 1.0f);
+        }
         BlockPos chestPos = arena.altarPos.up();
         arena.world.setBlockState(chestPos, Blocks.CHEST.getDefaultState());
         if (arena.world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {

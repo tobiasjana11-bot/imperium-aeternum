@@ -55,10 +55,15 @@ public final class TalentManager extends PersistentState {
         TalentManager state = getState(player.getServer());
         CursusHonorumData data = state.playerData.computeIfAbsent(player.getUuid(), k -> new CursusHonorumData());
         CursusHonorumData.RomanRank oldRank = data.getRank();
-        int gained = data.addGloria(amount);
+        int scaledAmount = (int) Math.round(amount * com.imperium.aeternum.config.ImperiumConfig.get().gloriaXpMultiplier);
+        int gained = data.addGloria(Math.max(1, scaledAmount));
         state.markDirty();
         if (data.getRank() != oldRank) {
             player.sendMessage(Text.literal("🏛️ CURSUS HONORUM AUFSTIEG! Neuer Rang: " + data.getRank().title + " (Drücke [K] für Talentpunkte!)").formatted(Formatting.GOLD, Formatting.BOLD), false);
+            if (com.imperium.aeternum.config.ImperiumConfig.get().enableCustomSounds) {
+                player.getServerWorld().playSound(null, player.getBlockPos(), com.imperium.aeternum.registry.ModSounds.TRIUMPH_FANFARE,
+                        net.minecraft.sound.SoundCategory.PLAYERS, 1.3f, 1.0f);
+            }
         } else if (gained > 0) {
             player.sendMessage(Text.literal("⭐ +" + gained + " Gloria-XP (" + data.getGloria() + ")").formatted(Formatting.YELLOW), true);
         }

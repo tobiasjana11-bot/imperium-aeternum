@@ -1,0 +1,23 @@
+{
+  "parent": "imperium:arena_challenger",
+  "display": {
+    "icon": {
+      "id": "imperium:carthage_war_horn"
+    },
+    "title": "Hannibal ad Portas",
+    "description": "Erbeute das Kriegshorn von Karthago vom 3D-Kriegselefanten!",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "horn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "imperium:carthage_war_horn"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "imperium:craft_gladius",
+  "display": {
+    "icon": {
+      "id": "imperium:edict_bronze"
+    },
+    "title": "Ave Caesar!",
+    "description": "Erhalte ein Gladiatoren-Edikt für das Kolosseum.",
+    "frame": "task"
+  },
+  "criteria": {
+    "edict": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "imperium:edict_bronze"
+          }
+        ]
+      }
+    }
+  }
+}

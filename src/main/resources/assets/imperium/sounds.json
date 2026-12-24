@@ -1,0 +1,38 @@
+{
+  "war_horn": {
+    "subtitle": "subtitles.imperium.war_horn",
+    "sounds": [
+      "imperium:war_horn"
+    ]
+  },
+  "arena_crowd_roar": {
+    "subtitle": "subtitles.imperium.arena_crowd_roar",
+    "sounds": [
+      "imperium:arena_crowd_roar"
+    ]
+  },
+  "elephant_trumpet": {
+    "subtitle": "subtitles.imperium.elephant_trumpet",
+    "sounds": [
+      "imperium:elephant_trumpet"
+    ]
+  },
+  "portal_hum": {
+    "subtitle": "subtitles.imperium.portal_hum",
+    "sounds": [
+      "imperium:portal_hum"
+    ]
+  },
+  "gladius_clash": {
+    "subtitle": "subtitles.imperium.gladius_clash",
+    "sounds": [
+      "imperium:gladius_clash"
+    ]
+  },
+  "triumph_fanfare": {
+    "subtitle": "subtitles.imperium.triumph_fanfare",
+    "sounds": [
+      "imperium:triumph_fanfare"
+    ]
+  }
+}

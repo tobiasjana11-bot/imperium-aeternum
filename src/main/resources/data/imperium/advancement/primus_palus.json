@@ -1,0 +1,23 @@
+{
+  "parent": "imperium:arena_challenger",
+  "display": {
+    "icon": {
+      "id": "imperium:primus_palus_gladius"
+    },
+    "title": "Primus Palus",
+    "description": "Besiege Maximus in der Arena und erringe den Goldenen Gladius!",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "imperium:primus_palus_gladius"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -69,6 +69,8 @@ public class WarElephantEntity extends HostileEntity implements GeoEntity {
         if (hit && target instanceof LivingEntity living) {
             living.addVelocity(0, 0.55, 0);
             triggerAnim("attack_controller", "attack");
+            world.playSound(null, this.getBlockPos(), com.imperium.aeternum.registry.ModSounds.ELEPHANT_TRUMPET,
+                    net.minecraft.sound.SoundCategory.HOSTILE, 1.6f, 0.95f);
         }
         return hit;
     }

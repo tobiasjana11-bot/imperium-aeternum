@@ -1,0 +1,23 @@
+{
+  "parent": "imperium:primus_palus",
+  "display": {
+    "icon": {
+      "id": "imperium:corona_aurea"
+    },
+    "title": "Triumphator",
+    "description": "Kröne dich mit der legendären Corona Aurea!",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "imperium:corona_aurea"
+          }
+        ]
+      }
+    }
+  }
+}

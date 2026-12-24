@@ -1,0 +1,19 @@
+{
+  "parent": "imperium:root",
+  "display": {
+    "icon": {
+      "id": "imperium:ignis_vestae"
+    },
+    "title": "Arcus Temporis",
+    "description": "Betritt die Antike Dimension (imperium:antiquitas).",
+    "frame": "goal"
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "imperium:antiquitas"
+      }
+    }
+  }
+}

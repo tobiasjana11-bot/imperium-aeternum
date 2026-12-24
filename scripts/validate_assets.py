@@ -50,9 +50,30 @@ for folder in (ASSETS / "textures/block", ASSETS / "textures/item"):
         else:
             if Image.open(n_path).size != base_im.size or Image.open(s_path).size != base_im.size:
                 errors.append(f"LabPBR size mismatch on {png}")
-            if base_im.size != (32, 32):
-                errors.append(f"Expected 32x32 HD texture for {png}, got {base_im.size}")
+            w, h = base_im.size
+            if w != 32 or (h % 32 != 0):
+                errors.append(f"Expected 32x32 (or 32x32*N animated) HD texture for {png}, got {base_im.size}")
             labpbr_pairs += 1
+
+# Verify 6 custom .ogg sounds & sounds.json
+sounds_json = ASSETS / "sounds.json"
+if not sounds_json.exists():
+    errors.append("Missing sounds.json")
+ogg_files = list((ASSETS / "sounds").glob("*.ogg"))
+if len(ogg_files) < 6:
+    errors.append(f"Expected >= 6 custom .ogg sounds, got {len(ogg_files)}")
+
+# Verify 8 Roman Advancements
+adv_files = list((DATA / "advancement").glob("*.json"))
+if len(adv_files) < 8:
+    errors.append(f"Expected >= 8 advancements, got {len(adv_files)}")
+
+# Verify Blockbench .bbmodel files
+bb_files = list((RES.parent.parent.parent / "blockbench").glob("*.bbmodel"))
+for bbf in bb_files:
+    json.loads(bbf.read_text(encoding="utf-8"))
+if len(bb_files) < 2:
+    errors.append("Missing Blockbench .bbmodel project files")
 
 # Verify GeckoLib 3D assets + _glowmask.png
 for boss in ("war_elephant", "primus_palus"):
@@ -77,4 +98,4 @@ if errors:
         print(" -", err)
     sys.exit(1)
 
-print(f"QA v1.1.0 PASSED: {json_count} JSONs valid, {labpbr_pairs} 32x32 HD + LabPBR 1.3 (_n/_s) texture sets verified, 2 sculpted 3D GeckoLib bosses + _glowmask verified, {len(de)} DE/EN keys matched!")
+print(f"QA v1.2.0 PRO-STUDIO PASSED: {json_count} JSONs, {labpbr_pairs} 32x HD + LabPBR 1.3 sets (incl. animated strips), {len(ogg_files)} .ogg sounds, {len(adv_files)} advancements, {len(bb_files)} Blockbench .bbmodel projects, {len(de)} DE/EN keys!")

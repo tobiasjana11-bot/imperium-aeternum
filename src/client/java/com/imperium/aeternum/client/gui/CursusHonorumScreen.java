@@ -58,8 +58,12 @@ public class CursusHonorumScreen extends Screen {
             }
         }
 
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("⚙ Einstellungen"), b -> {
+            if (this.client != null) this.client.setScreen(new ImperiumConfigScreen(this));
+        }).dimensions(this.width / 2 - 115, this.height - 30, 108, 20).build());
+
         this.addDrawableChild(ButtonWidget.builder(Text.literal("Schließen"), b -> this.close())
-                .dimensions(this.width / 2 - 50, this.height - 30, 100, 20).build());
+                .dimensions(this.width / 2 + 5, this.height - 30, 108, 20).build());
     }
 
     @Override

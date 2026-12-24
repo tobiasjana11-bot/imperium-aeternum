@@ -159,5 +159,12 @@
   "biome.imperium.aegean_coast": "Aegean Limestone Coast (Hellas)",
   "biome.imperium.dacian_peaks": "Carpathian Dacian Peaks (Dacia)",
   "biome.imperium.rubicon_battlefield": "Rubicon Battlefield (Civil War)",
-  "biome.imperium.numidian_savanna": "Numidian Savanna"
+  "biome.imperium.numidian_savanna": "Numidian Savanna",
+  "subtitles.imperium.war_horn": "Ancient war horn blows",
+  "subtitles.imperium.arena_crowd_roar": "Colosseum crowd roars",
+  "subtitles.imperium.elephant_trumpet": "War elephant trumpets",
+  "subtitles.imperium.portal_hum": "Arcus Temporis hums",
+  "subtitles.imperium.gladius_clash": "Gladius clashes on shield",
+  "subtitles.imperium.triumph_fanfare": "Roman triumph fanfare",
+  "key.imperium.config": "Open IMPERIUM Settings"
 }

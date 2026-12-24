@@ -159,5 +159,12 @@
   "biome.imperium.aegean_coast": "Ägäische Kalksteinküste (Hellas)",
   "biome.imperium.dacian_peaks": "Karpatische Daker-Gipfel (Dacia)",
   "biome.imperium.rubicon_battlefield": "Rubikon-Schlachtfeld (Bürgerkrieg)",
-  "biome.imperium.numidian_savanna": "Numidische Savanne"
+  "biome.imperium.numidian_savanna": "Numidische Savanne",
+  "subtitles.imperium.war_horn": "Antikes Kriegshorn erschallt",
+  "subtitles.imperium.arena_crowd_roar": "Kolosseum-Publikum tobt",
+  "subtitles.imperium.elephant_trumpet": "Kriegselefant trompetet",
+  "subtitles.imperium.portal_hum": "Arcus Temporis summt",
+  "subtitles.imperium.gladius_clash": "Gladius trifft auf Scutum",
+  "subtitles.imperium.triumph_fanfare": "Römische Triumph-Fanfare",
+  "key.imperium.config": "IMPERIUM Einstellungen öffnen"
 }
