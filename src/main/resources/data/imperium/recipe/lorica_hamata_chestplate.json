@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "MSM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:chain",
+    "S": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "imperium:lorica_hamata_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "imperium:orichalcum_ingot",
+    "S": "minecraft:purple_wool"
+  },
+  "result": {
+    "id": "imperium:praetorian_guard_leggings",
+    "count": 1
+  }
+}

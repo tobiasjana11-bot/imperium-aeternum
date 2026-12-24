@@ -76,45 +76,89 @@ public class FactionWarriorEntity extends HostileEntity {
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.SCUTUM));
                 equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.LORICA_SEGMENTATA_HELMET));
                 equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.LORICA_SEGMENTATA_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.LORICA_SEGMENTATA_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.LORICA_SEGMENTATA_BOOTS));
             }
             case "roman_centurion" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.SPATHA));
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.SCUTUM));
                 equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.LORICA_MUSCULATA_HELMET));
                 equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.LORICA_MUSCULATA_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.LORICA_MUSCULATA_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.LORICA_MUSCULATA_BOOTS));
             }
             case "gladiator" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(this.random.nextBoolean() ? ModItems.TRIDENS : ModItems.SICA));
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.RETE));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.GLADIATOR_MURMILLO_HELMET));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.GLADIATOR_MURMILLO_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.GLADIATOR_MURMILLO_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.GLADIATOR_MURMILLO_BOOTS));
             }
             case "punic_spearman" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.FALCATA));
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.PUNIC_SHIELD));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.SACRED_BAND_HELMET));
                 equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.SACRED_BAND_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.SACRED_BAND_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.SACRED_BAND_BOOTS));
             }
             case "germanic_berserker" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.FRANCISCA));
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.SEAX));
                 equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.BERSERKER_HELMET));
                 equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.BERSERKER_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.BERSERKER_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.BERSERKER_BOOTS));
             }
-            case "celtic_warrior" -> equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.CELTIC_LONGSWORD));
-            case "celtic_druid" -> equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.CARNYX));
+            case "celtic_warrior" -> {
+                equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.CELTIC_LONGSWORD));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.CELTIC_CHIEFTAIN_HELMET));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.CELTIC_CHIEFTAIN_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.CELTIC_CHIEFTAIN_LEGGINGS));
+            }
+            case "celtic_druid" -> {
+                equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.CARNYX));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.CELTIC_CHIEFTAIN_CHESTPLATE));
+            }
             case "parthian_cataphract" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.AKINAKES));
-                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.LORICA_MUSCULATA_CHESTPLATE));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.PARTHIAN_CATAPHRACT_HELMET));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.PARTHIAN_CATAPHRACT_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.PARTHIAN_CATAPHRACT_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.PARTHIAN_CATAPHRACT_BOOTS));
             }
-            case "egyptian_guardian" -> equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.KHOPESH));
+            case "egyptian_guardian" -> {
+                equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.KHOPESH));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.EGYPTIAN_PHARAOH_HELMET));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.EGYPTIAN_PHARAOH_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.EGYPTIAN_PHARAOH_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.EGYPTIAN_PHARAOH_BOOTS));
+            }
             case "greek_hoplite" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.XIPHOS));
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.HOPLITE_ASPIS));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.GREEK_HOPLITE_HELMET));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.GREEK_HOPLITE_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.GREEK_HOPLITE_LEGGINGS));
+                equipStack(EquipmentSlot.FEET, new ItemStack(ModItems.GREEK_HOPLITE_BOOTS));
             }
-            case "dacian_falxman" -> equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.DACIAN_FALX));
+            case "dacian_falxman" -> {
+                equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.DACIAN_FALX));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.LORICA_HAMATA_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.LORICA_HAMATA_LEGGINGS));
+            }
             case "rebel_legionary" -> {
                 equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.GLADIUS));
                 equipStack(EquipmentSlot.OFFHAND, new ItemStack(ModItems.SCUTUM));
+                equipStack(EquipmentSlot.HEAD, new ItemStack(ModItems.PRAETORIAN_GUARD_HELMET));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.PRAETORIAN_GUARD_CHESTPLATE));
+                equipStack(EquipmentSlot.LEGS, new ItemStack(ModItems.PRAETORIAN_GUARD_LEGGINGS));
             }
-            case "numidian_skirmisher" -> equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.PILUM));
+            case "numidian_skirmisher" -> {
+                equipStack(EquipmentSlot.MAINHAND, new ItemStack(ModItems.PILUM));
+                equipStack(EquipmentSlot.CHEST, new ItemStack(ModItems.LORICA_SQUAMATA_CHESTPLATE));
+            }
             default -> {}
         }
     }

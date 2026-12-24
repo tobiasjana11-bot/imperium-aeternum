@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -14526288
+        },
+        "texture": "imperium:greek_hoplite_dye"
+      },
+      {
+        "texture": "imperium:greek_hoplite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -14526288
+        },
+        "texture": "imperium:greek_hoplite_dye"
+      },
+      {
+        "texture": "imperium:greek_hoplite"
+      }
+    ]
+  }
+}

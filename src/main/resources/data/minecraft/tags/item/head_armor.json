@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:lorica_segmentata_helmet",
+    "imperium:lorica_hamata_helmet",
+    "imperium:lorica_squamata_helmet",
+    "imperium:lorica_musculata_helmet",
+    "imperium:praetorian_guard_helmet",
+    "imperium:gladiator_murmillo_helmet",
+    "imperium:sacred_band_helmet",
+    "imperium:greek_hoplite_helmet",
+    "imperium:parthian_cataphract_helmet",
+    "imperium:berserker_helmet",
+    "imperium:celtic_chieftain_helmet",
+    "imperium:egyptian_pharaoh_helmet",
+    "imperium:corona_aurea"
+  ]
+}

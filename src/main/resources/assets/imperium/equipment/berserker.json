@@ -2,10 +2,22 @@
   "layers": {
     "humanoid": [
       {
+        "dyeable": {
+          "color_when_undyed": -7199198
+        },
+        "texture": "imperium:berserker_dye"
+      },
+      {
         "texture": "imperium:berserker"
       }
     ],
     "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -7199198
+        },
+        "texture": "imperium:berserker_dye"
+      },
       {
         "texture": "imperium:berserker"
       }

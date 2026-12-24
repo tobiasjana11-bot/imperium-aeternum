@@ -2,10 +2,22 @@
   "layers": {
     "humanoid": [
       {
+        "dyeable": {
+          "color_when_undyed": -4711392
+        },
+        "texture": "imperium:lorica_segmentata_dye"
+      },
+      {
         "texture": "imperium:lorica_segmentata"
       }
     ],
     "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -4711392
+        },
+        "texture": "imperium:lorica_segmentata_dye"
+      },
       {
         "texture": "imperium:lorica_segmentata"
       }

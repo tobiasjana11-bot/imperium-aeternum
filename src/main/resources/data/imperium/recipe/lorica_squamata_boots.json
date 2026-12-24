@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "MSM"
+  ],
+  "key": {
+    "M": "minecraft:copper_ingot",
+    "S": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "imperium:lorica_squamata_boots",
+    "count": 1
+  }
+}

@@ -1,6 +1,161 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "imperium:item/lorica_segmentata_boots"
+    "type": "minecraft:select",
+    "property": "minecraft:trim_material",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_quartz_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_iron_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_netherite_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:netherite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_redstone_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:redstone"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_copper_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_gold_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_emerald_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_diamond_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:diamond"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_lapis_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:lapis"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_amethyst_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/lorica_segmentata_boots_resin_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4711392
+            }
+          ]
+        },
+        "when": "minecraft:resin"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "imperium:item/lorica_segmentata_boots",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": -4711392
+        }
+      ]
+    }
   }
 }

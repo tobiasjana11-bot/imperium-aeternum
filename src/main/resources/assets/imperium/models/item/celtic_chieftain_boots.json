@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imperium:item/celtic_chieftain_boots_dye",
+    "layer1": "imperium:item/celtic_chieftain_boots"
+  }
+}

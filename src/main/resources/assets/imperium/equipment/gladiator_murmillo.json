@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -4575712
+        },
+        "texture": "imperium:gladiator_murmillo_dye"
+      },
+      {
+        "texture": "imperium:gladiator_murmillo"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -4575712
+        },
+        "texture": "imperium:gladiator_murmillo_dye"
+      },
+      {
+        "texture": "imperium:gladiator_murmillo"
+      }
+    ]
+  }
+}

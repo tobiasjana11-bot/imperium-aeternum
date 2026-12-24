@@ -1,6 +1,161 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "imperium:item/corona_aurea"
+    "type": "minecraft:select",
+    "property": "minecraft:trim_material",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_quartz_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_iron_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_netherite_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:netherite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_redstone_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:redstone"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_copper_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_gold_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_emerald_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_diamond_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:diamond"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_lapis_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:lapis"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_amethyst_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "imperium:item/corona_aurea_resin_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -4580832
+            }
+          ]
+        },
+        "when": "minecraft:resin"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "imperium:item/corona_aurea",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": -4580832
+        }
+      ]
+    }
   }
 }

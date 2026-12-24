@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imperium:item/lorica_squamata_helmet_dye",
+    "layer1": "imperium:item/lorica_squamata_helmet"
+  }
+}

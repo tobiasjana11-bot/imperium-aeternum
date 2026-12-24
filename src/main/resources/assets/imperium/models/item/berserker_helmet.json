@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "imperium:item/berserker_helmet"
+    "layer0": "imperium:item/berserker_helmet_dye",
+    "layer1": "imperium:item/berserker_helmet"
   }
 }

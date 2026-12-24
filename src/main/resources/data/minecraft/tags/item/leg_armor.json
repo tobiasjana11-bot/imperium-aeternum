@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:lorica_segmentata_leggings",
+    "imperium:lorica_hamata_leggings",
+    "imperium:lorica_squamata_leggings",
+    "imperium:lorica_musculata_leggings",
+    "imperium:praetorian_guard_leggings",
+    "imperium:gladiator_murmillo_leggings",
+    "imperium:sacred_band_leggings",
+    "imperium:greek_hoplite_leggings",
+    "imperium:parthian_cataphract_leggings",
+    "imperium:berserker_leggings",
+    "imperium:celtic_chieftain_leggings",
+    "imperium:egyptian_pharaoh_leggings"
+  ]
+}

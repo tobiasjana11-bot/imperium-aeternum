@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "MSM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "S": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "imperium:parthian_cataphract_chestplate",
+    "count": 1
+  }
+}

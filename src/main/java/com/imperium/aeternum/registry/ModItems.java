@@ -40,9 +40,17 @@ public final class ModItems {
     }
 
     public static final ArmorMaterial LORICA_SEGMENTATA_MAT = makeArmor("lorica_segmentata", 28, 3, 7, 6, 3, 12, 1.5f);
+    public static final ArmorMaterial LORICA_HAMATA_MAT = makeArmor("lorica_hamata", 26, 2, 6, 5, 2, 14, 1.0f);
+    public static final ArmorMaterial LORICA_SQUAMATA_MAT = makeArmor("lorica_squamata", 30, 3, 7, 6, 3, 15, 1.5f);
     public static final ArmorMaterial LORICA_MUSCULATA_MAT = makeArmor("lorica_musculata", 36, 4, 8, 7, 3, 18, 2.5f);
+    public static final ArmorMaterial PRAETORIAN_GUARD_MAT = makeArmor("praetorian_guard", 40, 4, 9, 7, 4, 20, 3.0f);
+    public static final ArmorMaterial GLADIATOR_MURMILLO_MAT = makeArmor("gladiator_murmillo", 28, 3, 6, 5, 3, 15, 1.5f);
     public static final ArmorMaterial SACRED_BAND_MAT = makeArmor("sacred_band", 30, 3, 7, 6, 3, 14, 1.5f);
+    public static final ArmorMaterial GREEK_HOPLITE_MAT = makeArmor("greek_hoplite", 32, 3, 7, 6, 3, 16, 2.0f);
+    public static final ArmorMaterial PARTHIAN_CATAPHRACT_MAT = makeArmor("parthian_cataphract", 36, 4, 8, 7, 3, 14, 2.5f);
     public static final ArmorMaterial BERSERKER_MAT = makeArmor("berserker", 26, 3, 6, 5, 3, 14, 1.0f);
+    public static final ArmorMaterial CELTIC_CHIEFTAIN_MAT = makeArmor("celtic_chieftain", 28, 3, 6, 5, 3, 18, 1.2f);
+    public static final ArmorMaterial EGYPTIAN_PHARAOH_MAT = makeArmor("egyptian_pharaoh", 34, 4, 7, 6, 3, 22, 2.0f);
     public static final ArmorMaterial CORONA_AUREA_MAT = makeArmor("corona_aurea", 40, 4, 4, 4, 4, 25, 3.0f);
 
     // --- Weapons & Shields ---
@@ -74,26 +82,66 @@ public final class ModItems {
     public static final Item HOPLITE_ASPIS = register("hoplite_aspis", ScutumItem::new, new Item.Settings().maxDamage(480));
     public static final Item DACIAN_FALX = register("dacian_falx", s -> new SwordItem(ToolMaterial.DIAMOND, 6, -2.7f, s), new Item.Settings());
 
-    // --- Armor Sets ---
+    // --- 12 Authentic Ancient Armor Sets (All Dyeable & 11-Material Armor-Trimmable!) ---
     public static final Item LORICA_SEGMENTATA_HELMET = registerArmor("lorica_segmentata_helmet", LORICA_SEGMENTATA_MAT, EquipmentType.HELMET);
     public static final Item LORICA_SEGMENTATA_CHESTPLATE = registerArmor("lorica_segmentata_chestplate", LORICA_SEGMENTATA_MAT, EquipmentType.CHESTPLATE);
     public static final Item LORICA_SEGMENTATA_LEGGINGS = registerArmor("lorica_segmentata_leggings", LORICA_SEGMENTATA_MAT, EquipmentType.LEGGINGS);
     public static final Item LORICA_SEGMENTATA_BOOTS = registerArmor("lorica_segmentata_boots", LORICA_SEGMENTATA_MAT, EquipmentType.BOOTS);
+
+    public static final Item LORICA_HAMATA_HELMET = registerArmor("lorica_hamata_helmet", LORICA_HAMATA_MAT, EquipmentType.HELMET);
+    public static final Item LORICA_HAMATA_CHESTPLATE = registerArmor("lorica_hamata_chestplate", LORICA_HAMATA_MAT, EquipmentType.CHESTPLATE);
+    public static final Item LORICA_HAMATA_LEGGINGS = registerArmor("lorica_hamata_leggings", LORICA_HAMATA_MAT, EquipmentType.LEGGINGS);
+    public static final Item LORICA_HAMATA_BOOTS = registerArmor("lorica_hamata_boots", LORICA_HAMATA_MAT, EquipmentType.BOOTS);
+
+    public static final Item LORICA_SQUAMATA_HELMET = registerArmor("lorica_squamata_helmet", LORICA_SQUAMATA_MAT, EquipmentType.HELMET);
+    public static final Item LORICA_SQUAMATA_CHESTPLATE = registerArmor("lorica_squamata_chestplate", LORICA_SQUAMATA_MAT, EquipmentType.CHESTPLATE);
+    public static final Item LORICA_SQUAMATA_LEGGINGS = registerArmor("lorica_squamata_leggings", LORICA_SQUAMATA_MAT, EquipmentType.LEGGINGS);
+    public static final Item LORICA_SQUAMATA_BOOTS = registerArmor("lorica_squamata_boots", LORICA_SQUAMATA_MAT, EquipmentType.BOOTS);
 
     public static final Item LORICA_MUSCULATA_HELMET = registerArmor("lorica_musculata_helmet", LORICA_MUSCULATA_MAT, EquipmentType.HELMET);
     public static final Item LORICA_MUSCULATA_CHESTPLATE = registerArmor("lorica_musculata_chestplate", LORICA_MUSCULATA_MAT, EquipmentType.CHESTPLATE);
     public static final Item LORICA_MUSCULATA_LEGGINGS = registerArmor("lorica_musculata_leggings", LORICA_MUSCULATA_MAT, EquipmentType.LEGGINGS);
     public static final Item LORICA_MUSCULATA_BOOTS = registerArmor("lorica_musculata_boots", LORICA_MUSCULATA_MAT, EquipmentType.BOOTS);
 
+    public static final Item PRAETORIAN_GUARD_HELMET = registerArmor("praetorian_guard_helmet", PRAETORIAN_GUARD_MAT, EquipmentType.HELMET);
+    public static final Item PRAETORIAN_GUARD_CHESTPLATE = registerArmor("praetorian_guard_chestplate", PRAETORIAN_GUARD_MAT, EquipmentType.CHESTPLATE);
+    public static final Item PRAETORIAN_GUARD_LEGGINGS = registerArmor("praetorian_guard_leggings", PRAETORIAN_GUARD_MAT, EquipmentType.LEGGINGS);
+    public static final Item PRAETORIAN_GUARD_BOOTS = registerArmor("praetorian_guard_boots", PRAETORIAN_GUARD_MAT, EquipmentType.BOOTS);
+
+    public static final Item GLADIATOR_MURMILLO_HELMET = registerArmor("gladiator_murmillo_helmet", GLADIATOR_MURMILLO_MAT, EquipmentType.HELMET);
+    public static final Item GLADIATOR_MURMILLO_CHESTPLATE = registerArmor("gladiator_murmillo_chestplate", GLADIATOR_MURMILLO_MAT, EquipmentType.CHESTPLATE);
+    public static final Item GLADIATOR_MURMILLO_LEGGINGS = registerArmor("gladiator_murmillo_leggings", GLADIATOR_MURMILLO_MAT, EquipmentType.LEGGINGS);
+    public static final Item GLADIATOR_MURMILLO_BOOTS = registerArmor("gladiator_murmillo_boots", GLADIATOR_MURMILLO_MAT, EquipmentType.BOOTS);
+
     public static final Item SACRED_BAND_HELMET = registerArmor("sacred_band_helmet", SACRED_BAND_MAT, EquipmentType.HELMET);
     public static final Item SACRED_BAND_CHESTPLATE = registerArmor("sacred_band_chestplate", SACRED_BAND_MAT, EquipmentType.CHESTPLATE);
     public static final Item SACRED_BAND_LEGGINGS = registerArmor("sacred_band_leggings", SACRED_BAND_MAT, EquipmentType.LEGGINGS);
     public static final Item SACRED_BAND_BOOTS = registerArmor("sacred_band_boots", SACRED_BAND_MAT, EquipmentType.BOOTS);
 
+    public static final Item GREEK_HOPLITE_HELMET = registerArmor("greek_hoplite_helmet", GREEK_HOPLITE_MAT, EquipmentType.HELMET);
+    public static final Item GREEK_HOPLITE_CHESTPLATE = registerArmor("greek_hoplite_chestplate", GREEK_HOPLITE_MAT, EquipmentType.CHESTPLATE);
+    public static final Item GREEK_HOPLITE_LEGGINGS = registerArmor("greek_hoplite_leggings", GREEK_HOPLITE_MAT, EquipmentType.LEGGINGS);
+    public static final Item GREEK_HOPLITE_BOOTS = registerArmor("greek_hoplite_boots", GREEK_HOPLITE_MAT, EquipmentType.BOOTS);
+
+    public static final Item PARTHIAN_CATAPHRACT_HELMET = registerArmor("parthian_cataphract_helmet", PARTHIAN_CATAPHRACT_MAT, EquipmentType.HELMET);
+    public static final Item PARTHIAN_CATAPHRACT_CHESTPLATE = registerArmor("parthian_cataphract_chestplate", PARTHIAN_CATAPHRACT_MAT, EquipmentType.CHESTPLATE);
+    public static final Item PARTHIAN_CATAPHRACT_LEGGINGS = registerArmor("parthian_cataphract_leggings", PARTHIAN_CATAPHRACT_MAT, EquipmentType.LEGGINGS);
+    public static final Item PARTHIAN_CATAPHRACT_BOOTS = registerArmor("parthian_cataphract_boots", PARTHIAN_CATAPHRACT_MAT, EquipmentType.BOOTS);
+
     public static final Item BERSERKER_HELMET = registerArmor("berserker_helmet", BERSERKER_MAT, EquipmentType.HELMET);
     public static final Item BERSERKER_CHESTPLATE = registerArmor("berserker_chestplate", BERSERKER_MAT, EquipmentType.CHESTPLATE);
     public static final Item BERSERKER_LEGGINGS = registerArmor("berserker_leggings", BERSERKER_MAT, EquipmentType.LEGGINGS);
     public static final Item BERSERKER_BOOTS = registerArmor("berserker_boots", BERSERKER_MAT, EquipmentType.BOOTS);
+
+    public static final Item CELTIC_CHIEFTAIN_HELMET = registerArmor("celtic_chieftain_helmet", CELTIC_CHIEFTAIN_MAT, EquipmentType.HELMET);
+    public static final Item CELTIC_CHIEFTAIN_CHESTPLATE = registerArmor("celtic_chieftain_chestplate", CELTIC_CHIEFTAIN_MAT, EquipmentType.CHESTPLATE);
+    public static final Item CELTIC_CHIEFTAIN_LEGGINGS = registerArmor("celtic_chieftain_leggings", CELTIC_CHIEFTAIN_MAT, EquipmentType.LEGGINGS);
+    public static final Item CELTIC_CHIEFTAIN_BOOTS = registerArmor("celtic_chieftain_boots", CELTIC_CHIEFTAIN_MAT, EquipmentType.BOOTS);
+
+    public static final Item EGYPTIAN_PHARAOH_HELMET = registerArmor("egyptian_pharaoh_helmet", EGYPTIAN_PHARAOH_MAT, EquipmentType.HELMET);
+    public static final Item EGYPTIAN_PHARAOH_CHESTPLATE = registerArmor("egyptian_pharaoh_chestplate", EGYPTIAN_PHARAOH_MAT, EquipmentType.CHESTPLATE);
+    public static final Item EGYPTIAN_PHARAOH_LEGGINGS = registerArmor("egyptian_pharaoh_leggings", EGYPTIAN_PHARAOH_MAT, EquipmentType.LEGGINGS);
+    public static final Item EGYPTIAN_PHARAOH_BOOTS = registerArmor("egyptian_pharaoh_boots", EGYPTIAN_PHARAOH_MAT, EquipmentType.BOOTS);
 
     public static final Item CORONA_AUREA = registerArmor("corona_aurea", CORONA_AUREA_MAT, EquipmentType.HELMET);
 
@@ -210,12 +258,20 @@ public final class ModItems {
                     e.add(TRIDENS); e.add(RETE); e.add(SICA); e.add(FALCATA); e.add(PUNIC_SHIELD); e.add(CARTHAGE_WAR_HORN);
                     e.add(FRAMEA); e.add(FRANCISCA); e.add(SEAX); e.add(CELTIC_LONGSWORD); e.add(CARNYX);
                     e.add(PARTHIAN_BOW); e.add(AKINAKES); e.add(KHOPESH); e.add(XIPHOS); e.add(HOPLITE_ASPIS); e.add(DACIAN_FALX);
-                    // Armor
+                    // 12 Ancient Armor Sets (All Dyeable & Armor-Trimmable!)
                     e.add(CORONA_AUREA);
                     e.add(LORICA_SEGMENTATA_HELMET); e.add(LORICA_SEGMENTATA_CHESTPLATE); e.add(LORICA_SEGMENTATA_LEGGINGS); e.add(LORICA_SEGMENTATA_BOOTS);
+                    e.add(LORICA_HAMATA_HELMET); e.add(LORICA_HAMATA_CHESTPLATE); e.add(LORICA_HAMATA_LEGGINGS); e.add(LORICA_HAMATA_BOOTS);
+                    e.add(LORICA_SQUAMATA_HELMET); e.add(LORICA_SQUAMATA_CHESTPLATE); e.add(LORICA_SQUAMATA_LEGGINGS); e.add(LORICA_SQUAMATA_BOOTS);
                     e.add(LORICA_MUSCULATA_HELMET); e.add(LORICA_MUSCULATA_CHESTPLATE); e.add(LORICA_MUSCULATA_LEGGINGS); e.add(LORICA_MUSCULATA_BOOTS);
+                    e.add(PRAETORIAN_GUARD_HELMET); e.add(PRAETORIAN_GUARD_CHESTPLATE); e.add(PRAETORIAN_GUARD_LEGGINGS); e.add(PRAETORIAN_GUARD_BOOTS);
+                    e.add(GLADIATOR_MURMILLO_HELMET); e.add(GLADIATOR_MURMILLO_CHESTPLATE); e.add(GLADIATOR_MURMILLO_LEGGINGS); e.add(GLADIATOR_MURMILLO_BOOTS);
                     e.add(SACRED_BAND_HELMET); e.add(SACRED_BAND_CHESTPLATE); e.add(SACRED_BAND_LEGGINGS); e.add(SACRED_BAND_BOOTS);
+                    e.add(GREEK_HOPLITE_HELMET); e.add(GREEK_HOPLITE_CHESTPLATE); e.add(GREEK_HOPLITE_LEGGINGS); e.add(GREEK_HOPLITE_BOOTS);
+                    e.add(PARTHIAN_CATAPHRACT_HELMET); e.add(PARTHIAN_CATAPHRACT_CHESTPLATE); e.add(PARTHIAN_CATAPHRACT_LEGGINGS); e.add(PARTHIAN_CATAPHRACT_BOOTS);
                     e.add(BERSERKER_HELMET); e.add(BERSERKER_CHESTPLATE); e.add(BERSERKER_LEGGINGS); e.add(BERSERKER_BOOTS);
+                    e.add(CELTIC_CHIEFTAIN_HELMET); e.add(CELTIC_CHIEFTAIN_CHESTPLATE); e.add(CELTIC_CHIEFTAIN_LEGGINGS); e.add(CELTIC_CHIEFTAIN_BOOTS);
+                    e.add(EGYPTIAN_PHARAOH_HELMET); e.add(EGYPTIAN_PHARAOH_CHESTPLATE); e.add(EGYPTIAN_PHARAOH_LEGGINGS); e.add(EGYPTIAN_PHARAOH_BOOTS);
                     // Currency & food
                     e.add(COIN_AS); e.add(COIN_SESTERTIUS); e.add(COIN_DENARIUS); e.add(COIN_AUREUS);
                     e.add(RAW_ORICHALCUM); e.add(ORICHALCUM_INGOT); e.add(TYRIAN_PURPLE); e.add(BALTIC_AMBER);

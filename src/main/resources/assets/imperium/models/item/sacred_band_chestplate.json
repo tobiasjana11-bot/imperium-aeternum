@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "imperium:item/sacred_band_chestplate"
+    "layer0": "imperium:item/sacred_band_chestplate_dye",
+    "layer1": "imperium:item/sacred_band_chestplate"
   }
 }

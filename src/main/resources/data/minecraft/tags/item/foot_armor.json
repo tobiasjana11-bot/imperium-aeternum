@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:lorica_segmentata_boots",
+    "imperium:lorica_hamata_boots",
+    "imperium:lorica_squamata_boots",
+    "imperium:lorica_musculata_boots",
+    "imperium:praetorian_guard_boots",
+    "imperium:gladiator_murmillo_boots",
+    "imperium:sacred_band_boots",
+    "imperium:greek_hoplite_boots",
+    "imperium:parthian_cataphract_boots",
+    "imperium:berserker_boots",
+    "imperium:celtic_chieftain_boots",
+    "imperium:egyptian_pharaoh_boots"
+  ]
+}

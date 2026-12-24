@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "imperium:tyrian_purple",
+    "S": "imperium:tyrian_purple"
+  },
+  "result": {
+    "id": "imperium:sacred_band_leggings",
+    "count": 1
+  }
+}

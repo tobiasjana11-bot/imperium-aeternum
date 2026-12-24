@@ -30,11 +30,20 @@ for jpath in list(ASSETS.rglob("*.json")) + list(DATA.rglob("*.json")) + [RES / 
     except Exception as e:
         errors.append(f"Invalid JSON {jpath}: {e}")
 
-item_models = list((ASSETS / "models/item").glob("*.json"))
+item_models = [m for m in (ASSETS / "models/item").glob("*.json") if not m.stem.endswith("_trim")]
 for m in item_models:
     client_def = ASSETS / "items" / m.name
     if not client_def.exists():
         errors.append(f"Missing 1.21.4 client item definition: {client_def}")
+
+for tag_name in ("dyeable.json", "trimmable_armor.json", "head_armor.json", "chest_armor.json", "leg_armor.json", "foot_armor.json"):
+    tp = RES / "data/minecraft/tags/item" / tag_name
+    if not tp.exists():
+        errors.append(f"Missing Minecraft tag: {tp}")
+    else:
+        tjson = json.loads(tp.read_text(encoding="utf-8"))
+        if len(tjson.get("values", [])) < 12:
+            errors.append(f"Tag {tag_name} unexpectedly small: {len(tjson.get('values', []))}")
 
 # Verify 32x32 HD + LabPBR 1.3 (_n.png & _s.png) pairs for all blocks & items
 labpbr_pairs = 0

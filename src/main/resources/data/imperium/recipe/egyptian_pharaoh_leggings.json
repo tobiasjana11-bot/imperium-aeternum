@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "minecraft:gold_ingot",
+    "S": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "id": "imperium:egyptian_pharaoh_leggings",
+    "count": 1
+  }
+}

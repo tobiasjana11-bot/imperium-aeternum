@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "MSM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:copper_ingot",
+    "S": "minecraft:cyan_wool"
+  },
+  "result": {
+    "id": "imperium:celtic_chieftain_chestplate",
+    "count": 1
+  }
+}

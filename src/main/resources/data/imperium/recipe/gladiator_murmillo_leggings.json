@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "minecraft:copper_ingot",
+    "S": "minecraft:leather"
+  },
+  "result": {
+    "id": "imperium:gladiator_murmillo_leggings",
+    "count": 1
+  }
+}

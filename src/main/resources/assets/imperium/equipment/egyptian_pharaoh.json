@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -14778702
+        },
+        "texture": "imperium:egyptian_pharaoh_dye"
+      },
+      {
+        "texture": "imperium:egyptian_pharaoh"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -14778702
+        },
+        "texture": "imperium:egyptian_pharaoh_dye"
+      },
+      {
+        "texture": "imperium:egyptian_pharaoh"
+      }
+    ]
+  }
+}

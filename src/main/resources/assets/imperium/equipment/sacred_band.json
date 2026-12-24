@@ -2,10 +2,22 @@
   "layers": {
     "humanoid": [
       {
+        "dyeable": {
+          "color_when_undyed": -8119148
+        },
+        "texture": "imperium:sacred_band_dye"
+      },
+      {
         "texture": "imperium:sacred_band"
       }
     ],
     "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -8119148
+        },
+        "texture": "imperium:sacred_band_dye"
+      },
       {
         "texture": "imperium:sacred_band"
       }

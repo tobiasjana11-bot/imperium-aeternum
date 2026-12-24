@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -5233620
+        },
+        "texture": "imperium:parthian_cataphract_dye"
+      },
+      {
+        "texture": "imperium:parthian_cataphract"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -5233620
+        },
+        "texture": "imperium:parthian_cataphract_dye"
+      },
+      {
+        "texture": "imperium:parthian_cataphract"
+      }
+    ]
+  }
+}

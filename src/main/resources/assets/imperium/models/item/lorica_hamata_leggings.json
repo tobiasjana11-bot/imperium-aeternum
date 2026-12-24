@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imperium:item/lorica_hamata_leggings_dye",
+    "layer1": "imperium:item/lorica_hamata_leggings"
+  }
+}

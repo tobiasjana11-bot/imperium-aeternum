@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "imperium:item/lorica_segmentata_boots"
+    "layer0": "imperium:item/lorica_segmentata_boots_dye",
+    "layer1": "imperium:item/lorica_segmentata_boots"
   }
 }

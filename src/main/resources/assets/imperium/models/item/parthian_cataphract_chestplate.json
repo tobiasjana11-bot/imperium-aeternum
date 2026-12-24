@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imperium:item/parthian_cataphract_chestplate_dye",
+    "layer1": "imperium:item/parthian_cataphract_chestplate"
+  }
+}

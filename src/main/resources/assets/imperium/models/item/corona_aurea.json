@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "imperium:item/corona_aurea"
+    "layer0": "imperium:item/corona_aurea_dye",
+    "layer1": "imperium:item/corona_aurea"
   }
 }

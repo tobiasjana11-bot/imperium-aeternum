@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6022110
+        },
+        "texture": "imperium:lorica_squamata_dye"
+      },
+      {
+        "texture": "imperium:lorica_squamata"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -6022110
+        },
+        "texture": "imperium:lorica_squamata_dye"
+      },
+      {
+        "texture": "imperium:lorica_squamata"
+      }
+    ]
+  }
+}

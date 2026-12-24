@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "minecraft:leather",
+    "S": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "imperium:berserker_leggings",
+    "count": 1
+  }
+}

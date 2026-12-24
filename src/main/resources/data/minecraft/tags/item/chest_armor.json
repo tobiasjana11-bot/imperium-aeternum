@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:lorica_segmentata_chestplate",
+    "imperium:lorica_hamata_chestplate",
+    "imperium:lorica_squamata_chestplate",
+    "imperium:lorica_musculata_chestplate",
+    "imperium:praetorian_guard_chestplate",
+    "imperium:gladiator_murmillo_chestplate",
+    "imperium:sacred_band_chestplate",
+    "imperium:greek_hoplite_chestplate",
+    "imperium:parthian_cataphract_chestplate",
+    "imperium:berserker_chestplate",
+    "imperium:celtic_chieftain_chestplate",
+    "imperium:egyptian_pharaoh_chestplate"
+  ]
+}

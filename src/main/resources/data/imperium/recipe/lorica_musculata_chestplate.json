@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "MSM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:gold_ingot",
+    "S": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "imperium:lorica_musculata_chestplate",
+    "count": 1
+  }
+}

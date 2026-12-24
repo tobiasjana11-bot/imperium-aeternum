@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "dyeable": {
+          "color_when_undyed": -8644462
+        },
+        "texture": "imperium:praetorian_guard_dye"
+      },
+      {
+        "texture": "imperium:praetorian_guard"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -8644462
+        },
+        "texture": "imperium:praetorian_guard_dye"
+      },
+      {
+        "texture": "imperium:praetorian_guard"
+      }
+    ]
+  }
+}

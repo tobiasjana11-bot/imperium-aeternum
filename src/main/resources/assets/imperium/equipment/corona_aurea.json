@@ -2,10 +2,22 @@
   "layers": {
     "humanoid": [
       {
+        "dyeable": {
+          "color_when_undyed": -4580832
+        },
+        "texture": "imperium:corona_aurea_dye"
+      },
+      {
         "texture": "imperium:corona_aurea"
       }
     ],
     "humanoid_leggings": [
+      {
+        "dyeable": {
+          "color_when_undyed": -4580832
+        },
+        "texture": "imperium:corona_aurea_dye"
+      },
       {
         "texture": "imperium:corona_aurea"
       }
