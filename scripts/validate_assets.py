@@ -65,7 +65,7 @@ for folder in (ASSETS / "textures/block", ASSETS / "textures/item"):
             labpbr_pairs += 1
 
 # Verify Nano Banana 3 High-DPI GUI panels & 1.21.4 painting variants
-for gui_tex in ("cursus_honorum_bg.png", "codex_imperii_book.png", "config_tablet.png"):
+for gui_tex in ("cursus_honorum_bg.png", "codex_imperii_book.png", "config_tablet.png", "quest_log_bg.png", "world_map_bg.png"):
     gp = ASSETS / "textures/gui" / gui_tex
     if not gp.exists() or not gp.with_name(gp.name + ".mcmeta").exists():
         errors.append(f"Missing Nano Banana 3 GUI panel or .mcmeta: {gp}")

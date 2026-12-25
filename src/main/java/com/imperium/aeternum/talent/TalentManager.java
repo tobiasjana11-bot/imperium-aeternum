@@ -100,6 +100,7 @@ public final class TalentManager extends PersistentState {
             state.markDirty();
             applyAttributes(player, data);
             ImperiumNetworking.syncTalentData(player, false);
+            com.imperium.aeternum.quest.QuestManager.recordProgress(player, com.imperium.aeternum.quest.QuestObjectiveType.UNLOCK_TALENT, 1, node.id);
             player.sendMessage(Text.literal("✨ Talent freigeschaltet: " + node.title + " (" + node.description + ")").formatted(Formatting.GOLD), true);
             return true;
         }

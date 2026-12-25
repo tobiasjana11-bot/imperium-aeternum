@@ -47,6 +47,10 @@ public class ImperiumMod implements ModInitializer {
         ModVillagers.initialize();
         AntiquitasWorldgen.initialize();
         ImperiumNetworking.registerPayloads();
+        com.imperium.aeternum.quest.QuestNetworking.registerPayloads();
+        com.imperium.aeternum.quest.QuestManager.initialize();
+        com.imperium.aeternum.map.WorldMapNetworking.registerPayloads();
+        com.imperium.aeternum.map.MapDiscoveryManager.initialize();
         ImperiumCommands.initialize();
 
         ServerTickEvents.END_SERVER_TICK.register(ArenaWaveManager::tick);
@@ -61,6 +65,8 @@ public class ImperiumMod implements ModInitializer {
             var player = handler.getPlayer();
             TalentManager.applyAttributes(player, TalentManager.get(player));
             ImperiumNetworking.syncTalentData(player, false);
+            com.imperium.aeternum.quest.QuestNetworking.syncQuests(player, false);
+            com.imperium.aeternum.map.WorldMapNetworking.syncMap(player, false);
             if (ImperiumConfig.get().giveStarterCodex
                     && !player.getInventory().contains(new ItemStack(ModItems.CODEX_IMPERII))
                     && TalentManager.get(player).getGloria() == 0) {
@@ -68,6 +74,6 @@ public class ImperiumMod implements ModInitializer {
             }
         });
 
-        LOGGER.info("IMPERIUM: AETERNUM v2.0.0 Ready! 10 Faction Structures + Foedus Diplomacy + Contubernium Cohorts + 64x HD LabPBR 1.3 + Nano Banana 3 GUIs & Frescoes.");
+        LOGGER.info("IMPERIUM: AETERNUM v2.1.0 Ready! 20 WoW Quests [L] + Discoverable Fog-of-War World Map [M] + 64x HD LabPBR 1.3.");
     }
 }

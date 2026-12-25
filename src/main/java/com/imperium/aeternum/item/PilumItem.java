@@ -35,6 +35,9 @@ public class PilumItem extends Item {
             PilumProjectileEntity proj = new PilumProjectileEntity(world, user, stack.copyWithCount(1));
             proj.setVelocity(user, user.getPitch(), user.getYaw(), 0.0f, 2.35f, 0.85f);
             world.spawnEntity(proj);
+            if (user instanceof net.minecraft.server.network.ServerPlayerEntity sp) {
+                com.imperium.aeternum.quest.QuestManager.recordProgress(sp, com.imperium.aeternum.quest.QuestObjectiveType.THROW_PILUM, 1, "pilum");
+            }
             if (!user.isCreative()) {
                 stack.decrement(1);
             }

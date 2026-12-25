@@ -142,6 +142,7 @@ public final class ArenaWaveManager {
         for (ServerPlayerEntity p : arena.world.getPlayers()) {
             if (p.getBlockPos().isWithinDistance(arena.altarPos, 40)) {
                 TalentManager.addGloria(p, 150 * arena.tier);
+                com.imperium.aeternum.quest.QuestManager.recordProgress(p, com.imperium.aeternum.quest.QuestObjectiveType.WIN_ARENA, 1, "arena");
                 p.sendMessage(Text.literal("🏆 TRIUMPH! Du hast alle 5 Arena-Wellen bezwungen! Die Triumph-Schatztruhe ist auf der Ara Arenae erschienen!").formatted(Formatting.GOLD, Formatting.BOLD), false);
             }
         }

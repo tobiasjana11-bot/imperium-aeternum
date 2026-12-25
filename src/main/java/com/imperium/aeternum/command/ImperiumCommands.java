@@ -76,6 +76,19 @@ public final class ImperiumCommands {
                                     player.sendMessage(Text.literal("🔄 Alle Talentpunkte im Cursus Honorum wurden zurückgesetzt!").formatted(Formatting.GREEN), false);
                                     return 1;
                                 }))
+                        .then(CommandManager.literal("quests")
+                                .executes(ctx -> {
+                                    ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                                    com.imperium.aeternum.quest.QuestManager.recordProgress(player, com.imperium.aeternum.quest.QuestObjectiveType.OPEN_QUEST_OR_CODEX, 1, "command");
+                                    com.imperium.aeternum.quest.QuestNetworking.syncQuests(player, true);
+                                    return 1;
+                                }))
+                        .then(CommandManager.literal("map")
+                                .executes(ctx -> {
+                                    ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                                    com.imperium.aeternum.map.WorldMapNetworking.syncMap(player, true);
+                                    return 1;
+                                }))
                         .then(CommandManager.literal("factions")
                                 .executes(ctx -> {
                                     ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();

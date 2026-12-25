@@ -91,7 +91,11 @@ public final class ImperiumNetworking {
                 context.server().execute(() -> syncTalentData(context.player(), payload.openGui())));
 
         ServerPlayNetworking.registerGlobalReceiver(CycleCohortCommandPayload.ID, (payload, context) ->
-                context.server().execute(() -> com.imperium.aeternum.diplomacy.CohortManager.cycleCommand(context.player())));
+                context.server().execute(() -> {
+                    com.imperium.aeternum.diplomacy.CohortManager.cycleCommand(context.player());
+                    com.imperium.aeternum.quest.QuestManager.recordProgress(context.player(), com.imperium.aeternum.quest.QuestObjectiveType.RECRUIT_OR_COMMAND_COHORT, 1, "cohort");
+                    com.imperium.aeternum.quest.QuestManager.recordProgress(context.player(), com.imperium.aeternum.quest.QuestObjectiveType.USE_TESTUDO, 1, "cohort");
+                }));
     }
 
     public static void syncTalentData(ServerPlayerEntity player, boolean openGui) {

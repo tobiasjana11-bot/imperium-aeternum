@@ -19,6 +19,7 @@ public class CodexImperiiItem extends Item {
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         if (!world.isClient && user instanceof ServerPlayerEntity serverPlayer) {
+            com.imperium.aeternum.quest.QuestManager.recordProgress(serverPlayer, com.imperium.aeternum.quest.QuestObjectiveType.OPEN_QUEST_OR_CODEX, 1, "codex");
             ImperiumNetworking.openCodexGui(serverPlayer);
         }
         return ActionResult.SUCCESS;

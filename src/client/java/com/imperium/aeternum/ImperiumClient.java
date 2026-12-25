@@ -105,6 +105,9 @@ public class ImperiumClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ImperiumNetworking.OpenCodexPayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new CodexImperiiScreen())));
 
-        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM v2.0.0 — Client renderers, Nano Banana 3 GUIs, 3D Projectiles & Cohort Key [R] registered!");
+        com.imperium.aeternum.client.quest.QuestClientInit.initializeClient();
+        com.imperium.aeternum.client.map.WorldMapClientInit.initializeClient();
+
+        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM v2.1.0 — Quest Log [L], Fog-of-War World Map [M], Cohort [R], Cursus [K] & Config [O] registered!");
     }
 }

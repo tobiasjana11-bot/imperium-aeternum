@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPERIUM: AETERNUM — Desktop Launcher v2.1.0</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --gold-1: #f7df99;
+      --gold-2: #d8a748;
+      --gold-3: #9e6c1f;
+      --crimson: #8f1d24;
+      --crimson-bright: #b92b34;
+      --obsidian: #0d0b0a;
+      --panel-bg: rgba(18, 14, 11, 0.80);
+      --panel-border: rgba(216, 167, 72, 0.30);
+      --text-main: #f6efe2;
+      --text-muted: #c2b49b;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(102deg, rgba(11, 8, 6, 0.94) 0%, rgba(16, 11, 8, 0.82) 44%, rgba(16, 11, 8, 0.34) 76%, rgba(11, 8, 6, 0.58) 100%),
+        linear-gradient(0deg, rgba(10, 7, 5, 0.92) 0%, rgba(10, 7, 5, 0.12) 42%, rgba(10, 7, 5, 0.45) 100%),
+        url("hero.jpg") center center / cover no-repeat;
+      transform: scale(1.02);
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(520px, 600px) 1fr;
+      gap: 24px;
+      padding: 28px 34px;
+    }
+
+    /* Left Command Column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .spqr-crest {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid rgba(247, 223, 153, 0.65);
+      box-shadow: 0 0 24px rgba(216, 167, 72, 0.38), inset 0 0 12px rgba(255, 232, 168, 0.25);
+      object-fit: cover;
+      background: #1a120c;
+    }
+
+    .brand-title {
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff5d6 0%, var(--gold-1) 45%, var(--gold-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
+    }
+
+    .brand-sub {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pill-version {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(143, 29, 36, 0.72);
+      border: 1px solid rgba(247, 223, 153, 0.35);
+      color: #fde9b8;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .pill-update {
+      display: none;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(216, 167, 72, 0.22);
+      border: 1px solid var(--gold-1);
+      color: var(--gold-1);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .lead-copy {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #dfd3bf;
+      max-width: 540px;
+    }
+
+    /* Status Chips */
+    .chips-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(10px);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #6b5e4d;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .chip.ready .chip-dot {
+      background: var(--ok);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.75);
+    }
+
+    .chip-meta {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* RAM Selector */
+    .control-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .ram-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ram-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ram-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ram-btn {
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 167, 72, 0.35);
+      background: rgba(30, 22, 16, 0.85);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .ram-btn:hover {
+      border-color: var(--gold-1);
+      color: var(--text-main);
+    }
+
+    .ram-btn.active {
+      background: linear-gradient(180deg, rgba(216, 167, 72, 0.32), rgba(158, 108, 31, 0.38));
+      border-color: var(--gold-1);
+      color: #fff6dc;
+      box-shadow: 0 0 14px rgba(216, 167, 72, 0.3);
+    }
+
+    /* Primary Golden CTA */
+    .cta-wrap {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .btn-play {
+      flex: 1;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid #ffebb3;
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1c1205;
+      background: linear-gradient(180deg, #fce8a8 0%, #e1ae49 52%, #b57b22 100%);
+      box-shadow: 0 8px 28px rgba(216, 167, 72, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-play:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 34px rgba(247, 223, 153, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      filter: brightness(1.05);
+    }
+
+    .btn-play:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-play:disabled {
+      cursor: wait;
+      opacity: 0.75;
+      filter: saturate(0.75);
+    }
+
+    .btn-secondary {
+      cursor: pointer;
+      padding: 0 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(216, 167, 72, 0.38);
+      background: rgba(24, 18, 13, 0.84);
+      color: var(--gold-1);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(45, 33, 21, 0.92);
+      border-color: var(--gold-1);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Progress & Live Log */
+    .progress-card {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(12, 9, 7, 0.88);
+      border: 1px solid rgba(216, 167, 72, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 152px;
+      max-height: 170px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--gold-1);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-3), var(--gold-1));
+      box-shadow: 0 0 12px rgba(247, 223, 153, 0.65);
+      transition: width 0.25s ease;
+    }
+
+    .log-box {
+      flex: 1;
+      overflow-y: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cfc3af;
+      user-select: text;
+      padding-right: 4px;
+    }
+
+    .log-box::-webkit-scrollbar {
+      width: 5px;
+    }
+    .log-box::-webkit-scrollbar-thumb {
+      background: rgba(216, 167, 72, 0.35);
+      border-radius: 4px;
+    }
+
+    .log-line {
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+    .log-time {
+      color: #8b7d68;
+      margin-right: 6px;
+    }
+    .log-success { color: var(--ok); }
+    .log-error { color: var(--err); }
+    .log-info { color: #e2d5be; }
+
+    /* Right Column (Keybinds + Quick Actions) */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .keybind-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(15, 11, 8, 0.78);
+      border: 1px solid rgba(216, 167, 72, 0.30);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-kicker {
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-1);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .key-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .key-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: rgba(216, 167, 72, 0.18);
+      border: 1px solid rgba(247, 223, 153, 0.55);
+      color: var(--gold-1);
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 12px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .folder-bar {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .folder-bar .btn-secondary {
+      flex: 1;
+      height: 40px;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: rgba(218, 203, 178, 0.72);
+      text-align: right;
+      max-width: 340px;
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <main class="app">
+    <section class="left-col">
+      <div>
+        <header class="brand-row">
+          <img class="spqr-crest" src="icon.png" alt="SPQR" />
+          <div>
+            <h1 class="brand-title">IMPERIUM: AETERNUM</h1>
+            <div class="brand-sub">
+              <span class="pill-version">v2.1.0 • MC 1.21.4</span>
+              <span id="updatePill" class="pill-update">Update verfügbar</span>
+              <span>Fabric + Iris LabPBR 1.3</span>
+            </div>
+          </div>
+        </header>
+
+        <p class="lead-copy">
+          Ein-Klick-Setup für das Römische Weltreich: installiert automatisch Fabric 1.21.4,
+          Sodium, Iris Shaders &amp; Complementary Unbound (LabPBR 1.3) in ein isoliertes Profil —
+          direkt verbunden mit deinem offiziellen Minecraft-Account.
+        </p>
+
+        <div class="chips-grid">
+          <div id="chipFabric" class="chip">
+            <span class="chip-dot"></span>
+            <span>Fabric 1.21.4</span>
+            <span class="chip-meta">0.16.10</span>
+          </div>
+          <div id="chipImperium" class="chip">
+            <span class="chip-dot"></span>
+            <span>IMPERIUM v2.1.0</span>
+            <span class="chip-meta">Mod</span>
+          </div>
+          <div id="chipIris" class="chip">
+            <span class="chip-dot"></span>
+            <span>Sodium + Iris Shaders</span>
+            <span class="chip-meta">FPS &amp; PBR</span>
+          </div>
+          <div id="chipShader" class="chip">
+            <span class="chip-dot"></span>
+            <span>Complementary LabPBR 1.3</span>
+            <span class="chip-meta">RP_MODE=3</span>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="ram-row">
+            <span class="ram-label">Arbeitsspeicher (RAM)</span>
+            <div class="ram-pills" role="group" aria-label="RAM Auswahl">
+              <button type="button" class="ram-btn active" data-ram="4G">4 GB</button>
+              <button type="button" class="ram-btn" data-ram="6G">6 GB</button>
+              <button type="button" class="ram-btn" data-ram="8G">8 GB</button>
+            </div>
+          </div>
+
+          <div class="cta-wrap">
+            <button id="playBtn" type="button" class="btn-play">⚔️ INSTALLIEREN &amp; PLAY</button>
+            <button id="reinstallBtn" type="button" class="btn-secondary" title="Mods &amp; Shader neu prüfen/aktualisieren">↻ Sync</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span id="stepText">Prüfe lokale Minecraft-Installation...</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="bar-track">
+          <div id="barFill" class="bar-fill"></div>
+        </div>
+        <div id="logBox" class="log-box"></div>
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="keybind-card">
+        <div class="card-kicker">
+          <span>Steuerung im Imperium</span>
+          <span>S.P.Q.R.</span>
+        </div>
+        <div class="key-list">
+          <div class="key-item"><kbd>L</kbd><span>Quests</span></div>
+          <div class="key-item"><kbd>K</kbd><span>Cursus Honorum</span></div>
+          <div class="key-item"><kbd>R</kbd><span>Kohorte</span></div>
+          <div class="key-item"><kbd>O</kbd><span>Einstellungen</span></div>
+        </div>
+      </div>
+
+      <div class="folder-bar">
+        <button id="openFolderBtn" type="button" class="btn-secondary">📂 Spielordner öffnen</button>
+      </div>
+
+      <p class="footer-note" id="pathHint">
+        Isoliertes Verzeichnis: %APPDATA%\.imperium-aeternum — deine bestehenden .minecraft Welten bleiben 100 % sicher.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      ram: "4G",
+      readyToPlay: false,
+      busy: false,
+      lastLogCount: 0
+    };
+
+    const playBtn = document.getElementById("playBtn");
+    const reinstallBtn = document.getElementById("reinstallBtn");
+    const openFolderBtn = document.getElementById("openFolderBtn");
+    const stepText = document.getElementById("stepText");
+    const percentText = document.getElementById("percentText");
+    const barFill = document.getElementById("barFill");
+    const logBox = document.getElementById("logBox");
+    const pathHint = document.getElementById("pathHint");
+    const updatePill = document.getElementById("updatePill");
+
+    function setRAM(ram) {
+      state.ram = ram;
+      document.querySelectorAll(".ram-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ram === ram);
+      });
+    }
+
+    document.querySelectorAll(".ram-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!state.busy) setRAM(btn.dataset.ram);
+      });
+    });
+
+    function appendLocalLog(level, msg) {
+      const now = new Date().toTimeString().slice(0, 8);
+      const div = document.createElement("div");
+      div.className = "log-line log-" + level;
+      div.innerHTML = `<span class="log-time">[${now}]</span>${escapeHtml(msg)}`;
+      logBox.appendChild(div);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderProgress(snap) {
+      if (!snap) return;
+      if (snap.step) stepText.textContent = snap.step;
+      const pct = Math.max(0, Math.min(100, snap.percent || 0));
+      percentText.textContent = pct + "%";
+      barFill.style.width = pct + "%";
+
+      if (Array.isArray(snap.logs) && snap.logs.length > 0) {
+        logBox.innerHTML = "";
+        for (const entry of snap.logs) {
+          const div = document.createElement("div");
+          div.className = "log-line log-" + (entry.level || "info");
+          div.innerHTML = `<span class="log-time">[${escapeHtml(entry.time || "")}]</span>${escapeHtml(entry.message || "")}`;
+          logBox.appendChild(div);
+        }
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      if (snap.running) {
+        setBusy(true);
+      } else if (state.busy && (snap.done || snap.error)) {
+        setBusy(false);
+        refreshStatus();
+      }
+    }
+
+    function setBusy(busy) {
+      state.busy = busy;
+      playBtn.disabled = busy;
+      reinstallBtn.disabled = busy;
+      if (busy) {
+        playBtn.textContent = "⏳ INSTALLIERE IMPERIUM...";
+      } else {
+        playBtn.textContent = state.readyToPlay ? "⚔️ PLAY (MINECRAFT STARTEN)" : "⚔️ INSTALLIEREN & PLAY";
+      }
+    }
+
+    function updateChips(st) {
+      document.getElementById("chipFabric").classList.toggle("ready", !!st.fabricInstalled);
+      document.getElementById("chipImperium").classList.toggle("ready", !!st.imperiumInstalled);
+      document.getElementById("chipIris").classList.toggle("ready", !!(st.irisInstalled && st.sodiumInstalled));
+      document.getElementById("chipShader").classList.toggle("ready", !!(st.shaderInstalled && st.irisConfigured && st.labPbrConfigured));
+
+      state.readyToPlay = !!st.readyToPlay;
+      if (st.ram) setRAM(st.ram);
+      if (st.gameDir) {
+        pathHint.textContent = "Isoliertes Verzeichnis: " + st.gameDir + " — bestehende .minecraft Welten bleiben 100 % sicher.";
+      }
+      if (st.updateAvailable && st.latestVersion) {
+        updatePill.style.display = "inline-block";
+        updatePill.textContent = "Neu: v" + st.latestVersion;
+      }
+      if (!state.busy) {
+        playBtn.textContent = state.readyToPlay ? "⚔️ PLAY (MINECRAFT STARTEN)" : "⚔️ INSTALLIEREN & PLAY";
+        if (state.readyToPlay) {
+          stepText.textContent = "IMPERIUM: AETERNUM ist spielbereit!";
+          percentText.textContent = "100%";
+          barFill.style.width = "100%";
+        } else {
+          stepText.textContent = "Bereit für automatische 1-Klick-Installation";
+        }
+      }
+    }
+
+    async function refreshStatus() {
+      try {
+        const res = await fetch("/api/status");
+        if (!res.ok) return;
+        const st = await res.json();
+        updateChips(st);
+        if (logBox.childElementCount === 0) {
+          appendLocalLog("info", st.readyToPlay
+            ? `Profil gefunden (${st.installedMods.length} Mods, ${st.installedShaders.length} Shader). Klicke auf PLAY!`
+            : "Klicke auf „INSTALLIEREN & PLAY“ für automatisches Fabric 1.21.4 + Iris LabPBR 1.3 Setup.");
+        }
+      } catch (e) {
+        appendLocalLog("error", "Statusabfrage fehlgeschlagen: " + e.message);
+      }
+    }
+
+    // Live SSE progress stream with automatic polling fallback
+    function connectProgressStream() {
+      try {
+        const es = new EventSource("/api/progress/stream");
+        es.onmessage = (ev) => {
+          try {
+            const snap = JSON.parse(ev.data);
+            if (snap.running || snap.done || snap.error || (snap.logs && snap.logs.length > 0)) {
+              renderProgress(snap);
+            }
+          } catch (_) {}
+        };
+        es.onerror = () => {
+          es.close();
+          setInterval(async () => {
+            if (!state.busy) return;
+            try {
+              const r = await fetch("/api/progress");
+              if (r.ok) renderProgress(await r.json());
+            } catch (_) {}
+          }, 800);
+        };
+      } catch (_) {}
+    }
+
+    playBtn.addEventListener("click", async () => {
+      if (state.busy) return;
+      setBusy(true);
+      appendLocalLog("info", state.readyToPlay
+        ? `Starte offiziellen Minecraft Launcher (${state.ram} RAM)...`
+        : `Starte automatisches Setup + Minecraft Launcher (${state.ram} RAM)...`);
+      try {
+        const res = await fetch("/api/play", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ram: state.ram })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          appendLocalLog("error", data.error || "Start fehlgeschlagen.");
+        } else {
+          appendLocalLog("success", "Offizieller Minecraft Launcher gestartet (" + (data.launchedVia || "OK") + "). Wähle oben das Profil „IMPERIUM: AETERNUM“ & klicke Spielen!");
+        }
+      } catch (e) {
+        appendLocalLog("error", "Verbindungsfehler: " + e.message);
+      } finally {
+        setBusy(false);
+        refreshStatus();
+      }
+    });
+
+    reinstallBtn.addEventListener("click", async () => {
+      if (state.busy) return;
+      setBusy(true);
+      try {
+        await fetch("/api/install", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ram: state.ram })
+        });
+      } catch (e) {
+        appendLocalLog("error", "Sync fehlgeschlagen: " + e.message);
+        setBusy(false);
+      }
+    });
+
+    openFolderBtn.addEventListener("click", async () => {
+      try {
+        await fetch("/api/open-folder", { method: "POST" });
+      } catch (_) {}
+    });
+
+    // Heartbeat & clean shutdown on window close
+    setInterval(() => {
+      fetch("/api/heartbeat", { method: "POST" }).catch(() => {});
+    }, 3000);
+
+    let shutdownSent = false;
+    function sendShutdown() {
+      if (shutdownSent) return;
+      shutdownSent = true;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/shutdown");
+      }
+    }
+    window.addEventListener("pagehide", sendShutdown);
+    window.addEventListener("beforeunload", sendShutdown);
+
+    connectProgressStream();
+    refreshStatus();
+  </script>
+</body>
+</html>

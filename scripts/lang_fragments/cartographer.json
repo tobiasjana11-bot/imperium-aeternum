@@ -1,0 +1,26 @@
+{
+  "de_de": {
+    "key.imperium.world_map": "Tabula Orbis (Weltkarte) öffnen",
+    "gui.imperium.world_map.title": "Tabula Orbis — Weltkarte der Antike",
+    "gui.imperium.world_map.tab_fog": "Entdeckungskarte (Fog of War)",
+    "gui.imperium.world_map.tab_atlas": "Imperium-Atlas (13 Regionen)",
+    "gui.imperium.world_map.center": "Zentrieren",
+    "gui.imperium.world_map.close": "Schließen",
+    "gui.imperium.world_map.undiscovered": "Unentdecktes Gebiet",
+    "gui.imperium.world_map.grand_explorer": "Weltentdecker der Antike",
+    "hud.imperium.zone_discovered": "ENTDECKT: %s",
+    "hud.imperium.map_hint": "[M] Karte"
+  },
+  "en_us": {
+    "key.imperium.world_map": "Open Tabula Orbis (World Map)",
+    "gui.imperium.world_map.title": "Tabula Orbis — World Map of Antiquity",
+    "gui.imperium.world_map.tab_fog": "Exploration Map (Fog of War)",
+    "gui.imperium.world_map.tab_atlas": "Imperium Atlas (13 Regions)",
+    "gui.imperium.world_map.center": "Center",
+    "gui.imperium.world_map.close": "Close",
+    "gui.imperium.world_map.undiscovered": "Unexplored Territory",
+    "gui.imperium.world_map.grand_explorer": "Grand Explorer of Antiquity",
+    "hud.imperium.zone_discovered": "DISCOVERED: %s",
+    "hud.imperium.map_hint": "[M] Map"
+  }
+}

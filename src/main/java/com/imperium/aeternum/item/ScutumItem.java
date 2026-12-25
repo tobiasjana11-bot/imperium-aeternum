@@ -31,6 +31,9 @@ public class ScutumItem extends ShieldItem {
                 user.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 120, 0));
                 user.playSound(SoundEvents.ITEM_SHIELD_BLOCK, 1.0f, 0.85f);
                 user.sendMessage(Text.literal("🛡️ TESTUDO! Schildwall aktiviert!").formatted(Formatting.GOLD), true);
+                if (user instanceof net.minecraft.server.network.ServerPlayerEntity sp) {
+                    com.imperium.aeternum.quest.QuestManager.recordProgress(sp, com.imperium.aeternum.quest.QuestObjectiveType.USE_TESTUDO, 1, "scutum");
+                }
             }
             user.setCurrentHand(hand);
             return ActionResult.CONSUME;
