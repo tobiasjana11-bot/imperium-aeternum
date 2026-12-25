@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IMPERIUM: AETERNUM v1.2 Pro-Studio — Antikes-Rom-Mod (32x HD · Iris LabPBR · Custom Audio · Fabric 1.21.4)</title>
-  <meta name="description" content="IMPERIUM: AETERNUM v1.2.0 Pro-Studio für Minecraft 1.21.4 (Fabric + GeckoLib 4 + Iris LabPBR 1.3): 6 eigene .ogg-Sounds, Blockbench .bbmodel Projekte, animierte LabPBR-Blöcke, Ingame-Buch- & Config-GUI, 8 Erfolge, 10 Fraktionen & 13 Biome.">
+  <title>IMPERIUM: AETERNUM v2.0.0 — Top-10 Chart Edition · Antikes-Rom-Mod (64x HD · Iris LabPBR 1.3 · Fabric 1.21.4)</title>
+  <meta name="description" content="IMPERIUM: AETERNUM v2.0.0 Top-10 Chart Edition für Minecraft 1.21.4 (Fabric + GeckoLib 4 + Iris LabPBR 1.3): 10 natürliche Worldgen-Imperien, Foedus & Fama Diplomatie, 8-Mann-Contubernium [R], 4 3D-Modelle (3-Sitzer Kriegselefant, Maximus, Arenalöwe, Quadriga), Weinbau & Thermen, 7 Pompeji-Fresken (256px/Block) & 12 färbbare Rüstungssets.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' https://cdn.jsdelivr.net;">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,51 +18,394 @@
   <div class="container nav-inner">
     <a href="#top" class="brand">
       <img src="assets/icon.png" alt="IMPERIUM: AETERNUM Icon" width="38" height="38">
-      <span class="brand-title">IMPERIUM: AETERNUM <small style="color:var(--gold); font-size:0.72rem;">v1.3 ARMORY</small></span>
+      <span class="brand-title">IMPERIUM: AETERNUM <small style="color:var(--gold); font-size:0.72rem;">v2.0.0 TOP-10</small></span>
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#armor-studio">12 Rüstungen &amp; Trims</a>
-      <a href="#viewer-3d">3D-Bosse</a>
-      <a href="#iris-shaders">Iris &amp; Audio</a>
-      <a href="#factions">10 Fraktionen</a>
-      <a href="#arena">Amphitheater</a>
-      <a href="#talents">Talentsystem</a>
-      <a href="#install">Installation</a>
+      <a href="#empires-diplomacy">Diplomatie &amp; Kohorten</a>
+      <a href="#iris-shaders">Iris Vorher/Nachher</a>
+      <a href="#viewer-3d">4× 3D-Modelle</a>
+      <a href="#living-antiquity">Wein &amp; Thermen</a>
+      <a href="#pompeii-gallery">Pompeji-Galerie</a>
+      <a href="#armor-studio">12 Rüstungen</a>
+      <a href="#talents">Talente</a>
+      <a href="#install">Download</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum/raw/main/releases/imperium-aeternum-1.3.0%2B1.21.4.jar">⬇ v1.3 .jar Download</a>
+      <a class="btn btn-primary btn-sm" href="https://raw.githubusercontent.com/tobiasjana11-bot/imperium-aeternum/main/releases/imperium-aeternum-2.0.0%2B1.21.4.jar">⬇ v2.0.0 .jar Download</a>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
+  <!-- HERO (v2.0.0 TOP-10 CHART EDITION) -->
   <section class="hero" style="padding:0;">
-    <img class="hero-bg" src="assets/armor_gallery.jpg" alt="12 antike Rüstungssets in Minecraft 1.21.4: Lorica Segmentata, Musculata, Prätorianer, Murmillo, Hoplit, Pharao, Kataphrakt & Kelte mit Färbung & Armor Trims" fetchpriority="high" width="1600" height="900">
+    <img class="hero-bg" src="assets/nb_hero_top10.jpg" alt="IMPERIUM: AETERNUM v2.0.0 Top-10 Chart Edition: Römische Legionen, Triumphbogen, Kriegselefant mit Howdah-Turm und Kolosseum in Minecraft 1.21.4" fetchpriority="high" width="1344" height="756">
     <div class="hero-vignette" aria-hidden="true"></div>
     <div class="container hero-content">
       <div class="pill-row">
         <span class="pill">🏛️ Minecraft 1.21.4 · Fabric</span>
-        <span class="pill">🛡️ NEU v1.3: 12 Antike Rüstungssets (49 Teile)</span>
-        <span class="pill">🎨 Voll Färbbar (#dyeable) + 11 Armor Trims</span>
-        <span class="pill">✨ Iris LabPBR 1.3 + 6 .ogg Sounds</span>
+        <span class="pill">🏆 v2.0.0 — Top-10 Chart Edition</span>
+        <span class="pill">🦅 NEU: Foedus-Diplomatie &amp; 8-Mann-Contubernium [R]</span>
+        <span class="pill">✨ 64x HD · Native Iris LabPBR 1.3 · 4× GeckoLib 3D</span>
       </div>
       <h1>IMPERIUM: AETERNUM</h1>
       <p class="hero-lead">
-        <strong>v1.3 Grand Ancient Armory:</strong> <strong>12 hochdetaillierte historische Rüstungssets (128×64 HD)</strong> —
-        von <em>Lorica Segmentata, Hamata, Squamata &amp; Musculata</em> bis <em>Prätorianer, Murmillo-Gladiator, Korinthischer Hoplit, Kataphrakt, Kelte &amp; Pharao</em>.
-        Jedes Teil ist am Werkbank-Tisch <strong>einfärbbar (Helmbusch, Tunika &amp; Umhang)</strong> und am Schmiedetisch mit <strong>allen 11 Minecraft-Armor-Trims</strong> verzierbar!
+        <strong>v2.0.0 Top-10 Chart Edition:</strong> Entdecke <strong>10 natürliche Worldgen-Imperien</strong> in <em>imperium:antiquitas</em>,
+        schmiede Bündnisse über <strong>5 <em>Foedus-&amp;-Fama</em>-Rufstufen</strong>, befehlige dein <strong>8-Mann-<em>Contubernium</em> (<kbd class="keycap">R</kbd>)</strong>,
+        reite den <strong>3-Sitzer-Kriegselefanten &amp; die Römische Quadriga</strong>, keltere <strong>Terroir-<em>Falerner</em></strong> und schmücke deine Villa mit <strong>7 Pompeji-Fresken (256px/Block)</strong>!
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/tobiasjana11-bot/imperium-aeternum/raw/main/releases/imperium-aeternum-1.3.0%2B1.21.4.jar">⬇ v1.3.0 herunterladen (.jar · 12 Rüstungen)</a>
-        <a class="btn btn-crimson" href="https://drive.google.com/drive/folders/1zM3Wa9fzw6YNdbrzyPI-AI2HajasnDqr" target="_blank" rel="noopener noreferrer">☁️ Google Drive Paket</a>
-        <a class="btn btn-ghost" href="#armor-studio">🎨 Live 3D-Rüstungen färben &amp; trimmen</a>
+        <a class="btn btn-primary" href="https://raw.githubusercontent.com/tobiasjana11-bot/imperium-aeternum/main/releases/imperium-aeternum-2.0.0%2B1.21.4.jar">⬇ v2.0.0+1.21.4 herunterladen (.jar)</a>
+        <a class="btn btn-crimson" href="https://github.com/tobiasjana11-bot/imperium-aeternum/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">🏷️ GitHub Release v2.0.0</a>
+        <a class="btn btn-ghost" href="#iris-shaders">✨ Iris LabPBR Vorher/Nachher testen</a>
       </div>
       <div class="stat-strip">
-        <div class="stat-card"><strong>49 Teile</strong><span>12 Antike Rüstungssets</span></div>
-        <div class="stat-card"><strong>16M+</strong><span>Färbe-Farben (#dyeable)</span></div>
-        <div class="stat-card"><strong>11 Trims</strong><span>Alle 1.21.4 Armor Trims</span></div>
-        <div class="stat-card"><strong>10 / 13</strong><span>Fraktionen &amp; Biome</span></div>
+        <div class="stat-card"><strong>10 Imperien</strong><span>11 Worldgen-Monumente &amp; 13 Biome</span></div>
+        <div class="stat-card"><strong>8-Mann [R]</strong><span>Contubernium &amp; 5 Foedus-Stufen</span></div>
+        <div class="stat-card"><strong>4× 3D GeckoLib</strong><span>Elefant · Maximus · Löwe · Quadriga</span></div>
+        <div class="stat-card"><strong>49 Rüstungen</strong><span>12 Sets (#dyeable + 12 Trims)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW v2.0.0: 10 NATURAL WORLDGEN EMPIRES, FOEDUS & FAMA DIPLOMACY & CONTUBERNIUM COHORTS -->
+  <section id="empires-diplomacy">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">NEU v2.0.0 · Lebendige Geopolitik &amp; Taktische Kriegsführung</div>
+          <h2>10 Natürliche Worldgen-Imperien, <em>Foedus &amp; Fama</em> Diplomatie &amp; <em>Contubernium</em>-Kohorten (<kbd class="keycap">R</kbd>)</h2>
+          <p class="section-sub">Antike Hochkulturen starten nicht länger blind feindselig, sondern als neutrale <em>Peregrini</em> in ihren eigenen monumentalen Hauptstädten. Handle, schließe Verträge – oder führe deine eigene 8-Mann-Kohorte in den Schildwall!</p>
+        </div>
+      </div>
+
+      <div class="showcase-duo">
+        <figure class="showcase-figure">
+          <img src="assets/nb_worldgen_empires.jpg" alt="Natürliche Worldgen-Monumente der 10 antiken Imperien: Römisches Castrum, Punischer Cothon, Akropolis und Ägyptischer Pylon" loading="lazy" width="1344" height="756">
+          <figcaption><strong>11 Natürliche Worldgen-Monumente:</strong> Verfallener <em>Arcus Temporis</em> in der Overworld + 10 Fraktions-Metropolen (<em>Castrum, Cothon, Akropolis, Pylon, Nemeton, Thingplatz, Atashgah, Dava, Mausoleum &amp; Rebellenlager</em>).</figcaption>
+        </figure>
+        <figure class="showcase-figure">
+          <img src="assets/nb_foedus_diplomacy.jpg" alt="Foedus & Fama Diplomatie und 8-Mann Contubernium in Testudo-Schildkrötenformation mit goldenem Aquila-Legionsadler" loading="lazy" width="1344" height="756">
+          <figcaption><strong><em>Foedus &amp; Fama</em> &amp; <em>Contubernium</em> (<kbd class="keycap">R</kbd>):</strong> Rekrutiere bis zu 8 Krieger mit Denaren/Aurei und kommandiere <em>Sequere, Consiste, Testudo</em> &amp; <em>Pila Mittite!</em> unter dem goldenen <em>Aquila</em>.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-bottom:0.4rem; color:var(--gold-bright);">⚖️ Die 5 Diplomatischen <em>Foedus-&amp;-Fama</em>-Rufstufen (-100 bis +100)</h3>
+      <div class="foedus-scale" role="list" aria-label="5 Diplomatische Foedus-Rufstufen">
+        <div class="foedus-tier hostis" role="listitem">
+          <span>-100 bis -40</span>
+          <strong>1. Hostis</strong>
+          <p>Staatsfeind — Sofortiger Angriff aller Garnisonen &amp; Patrouillen.</p>
+        </div>
+        <div class="foedus-tier suspectus" role="listitem">
+          <span>-39 bis -10</span>
+          <strong>2. Suspectus</strong>
+          <p>Misstraut — Wachsame Grenzposten, keine Söldner-Rekrutierung.</p>
+        </div>
+        <div class="foedus-tier peregrinus" role="listitem">
+          <span>-9 bis +24</span>
+          <strong>3. Peregrinus</strong>
+          <p>Neutral (Standard) — Freie Durchreise, Handel &amp; Basis-Rekrutierung.</p>
+        </div>
+        <div class="foedus-tier hospes" role="listitem">
+          <span>+25 bis +64</span>
+          <strong>4. Hospes</strong>
+          <p>Gastfreund — Vergünstigter Sold &amp; aktive Unterstützung gegen Rivalen.</p>
+        </div>
+        <div class="foedus-tier socius" role="listitem">
+          <span>+65 bis +100</span>
+          <strong>5. Socius Populi</strong>
+          <p>Bundesgenosse — Unerschütterliche Waffenbrüderschaft &amp; Elite-Kohorten.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid" style="margin-bottom:1.5rem;">
+        <article class="card">
+          <div class="card-top"><h3>🦅 8-Mann-<em>Contubernium</em> (<kbd class="keycap">R</kbd>)</h3><span class="tag">4 Befehle</span></div>
+          <p>Heuere verbündete Krieger gegen Silber-Denare an (Kohortenlimit wächst mit deinem <em>Cursus-Honorum</em>-Rang auf 8 Mann). Rotiere per Taste <kbd class="keycap">R</kbd> live durch <strong>Sequere!</strong> (+20 % Marschtempo auf Stein), <strong>Consiste!</strong>, <strong>Testudo!</strong> (Resistenz III + 80 %+ Projektil-Abwehr) und <strong>Pila Mittite!</strong> (koordinierte 20m-Speersalve)!</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>🏛️ Goldener <em>Aquila</em>-Adler</h3><span class="tag">Legions-Relikt</span></div>
+          <p>Führe den <strong>Goldenen Aquila-Legionsadler</strong> (<em>„SIGNIFER, AVANTI!“</em>) für kraftvolle Schlacht-Buffs deiner gesamten Kohorte. Fällt der Träger, startet das dynamische <strong>IGNOMINIA / AQUILA RECEPTA</strong>-Rückeroberungsevent mit dickem Gloria-Bonus!</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>🐘 3-Sitzer-Howdah-Kriegselefant</h3><span class="tag">Zähmbares Mount</span></div>
+          <p>Zähme den kolossalen 3D-Kriegselefanten und besteige als Lenker den gepanzerten <strong>3-Sitzer-Howdah-Kampfturm</strong> – bis zu <strong>2 Soldaten deines Contuberniums</strong> klettern automatisch mit in den Turm und feuern von oben!</p>
+        </article>
+      </div>
+
+      <img class="media-banner" src="assets/nb_boss_war_elephant_howdah.jpg" alt="Gezähmter Karthagischer 3D-Kriegselefant mit 3-Sitzer-Howdah-Kampfturm und brennenden Fackeln" loading="lazy" width="1344" height="756" style="margin-bottom:0;">
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BEFORE/AFTER IRIS SHADERS LABPBR 1.3 SLIDER -->
+  <section id="iris-shaders">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Interaktiver Live-Vergleich · 64x HD Vanilla vs. Native Iris Shaders LabPBR 1.3</div>
+          <h2>Ziehbarer Vorher/Nachher-Shader-Vergleich</h2>
+          <p class="section-sub">Ziehe den goldenen <strong>SPQR-Teiler</strong> über das Bild: Alle 130+ Blöcke &amp; Items liefern direkt in der <code>.jar</code> echte <code>_n.png</code>-Normalen/Parallax-Maps, <code>_s.png</code>-F0-Metallglanz und <code>_glowmask.png</code>-Emissive-Layer mit!</p>
+        </div>
+      </div>
+
+      <div class="shader-compare-wrap">
+        <div class="shader-compare" id="shader-compare-stage">
+          <img class="shader-img-before" src="assets/nb_shader_vanilla_before.jpg" alt="Vorher: IMPERIUM AETERNUM in gestochen scharfer 64x HD Vanilla-Optik ohne Shader" loading="lazy" width="1344" height="756">
+          <img class="shader-img-after" src="assets/nb_shader_iris_after.jpg" alt="Nachher: Pixelidentische Szene mit Iris Shaders und integriertem LabPBR 1.3 Marmor-Glanz, 3D-Normalen und Emissive-Feuerschalen" loading="lazy" width="1344" height="756">
+          <span class="shader-corner-badge before">🌑 VORHER · Vanilla 64x HD</span>
+          <span class="shader-corner-badge after">✨ NACHHER · Iris Shaders LabPBR 1.3</span>
+          <div class="shader-divider" aria-hidden="true">
+            <div class="shader-medallion">
+              <span>SPQR</span>
+              <small>⇄</small>
+            </div>
+          </div>
+          <label for="shader-compare-range" class="eyebrow" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Vorher/Nachher Shader-Vergleich zwischen Vanilla 64x HD und Iris Shaders LabPBR 1.3 verschieben</label>
+          <input id="shader-compare-range" class="shader-overlay-range" type="range" min="0" max="100" step="0.5" value="50">
+        </div>
+        <div class="shader-controls-bar">
+          <span id="shader-split-readout" style="font-size:0.86rem; color:var(--gold-bright); font-weight:600;">Links 50% Vanilla 64x HD · Rechts 50% Iris Shaders LabPBR 1.3</span>
+          <div class="btn-group" role="group" aria-label="Shader-Vergleich Schnellauswahl">
+            <button type="button" class="chip" data-shader-split="0">✨ 100% Iris LabPBR</button>
+            <button type="button" class="chip active" data-shader-split="50">⚖️ 50 / 50 Split</button>
+            <button type="button" class="chip" data-shader-split="100">🌑 100% Vanilla 64x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-top"><h3>1. Normal, AO &amp; Parallax (<code>_n.png</code>)</h3><span class="tag">3D-Relief</span></div>
+          <p>Jede kannelierte römische Säule, jedes Travertin-Mauerwerk, jede Aquädukt-Rinne und jedes Mosaik besitzt echte Tangent-Space-Normalen, Kavitäten-AO und Höhen-Kanäle für plastische Tiefenwirkung.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>2. Metallic F0 &amp; Glanz (<code>_s.png</code>)</h3><span class="tag">PBR Metall</span></div>
+          <p>Physikalisch exakte LabPBR-1.3-F0-Werte: Polierter Carrara-Marmor spiegelt Sonnenlicht, während Eisen (<code>F0=230</code>), Bronze (<code>F0=238</code>) und Gold/Orichalcum (<code>F0=255</code>) metallisch glänzen.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>3. Emissive Bloom &amp; <code>_glowmask</code></h3><span class="tag">Iris Glow</span></div>
+          <p>Animiertes 8-Frame-<em>Arcus-Temporis</em>-Portal, flackernde 3D-Feuerschalen, beheizte <em>Hypocaustum</em>-Böden &amp; alle 4 GeckoLib-<code>_glowmask</code>-Layer leuchten dynamisch in Complementary, Bliss &amp; BSL!</p>
+        </article>
+      </div>
+
+      <div class="panel" style="margin-top:1.4rem;">
+        <h3 style="margin-bottom:0.85rem;">🔊 Pro-Studio Custom Audio (Live Probehören · <code>.ogg</code>) &amp; Alle 4 Blockbench-Projekte</h3>
+        <div class="cards-grid">
+          <div><small style="color:var(--gold-bright);">📯 Antikes Kriegshorn</small><audio controls preload="none" src="assets/sounds/war_horn.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
+          <div><small style="color:var(--gold-bright);">🏟️ Kolosseum-Publikumsjubel</small><audio controls preload="none" src="assets/sounds/arena_crowd_roar.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
+          <div><small style="color:var(--gold-bright);">🐘 Kriegselefant-Trompete</small><audio controls preload="none" src="assets/sounds/elephant_trumpet.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
+          <div><small style="color:var(--gold-bright);">🏆 Römische Triumph-Fanfare</small><audio controls preload="none" src="assets/sounds/triumph_fanfare.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
+          <a class="btn btn-ghost btn-sm" href="assets/blockbench/war_elephant.bbmodel" download>🧱 Blockbench: war_elephant.bbmodel</a>
+          <a class="btn btn-ghost btn-sm" href="assets/blockbench/primus_palus.bbmodel" download>🧱 Blockbench: primus_palus.bbmodel</a>
+          <a class="btn btn-ghost btn-sm" href="assets/blockbench/arena_lion.bbmodel" download>🧱 Blockbench: arena_lion.bbmodel</a>
+          <a class="btn btn-ghost btn-sm" href="assets/blockbench/quadriga.bbmodel" download>🧱 Blockbench: quadriga.bbmodel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE 3D GECKOLIB & IRIS PBR VIEWER (ALL 4 MODELS + BRAZIER) -->
+  <section id="viewer-3d">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">v2.0.0 3D-GeckoLib-4-Studio &amp; Iris PBR Inspector</div>
+          <h2>Alle 4 Custom 3D-Entities live im Browser inspizieren</h2>
+          <p class="section-sub">Inspiziere die echten Ingame-<code>.geo.json</code>-Modelle &amp; Pixel-Art-Texturen in Echtzeit: <strong>Hannibals Kriegselefant (Howdah)</strong>, <strong>Maximus Primus Palus</strong>, der neue <strong>Atlas-Arenalöwe (3D Quadruped)</strong> und die steuerbare <strong>Römische Quadriga</strong> mit rotierenden 8-Speichen-Rädern!</p>
+        </div>
+      </div>
+      <div class="viewer-grid">
+        <div class="viewer-stage">
+          <canvas id="three-canvas" aria-label="Interaktiver 3D-Modell-Viewer mit Iris PBR Vorschau"></canvas>
+          <div class="viewer-hud">
+            <span class="viewer-badge" id="viewer-meta">Lade v2.0.0 3D-Geometrie…</span>
+            <span class="viewer-badge">🖱️ Ziehen = Drehen · Scroll = Zoom</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="control-group">
+            <label>3D-GeckoLib-Modell wählen (4 Entities + 3D-Block)</label>
+            <div class="btn-group">
+              <button type="button" class="chip active" data-model="war_elephant">🐘 1) Kriegselefant (Howdah)</button>
+              <button type="button" class="chip" data-model="primus_palus">⚔️ 2) Maximus, Primus Palus</button>
+              <button type="button" class="chip" data-model="arena_lion">🦁 3) Atlas-Arenalöwe (3D Quadruped)</button>
+              <button type="button" class="chip" data-model="quadriga">🏛️ 4) Römische Quadriga (Streitwagen)</button>
+              <button type="button" class="chip" data-model="roman_brazier">🔥 3D Bronzene Feuerschale</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Shader- &amp; Beleuchtungs-Engine</label>
+            <div class="btn-group">
+              <button type="button" class="chip active" id="btn-iris-mode">✨ Iris LabPBR Lighting: AN</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>GeckoLib-Animation testen (inkl. Löwensprung &amp; Wagenräder)</label>
+            <div class="btn-group">
+              <button type="button" class="chip active" data-anim="idle">Idle</button>
+              <button type="button" class="chip" data-anim="walk">Walk / Fahrt</button>
+              <button type="button" class="chip" data-anim="attack">Attack / Sprint</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Ansicht &amp; Blockbench-Quelldateien (<code>.bbmodel</code>)</label>
+            <div class="btn-group" style="margin-bottom:0.55rem;">
+              <button type="button" class="chip" id="btn-wireframe">🕸 Wireframe</button>
+              <button type="button" class="chip" id="btn-autorotate">⏸ Pause Rotation</button>
+            </div>
+            <div class="btn-group">
+              <a class="chip" href="assets/blockbench/war_elephant.bbmodel" download>⬇ war_elephant.bbmodel</a>
+              <a class="chip" href="assets/blockbench/primus_palus.bbmodel" download>⬇ primus_palus.bbmodel</a>
+              <a class="chip" href="assets/blockbench/arena_lion.bbmodel" download>⬇ arena_lion.bbmodel</a>
+              <a class="chip" href="assets/blockbench/quadriga.bbmodel" download>⬇ quadriga.bbmodel</a>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:0.9rem 0;">
+          <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">
+            <strong>Neu in v2.0.0:</strong> Alle 4 GeckoLib-Entities besitzen eigene <code>AutoGlowingGeoLayer</code>-Masken (<code>_glowmask.png</code>) sowie quelloffene Blockbench-Projekte!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW v2.0.0: LIVING ANTIQUITY (VITICULTURE, VINTAGE FALERNIAN, AQUEDUCTS & HYPOCAUST BATHS) -->
+  <section id="living-antiquity">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">NEU v2.0.0 · Villa Rustica, Oenologie &amp; Römische Ingenieurskunst</div>
+          <h2>Lebendige Antike: Weinbau, Jahrgangs-<em>Falerner</em>, Aquädukte &amp; <em>Hypocaustum</em>-Thermen</h2>
+          <p class="section-sub">Errichte florierende römische Landgüter: Kultiviere Weinreben am Spalier, keltere Delikatessen in der <em>Culina</em>, reife Terroir-Weine im Keller und baue dampfende Thermen mit echten Aquädukt-Wasserleitungen!</p>
+        </div>
+      </div>
+
+      <img class="media-banner" src="assets/nb_living_antiquity.jpg" alt="Römische Villa Rustica mit Weinreben-Spalieren, versiegelten Jahrgangs-Amphoren, steinernem Aquädukt und dampfenden Hypokaust-Thermen" loading="lazy" width="1344" height="756">
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-top"><h3>🍇 Weinreben-Spalier &amp; <em>Culina</em>-Kelter</h3><span class="tag">Vitikultur</span></div>
+          <p>Pflanze <strong>Römische Weinreben-Spaliere</strong> (<code>grapevine_trellis</code>) &amp; Olivenhaine. In der <strong>Culina-Amphoren-Kelter</strong> presst du 3× Trauben zu <em>Mulsum</em>, 3× Oliven zu würzigem <em>Moretum</em> oder fermentierst 2× Fisch zu echtem <em>Garum</em>!</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>🏺 Jahrgangs-Amphore &amp; Terroir-<em>Falerner</em></h3><span class="tag">Keller-Reifung</span></div>
+          <p>Fülle die <strong>Jahrgangs-Weinamphore</strong> (<code>vintage_amphora</code>), versiegle sie mit Bienenwachs und speichere das exakte <strong>Biom-Terroir</strong> (z. B. <em>Vesuv-Basaltgipfel</em> oder <em>Latium</em>). Nach 100 % Kellerreife füllst du edlen <strong>Jahrgangs-Falerner</strong> samt Bonus-Gloria-XP ab!</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>♨️ Aquädukte &amp; <em>Hypocaustum</em>-Thermen</h3><span class="tag">20-Min-Segen</span></div>
+          <p>Verlege funktionale <strong>Aquädukt-Wasserrinnen</strong> (<code>aqueduct_channel</code>) und beheize deine Bäder mit <strong>Hypokaust-Thermenböden</strong> (<code>hypocaust_block</code>) – ein Bad verleiht für 20 Minuten den Segen <em>„Mens Sana in Corpore Sano“</em>!</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW v2.0.0: POMPEII FRESCOES & MOSAIC MUSEUM GALLERY (7 PLACEABLE 1.21.4 PAINTINGS, 256PX/BLOCK) -->
+  <section id="pompeii-gallery">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">NEU v2.0.0 · Pinacotheca Pompeiana · 256 Pixel pro Block Ultra-HD</div>
+          <h2>Pompeji-Wandfresken &amp; Mosaik-Galerie (7 Gemälde)</h2>
+          <p class="section-sub">Alle 7 historischen Meisterwerke sind als echte datengetriebene <strong>Minecraft-1.21.4-Gemälde (<code>painting_variant</code>)</strong> registriert und lassen sich mit einem normalen Gemälde direkt an jede Marmor- oder Opus-Reticulatum-Wand hängen!</p>
+        </div>
+      </div>
+
+      <div class="museum-grid-wide">
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/fresco_hannibal_alps.png" alt="Pompeji-Wandfresko: Hannibal überquert die Alpen mit Kriegselefanten" loading="lazy" width="1024" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Hannibal überquert die Alpen</h3>
+              <small><em>Officina Pompeiana</em> · Punischer Alpenfeldzug</small>
+            </div>
+            <span class="tag">4×2 Blöcke · 1024×512</span>
+          </div>
+        </article>
+
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/fresco_caesar_rubicon.png" alt="Pompeji-Wandfresko: Alea Iacta Est — Julius Caesar überschreitet den Rubikon" loading="lazy" width="1024" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Alea Iacta Est — Rubikon</h3>
+              <small><em>Officina Iulia</em> · Übergang der XIII. Legion</small>
+            </div>
+            <span class="tag">4×2 Blöcke · 1024×512</span>
+          </div>
+        </article>
+
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/fresco_teutoburg.png" alt="Pompeji-Wandfresko: Schlacht im Teutoburger Wald" loading="lazy" width="1024" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Schlacht im Teutoburger Wald</h3>
+              <small><em>Officina Germanica</em> · Varusschlacht im Urwald</small>
+            </div>
+            <span class="tag">4×2 Blöcke · 1024×512</span>
+          </div>
+        </article>
+
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/fresco_colosseum.png" alt="Pompeji-Wandfresko: Triumph im Flavianischen Amphitheater" loading="lazy" width="1024" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Triumph im Amphitheater</h3>
+              <small><em>Officina Flavia</em> · Gladiatoren &amp; Quadriga im Kolosseum</small>
+            </div>
+            <span class="tag">4×2 Blöcke · 1024×512</span>
+          </div>
+        </article>
+
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/fresco_egypt_nile_fleet.png" alt="Pompeji-Wandfresko: Römisch-Ägyptische Triremen-Flotte am Pharos von Alexandria" loading="lazy" width="1024" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Flotte am Pharos von Alexandria</h3>
+              <small><em>Officina Alexandrina</em> · Antikes Weltwunder &amp; Triremen</small>
+            </div>
+            <span class="tag">4×2 Blöcke · 1024×512</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="museum-grid-square">
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/mosaic_cave_canem.png" alt="Römisches Tesserae-Mosaik: Cave Canem aus Pompeji" loading="lazy" width="512" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Cave Canem (Pompeji-Mosaik)</h3>
+              <small><em>Domus Poetae Tragici</em> · Klassisches Atrium-Wachhundmosaik</small>
+            </div>
+            <span class="tag">2×2 Blöcke · 512×512</span>
+          </div>
+        </article>
+
+        <article class="museum-card">
+          <div class="fresco-frame">
+            <img src="assets/paintings/mosaic_spqr_aquila.png" alt="Kaiserliches Gold- & Porphyr-Mosaik: Aquila Imperii SPQR" loading="lazy" width="512" height="512">
+          </div>
+          <div class="museum-plaque">
+            <div>
+              <h3>Aquila Imperii Mosaik</h3>
+              <small><em>Senatus Populusque Romanus</em> · Gold-Tesserae &amp; Lorbeerkranz</small>
+            </div>
+            <span class="tag">2×2 Blöcke · 512×512</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -72,22 +415,22 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">NEU v1.3.0 · 128×64 HD Rüstungs-Atlas + #minecraft:dyeable + #minecraft:trimmable_armor</div>
-          <h2>Live 3D-Rüstungsschmiede: Färben &amp; Armor Trims testen</h2>
-          <p class="section-sub">Metall bleibt glänzendes Metall — nur Helmbusch, Tunika &amp; Umhang nehmen deine Wunschfarbe an! Kombiniere jede antike Rüstung mit allen 11 Minecraft-1.21.4-Armor-Trims.</p>
+          <div class="eyebrow">128×64 HD Rüstungs-Atlas · #minecraft:dyeable + 12 Armor Trims inkl. Orichalcum</div>
+          <h2>Live 3D-Rüstungsschmiede: 12 Sets färben &amp; trimmen</h2>
+          <p class="section-sub">Metall bleibt glänzendes Metall — nur Helmbusch, Tunika &amp; Umhang nehmen deine Wunschfarbe an! Verziere jedes der 49 Rüstungsteile am Schmiedetisch mit allen 11 Vanilla-Trims oder eigenem <strong>Orichalcum-Material</strong>.</p>
         </div>
       </div>
-      <img class="media-banner" src="assets/armor_gallery.jpg" alt="Römische Rüstungskammer mit 8 antiken Rüstungsständern, gefärbten Helmbüschen und Gold-Trims" loading="lazy" width="1600" height="700">
+      <img class="media-banner" src="assets/armor_gallery.jpg" alt="Römische Rüstungskammer mit antiken Rüstungsständern, gefärbten Helmbüschen und Gold-Trims" loading="lazy" width="1600" height="700">
       <div class="viewer-grid">
         <div class="viewer-stage">
           <canvas id="armor-canvas" style="width:100%; height:100%; min-height:430px; display:block; cursor:grab;" aria-label="Interaktiver 3D Rüstungsständer"></canvas>
           <div class="viewer-hud">
-            <span class="viewer-badge">🖱️ Ziehen zum Drehen · 128×64 HD + 11 Trims</span>
+            <span class="viewer-badge">🖱️ Ziehen zum Drehen · 128×64 HD + 12 Trims</span>
           </div>
         </div>
         <div class="panel">
           <div class="control-group">
-            <label>1. Historische Rüstung wählen (12 Sets)</label>
+            <label>1. Historische Rüstung wählen (12 Sets · 49 Teile)</label>
             <div class="btn-group">
               <button type="button" class="chip active" data-armor-set="lorica_segmentata">Lorica Segmentata</button>
               <button type="button" class="chip" data-armor-set="lorica_hamata">Lorica Hamata</button>
@@ -106,7 +449,7 @@
           <div class="control-group">
             <label>2. Helmbusch, Tunika &amp; Umhang färben (Werkbank / Kessel)</label>
             <div class="btn-group" style="align-items:center;">
-              <input id="armor-dye-picker" type="color" value="#b81c20" style="width:42px; height:32px; border:1px solid var(--gold); border-radius:6px; background:none; cursor:pointer;">
+              <input id="armor-dye-picker" type="color" value="#b81c20" aria-label="Freie Rüstungsfarbe wählen" style="width:42px; height:32px; border:1px solid var(--gold); border-radius:6px; background:none; cursor:pointer;">
               <button type="button" class="chip" data-dye-preset="#b81c20">SPQR Rot</button>
               <button type="button" class="chip" data-dye-preset="#7c1892">Tyrisches Purpur</button>
               <button type="button" class="chip" data-dye-preset="#2258b0">Ägäis-Blau</button>
@@ -116,9 +459,10 @@
             </div>
           </div>
           <div class="control-group">
-            <label>3. Armor Trim Material (Schmiedetisch · 1.21.4)</label>
+            <label>3. Armor Trim Material (Schmiedetisch · 1.21.4 + Orichalcum)</label>
             <div class="btn-group">
               <button type="button" class="chip" data-trim="none">Kein Trim</button>
+              <button type="button" class="chip" data-trim="orichalcum">🏛️ Orichalcum</button>
               <button type="button" class="chip active" data-trim="gold">Gold</button>
               <button type="button" class="chip" data-trim="emerald">Smaragd</button>
               <button type="button" class="chip" data-trim="diamond">Diamant</button>
@@ -137,113 +481,14 @@
     </div>
   </section>
 
-  <!-- LIVE 3D GECKOLIB & IRIS PBR VIEWER -->
-  <section id="viewer-3d">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">v1.1 3D-Modelling &amp; Iris PBR Inspector</div>
-          <h2>Überarbeitete 3D-Modelle mit Live-Shader-Vorschau</h2>
-          <p class="section-sub">Schalte live zwischen <strong>Iris LabPBR Lighting (ACES + Emissive Glow)</strong> und Vanilla um: 3-teiliger artikulierter Elefantenrüssel, gebogene Elfenbein-Stoßzähne mit Bronzeringen, brennende Howdah-Fackeln, gewölbtes 3D-Scutum &amp; 3D-Feuerschale.</p>
-        </div>
-      </div>
-      <div class="viewer-grid">
-        <div class="viewer-stage">
-          <canvas id="three-canvas" aria-label="Interaktiver 3D-Modell-Viewer mit Iris PBR Vorschau"></canvas>
-          <div class="viewer-hud">
-            <span class="viewer-badge" id="viewer-meta">Lade v1.1 3D-Geometrie…</span>
-            <span class="viewer-badge">🖱️ Ziehen = Drehen · Scroll = Zoom</span>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="control-group">
-            <label>Überarbeitetes 3D-Modell wählen</label>
-            <div class="btn-group">
-              <button type="button" class="chip active" data-model="war_elephant">🐘 Kriegselefant v1.1 (34 Cubes)</button>
-              <button type="button" class="chip" data-model="primus_palus">⚔️ Primus Palus v1.1 (Curved Scutum)</button>
-              <button type="button" class="chip" data-model="roman_brazier">🔥 3D Bronzene Feuerschale</button>
-            </div>
-          </div>
-          <div class="control-group">
-            <label>Shader- &amp; Beleuchtungs-Engine</label>
-            <div class="btn-group">
-              <button type="button" class="chip active" id="btn-iris-mode">✨ Iris LabPBR Lighting: AN</button>
-            </div>
-          </div>
-          <div class="control-group">
-            <label>GeckoLib-Animation testen</label>
-            <div class="btn-group">
-              <button type="button" class="chip active" data-anim="idle">Idle</button>
-              <button type="button" class="chip" data-anim="walk">Walk</button>
-              <button type="button" class="chip" data-anim="attack">Attack</button>
-            </div>
-          </div>
-          <div class="control-group">
-            <label>Ansicht &amp; Steuerung (WCAG 2.2.2)</label>
-            <div class="btn-group">
-              <button type="button" class="chip" id="btn-wireframe">🕸 Wireframe</button>
-              <button type="button" class="chip" id="btn-autorotate">⏸ Pause Rotation</button>
-            </div>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
-          <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
-            <strong>Neu in v1.1:</strong> Beide Bosse besitzen jetzt echte <code>AutoGlowingGeoLayer</code>-Emissive-Masken (<code>_glowmask.png</code>),
-            sodass Fackeln, Kriegsaugen und die goldene Primus-Palus-Klinge unter <strong>Iris Shaders</strong> echtes Bloom-Licht ausstrahlen!
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- IRIS SHADER & LABPBR 1.3 GRAPHICS STUDIO -->
-  <section id="iris-shaders">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Native Shader-Pipeline · Direkt in der .jar integriert</div>
-          <h2>Iris Shaders &amp; LabPBR 1.3 Grafik-Architektur</h2>
-          <p class="section-sub">Kein externes Zusatz-Resourcepack nötig: Alle 120+ Block- und Item-Texturen liefern ab sofort direkt eingebettete <code>_n.png</code>- und <code>_s.png</code>-Maps im offiziellen LabPBR-1.3-Standard mit.</p>
-        </div>
-      </div>
-      <img class="media-banner" src="assets/iris_showcase.jpg" alt="Iris Shader LabPBR 1.3 Marmor-Reflexionen, Normal-Map-Säulen und Emissive-Feuerschalen" loading="lazy" width="1600" height="700">
-      <div class="cards-grid">
-        <article class="card">
-          <div class="card-top"><h3>1. Normal, AO &amp; Parallax (<code>_n.png</code>)</h3><span class="tag">3D-Relief</span></div>
-          <p>Jede kannelierte römische Säule, jedes Travertin-Mauerwerk, jedes Terrakotta-Dach und jedes Mosaik besitzt echte Tangent-Space-Normalen, Kavitäten-AO und Höhen-Kanäle für plastische Tiefenwirkung.</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>2. Metallic F0 &amp; Glanz (<code>_s.png</code>)</h3><span class="tag">PBR Metall</span></div>
-          <p>Physikalisch exakte LabPBR-1.3-F0-Werte: Polierter Carrara-Marmor spiegelt Sonnenlicht, während Eisen (<code>F0=230</code>), Bronze (<code>F0=238</code>) und Gold/Orichalcum (<code>F0=255</code>) metallisch glänzen.</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><h3>3. Emissive Bloom &amp; Animierte .mcmeta</h3><span class="tag">Iris Glow</span></div>
-          <p>Animiertes 8-Frame-<em>Arcus-Temporis</em>-Portal, flackernde 3D-Feuerschalen, pulsierendes Orichalcum-Erz &amp; GeckoLib-<code>_glowmask</code>-Layer leuchten dynamisch in Complementary, Bliss &amp; BSL!</p>
-        </article>
-      </div>
-      <div class="panel" style="margin-top:1.4rem;">
-        <h3 style="margin-bottom:0.85rem;">🔊 Pro-Studio Custom Audio (Live Probehören · <code>.ogg</code>) &amp; Blockbench</h3>
-        <div class="cards-grid">
-          <div><small style="color:var(--gold-bright);">📯 Antikes Kriegshorn</small><audio controls preload="none" src="assets/sounds/war_horn.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
-          <div><small style="color:var(--gold-bright);">🏟️ Kolosseum-Publikumsjubel</small><audio controls preload="none" src="assets/sounds/arena_crowd_roar.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
-          <div><small style="color:var(--gold-bright);">🐘 Kriegselefant-Trompete</small><audio controls preload="none" src="assets/sounds/elephant_trumpet.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
-          <div><small style="color:var(--gold-bright);">🏆 Römische Triumph-Fanfare</small><audio controls preload="none" src="assets/sounds/triumph_fanfare.ogg" style="width:100%; height:34px; margin-top:4px;"></audio></div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
-          <a class="btn btn-ghost btn-sm" href="assets/blockbench/war_elephant.bbmodel" download>🧱 Blockbench: war_elephant.bbmodel</a>
-          <a class="btn btn-ghost btn-sm" href="assets/blockbench/primus_palus.bbmodel" download>🧱 Blockbench: primus_palus.bbmodel</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 10 FACTIONS & 13 BIOMES -->
   <section id="factions">
     <div class="container">
       <div class="section-head">
         <div>
           <div class="eyebrow">Eigene Dimension · imperium:antiquitas</div>
-          <h2>10 Historische Fraktionen &amp; 13 Biome</h2>
-          <p class="section-sub">Jede Großmacht herrscht in ihrem eigenen maßgeschneiderten Biom – inklusive dynamischer Fraktionskämpfe zwischen SPQR, Karthago, Germanen, Kelten, Parthern und Bürgerkriegs-Rebellen.</p>
+          <h2>10 Historische Imperien, Hauptstädte &amp; 13 Biome</h2>
+          <p class="section-sub">Jede Großmacht herrscht in ihrem eigenen Biom rund um natürlich generierte Monumental-Architektur – mit dynamischem <em>Foedus</em>-Ruf und offenen Feldschlachten gegen Rebellen &amp; Rivalen.</p>
         </div>
         <div class="btn-group" role="group" aria-label="Fraktionen filtern">
           <button type="button" class="chip active" data-region="all">Alle (10)</button>
@@ -279,7 +524,7 @@
           <img class="media-banner" style="aspect-ratio:16/10; margin-bottom:0.8rem;" src="assets/colosseum.jpg" alt="Maximus Primus Palus im brennenden Kolosseum" loading="lazy" width="1200" height="750">
           <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
             Unser prozeduraler Java-<code>AmphitheaterGenerator</code> baut ein elliptisches Kolosseum mit Rängen, Bögen,
-            3D-Bronzeschalen, geriffeltem Arena-Sand und Triumph-Schatztruhe.
+            3D-Bronzeschalen, geriffeltem Arena-Sand, 3D-Arenalöwen und Triumph-Schatztruhe.
           </p>
         </div>
         <div id="arena-output"></div>
@@ -294,7 +539,7 @@
         <div>
           <div class="eyebrow">Interaktiver Browser-Simulator · Taste [K] im Spiel</div>
           <h2>Cursus Honorum — Römisches Talentsystem</h2>
-          <p class="section-sub">Probiere den echten Talentbaum direkt hier aus: Schiebe den Gloria-XP-Regler, steige vom <em>Tiro</em> bis zum <em>Imperator Aeternus</em> auf und schalte Talente frei!</p>
+          <p class="section-sub">Probiere den echten Talentbaum direkt hier aus: Steige vom <em>Tiro</em> bis zum <em>Imperator Aeternus</em> auf, vergrößere dein <em>Contubernium</em>-Limit auf 8 Mann und schalte 18 Talente frei!</p>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-talents">↺ Zurücksetzen</button>
       </div>
@@ -323,13 +568,13 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Enzyklopädie · 32x HD &amp; LabPBR Metallic Items</div>
-          <h2>Waffenkammer, Rüstungen, Römische Küche &amp; Villager</h2>
+          <div class="eyebrow">Enzyklopädie v2.0.0 · 64x HD &amp; LabPBR Metallic Items</div>
+          <h2>Waffenkammer, Rüstungen, Oenologie &amp; Villager</h2>
         </div>
         <div class="btn-group" role="tablist" aria-label="Kodex-Kategorien">
-          <button type="button" class="chip active" data-codex="weapons">⚔️ Waffen &amp; Schilde</button>
-          <button type="button" class="chip" data-codex="armor">🛡️ Rüstungen</button>
-          <button type="button" class="chip" data-codex="cuisine">🍷 Römische Küche</button>
+          <button type="button" class="chip active" data-codex="weapons">⚔️ Waffen, Aquila &amp; Quadriga</button>
+          <button type="button" class="chip" data-codex="armor">🛡️ 12 Rüstungen &amp; Trims</button>
+          <button type="button" class="chip" data-codex="cuisine">🍷 Weinbau, Thermen &amp; Küche</button>
           <button type="button" class="chip" data-codex="villagers">🏛️ 5 Antike Villager</button>
         </div>
       </div>
@@ -338,52 +583,64 @@
     </div>
   </section>
 
-  <!-- 30-SECOND INSTALL + IRIS SHADER SETUP -->
+  <!-- 30-SECOND INSTALL + CONTROLS + COMMANDS -->
   <section id="install">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Installation + Optionales Iris-Shader-Setup</div>
-          <h2>In 30 Sekunden spielbereit (Vanilla &amp; Iris Shaders)</h2>
-          <p class="section-sub">Funktioniert sofort ohne Shader – und entfaltet mit Sodium + Iris + Complementary/BSL automatisch volle LabPBR-1.3-Pracht!</p>
+          <div class="eyebrow">Installation · Tastenkürzel · Optionale Integrationen</div>
+          <h2>In 30 Sekunden spielbereit — <code>v2.0.0+1.21.4</code></h2>
+          <p class="section-sub">Funktioniert sofort in Vanilla Fabric 1.21.4 und unterstützt nahtlos <strong>ModMenu</strong>, <strong>Better Combat</strong> sowie <strong>Sodium + Iris Shaders (LabPBR 1.3)</strong>!</p>
         </div>
       </div>
 
       <div class="steps-grid">
         <div class="panel">
-          <div class="eyebrow">Schritt 1 — Pflicht-Mods</div>
-          <h3>Fabric 1.21.4 + 3 JARs</h3>
+          <div class="eyebrow">Schritt 1 — Pflicht-Mods (3 JARs)</div>
+          <h3>Fabric 1.21.4 Basis</h3>
           <p style="color:var(--text-muted); font-size:0.88rem;">
-            1. <a href="https://github.com/tobiasjana11-bot/imperium-aeternum/raw/main/releases/imperium-aeternum-1.3.0%2B1.21.4.jar">imperium-aeternum-1.3.0+1.21.4.jar</a><br>
+            1. <a href="https://raw.githubusercontent.com/tobiasjana11-bot/imperium-aeternum/main/releases/imperium-aeternum-2.0.0%2B1.21.4.jar"><strong>imperium-aeternum-2.0.0+1.21.4.jar</strong></a><br>
             2. <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer">Fabric API (1.21.4)</a><br>
             3. <a href="https://modrinth.com/mod/geckolib" target="_blank" rel="noopener noreferrer">GeckoLib 4.8.5 (1.21.4 Fabric)</a>
           </p>
         </div>
         <div class="panel">
-          <div class="eyebrow">Schritt 2 — Empfohlen für Top-Grafik</div>
-          <h3>Iris Shaders + LabPBR aktivieren</h3>
+          <div class="eyebrow">Schritt 2 — Empfohlene Integrationen</div>
+          <h3>Iris Shaders, ModMenu &amp; Better Combat</h3>
           <p style="color:var(--text-muted); font-size:0.88rem;">
-            Lege optional <a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener noreferrer">Sodium</a> +
-            <a href="https://modrinth.com/mod/iris" target="_blank" rel="noopener noreferrer">Iris Shaders</a> dazu.
-            Empfohlene Shaderpacks: <strong>Complementary Reimagined/Unbound</strong> oder <strong>BSL / Bliss</strong> → in den Shader-Optionen <em>Integrated PBR / LabPBR</em> aktivieren!
+            • <a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener noreferrer">Sodium</a> + <a href="https://modrinth.com/mod/iris" target="_blank" rel="noopener noreferrer">Iris Shaders</a> (<em>Integrated PBR / LabPBR</em> aktivieren!)<br>
+            • <a href="https://modrinth.com/mod/modmenu" target="_blank" rel="noopener noreferrer">ModMenu</a> (direkte <em>Tabula-Cerata</em>-Config)<br>
+            • <a href="https://modrinth.com/mod/better-combat" target="_blank" rel="noopener noreferrer">Better Combat</a> (Weapon-Attributes für alle antiken Waffen)
           </p>
         </div>
         <div class="panel">
-          <div class="eyebrow">Schritt 3 — Färben &amp; Armor Trims</div>
-          <h3>Werkbank, Kessel &amp; Schmiedetisch</h3>
-          <p style="color:var(--text-muted); font-size:0.88rem;">Färbe jedes der <strong>49 Rüstungsteile</strong> mit Farbstoffen an der Werkbank (waschbar im Kessel) &amp; verziere sie am <strong>Schmiedetisch</strong> mit jedem Armor Trim!</p>
+          <div class="eyebrow">Schritt 3 — Ingame-Tastenkürzel</div>
+          <h3>Volle Kontrolle im Gefecht</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem;">
+            • <kbd class="keycap">K</kbd> — <strong>Cursus Honorum</strong> (Römischer Talentbaum)<br>
+            • <kbd class="keycap">R</kbd> — <strong>Kohorten-Befehl</strong> (<em>Sequere / Consiste / Testudo / Pila Mittite!</em>)<br>
+            • <kbd class="keycap">O</kbd> — <strong>Tabula Cerata</strong> (Ingame-Config-GUI)
+          </p>
         </div>
       </div>
 
       <div class="panel">
-        <h3 style="margin-bottom:0.85rem;">⚡ Ingame-Befehle (1-Klick-Kopie)</h3>
-        <div class="cmd-box"><code>/imperium dimension</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium dimension">Kopieren</button></div>
-        <div class="cmd-box"><code>/imperium arena</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium arena">Kopieren</button></div>
-        <div class="cmd-box"><code>/imperium gloria 500</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium gloria 500">Kopieren</button></div>
+        <h3 style="margin-bottom:0.85rem;">⚡ Alle v2.0.0 Ingame-Befehle (1-Klick-Kopie)</h3>
+        <div class="cards-grid" style="margin-bottom:1rem;">
+          <div class="cmd-box" style="margin:0;"><code>/imperium dimension</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium dimension">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium arena</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium arena">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium reputation</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium reputation">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium cohort</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium cohort">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium rank</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium rank">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium gloria 500</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium gloria 500">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium reset_talents</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium reset_talents">Kopieren</button></div>
+          <div class="cmd-box" style="margin:0;"><code>/imperium factions</code><button type="button" class="btn btn-ghost btn-sm" data-copy="/imperium factions">Kopieren</button></div>
+        </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1.2rem;">
+          <a class="btn btn-primary btn-sm" href="https://raw.githubusercontent.com/tobiasjana11-bot/imperium-aeternum/main/releases/imperium-aeternum-2.0.0%2B1.21.4.jar">⬇ Direkt-Download v2.0.0+1.21.4.jar</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">🏷️ GitHub Release v2.0.0</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum" target="_blank" rel="noopener noreferrer">💻 GitHub Quellcode</a>
-          <a class="btn btn-ghost btn-sm" href="https://github.com/tobiasjana11-bot/imperium-aeternum/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">🏷️ Release v1.3.0</a>
-          <a class="btn btn-ghost btn-sm" href="https://canva.link/v6gv8bs28llktdf" target="_blank" rel="noopener noreferrer">🎨 Canva Showcase-Poster</a>
+          <a class="btn btn-ghost btn-sm" href="https://drive.google.com/drive/folders/1zM3Wa9fzw6YNdbrzyPI-AI2HajasnDqr" target="_blank" rel="noopener noreferrer">☁️ Google Drive Paket</a>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-open-dialog">🛡️ Datenschutz &amp; Technik-Info</button>
         </div>
       </div>
@@ -393,17 +650,17 @@
 
 <footer>
   <div class="container footer-inner">
-    <span>🏛️ <strong>IMPERIUM: AETERNUM v1.3.0</strong> · 12 Antike Rüstungen (#dyeable + 11 Trims) · Iris LabPBR 1.3 · Fabric 1.21.4</span>
-    <span>0 Cookies · 0 Tracker · MIT License</span>
+    <span>🏛️ <strong>IMPERIUM: AETERNUM v2.0.0 — Top-10 Chart Edition</strong> · 10 Imperien · Foedus &amp; Contubernium · 4× GeckoLib 3D · 64x HD Iris LabPBR 1.3 · Fabric 1.21.4</span>
+    <span>0 Cookies · 0 Tracker · ✅ Modpack Permission (MIT License)</span>
   </div>
 </footer>
 
 <dialog id="info-dialog" closedby="any" aria-labelledby="dialog-title">
   <form method="dialog">
-    <h3 id="dialog-title" style="color:var(--gold-bright);">🛡️ Datenschutz, Sicherheit &amp; LabPBR-Technik</h3>
+    <h3 id="dialog-title" style="color:var(--gold-bright);">🛡️ Datenschutz, Sicherheit &amp; v2.0.0 Architektur</h3>
     <p style="font-size:0.9rem; color:var(--text-muted);">
       Diese Seite speichert <strong>keine Cookies</strong>, nutzt <strong>keine Tracking-Skripte</strong> und schützt Besucher mit einer strikten Content-Security-Policy (CSP).
-      Alle 49 Rüstungsteile in v1.3.0 nutzen native 128×64 HD <code>equipment/*.json</code>-Dye-Layer und unterstützen alle 11 Minecraft-1.21.4-Armor-Trims.
+      <strong>IMPERIUM: AETERNUM v2.0.0</strong> steht unter der offenen <strong>MIT-Lizenz</strong> (volle Modpack-Freigabe) und vereint 64x HD LabPBR-1.3-Texturen, 7 Pompeji-Gemälde (256px/Block), 12 färbbare Rüstungssets und 4 GeckoLib-4-3D-Modelle für Minecraft 1.21.4.
     </p>
     <button type="submit" class="btn btn-primary btn-sm">Schließen</button>
   </form>

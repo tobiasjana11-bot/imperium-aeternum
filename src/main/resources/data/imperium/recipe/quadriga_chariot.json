@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GOG",
+    "PPP",
+    "I I"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "O": "imperium:orichalcum_ingot",
+    "P": "#minecraft:planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "imperium:quadriga_chariot",
+    "count": 1
+  }
+}

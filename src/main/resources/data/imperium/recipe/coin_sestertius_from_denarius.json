@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "imperium:coin_denarius"
+  ],
+  "result": {
+    "id": "imperium:coin_sestertius",
+    "count": 4
+  }
+}

@@ -23,6 +23,7 @@ const ARMOR_PRESETS = {
 
 const TRIM_COLORS = {
   none: null,
+  orichalcum: 0xe5b84b,
   gold: 0xf5cc3e,
   emerald: 0x22d46e,
   diamond: 0x4ee8f5,

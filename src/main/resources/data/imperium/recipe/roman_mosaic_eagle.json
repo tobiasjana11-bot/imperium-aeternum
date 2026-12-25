@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "RPR",
+    "PGP"
+  ],
+  "key": {
+    "P": "imperium:polished_travertine",
+    "R": "minecraft:red_terracotta",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "imperium:roman_mosaic_eagle",
+    "count": 4
+  }
+}

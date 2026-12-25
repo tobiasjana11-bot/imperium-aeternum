@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:travertine_slab",
+    "imperium:travertine_bricks_slab",
+    "imperium:carrara_marble_slab"
+  ]
+}

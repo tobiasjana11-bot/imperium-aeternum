@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " BS",
+    "G S",
+    " BS"
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "imperium:parthian_bow",
+    "count": 1
+  }
+}

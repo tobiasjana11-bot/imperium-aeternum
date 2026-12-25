@@ -1,0 +1,13 @@
+{
+  "asset_id": "imperium:fresco_hannibal_alps",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "translate": "painting.imperium.fresco_hannibal_alps.title",
+    "color": "gold"
+  },
+  "author": {
+    "translate": "painting.imperium.fresco_hannibal_alps.author",
+    "color": "gray"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "imperium:fresco_teutoburg",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "translate": "painting.imperium.fresco_teutoburg.title",
+    "color": "gold"
+  },
+  "author": {
+    "translate": "painting.imperium.fresco_teutoburg.author",
+    "color": "gray"
+  }
+}

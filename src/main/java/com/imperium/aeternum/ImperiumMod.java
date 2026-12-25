@@ -1,8 +1,11 @@
 package com.imperium.aeternum;
 
 import com.imperium.aeternum.arena.ArenaWaveManager;
+import com.imperium.aeternum.combat.CombatContent;
 import com.imperium.aeternum.command.ImperiumCommands;
 import com.imperium.aeternum.config.ImperiumConfig;
+import com.imperium.aeternum.diplomacy.AquilaStateManager;
+import com.imperium.aeternum.living.LivingAntiquityContent;
 import com.imperium.aeternum.network.ImperiumNetworking;
 import com.imperium.aeternum.registry.ModBlocks;
 import com.imperium.aeternum.registry.ModEntities;
@@ -10,10 +13,13 @@ import com.imperium.aeternum.registry.ModItems;
 import com.imperium.aeternum.registry.ModSounds;
 import com.imperium.aeternum.talent.TalentManager;
 import com.imperium.aeternum.villager.ModVillagers;
+import com.imperium.aeternum.world.AntiquitasWorldgen;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,19 +34,28 @@ public class ImperiumMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("IMPERIUM: AETERNUM v1.2.0 Pro-Studio — Initializing for Minecraft 1.21.4 (Fabric)!");
+        LOGGER.info("IMPERIUM: AETERNUM v2.0.0 Top-10 Chart Edition — Initializing for Minecraft 1.21.4 (Fabric)!");
 
         ImperiumConfig.load();
         ModSounds.initialize();
         ModBlocks.initialize();
         ModItems.initialize();
         ModEntities.initialize();
+        CombatContent.initialize();
         ModItems.registerSpawnEggs();
+        LivingAntiquityContent.initialize();
         ModVillagers.initialize();
+        AntiquitasWorldgen.initialize();
         ImperiumNetworking.registerPayloads();
         ImperiumCommands.initialize();
 
         ServerTickEvents.END_SERVER_TICK.register(ArenaWaveManager::tick);
+
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
+            if (entity instanceof ServerPlayerEntity sp) {
+                AquilaStateManager.onPlayerDeath(sp);
+            }
+        });
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             var player = handler.getPlayer();
@@ -53,6 +68,6 @@ public class ImperiumMod implements ModInitializer {
             }
         });
 
-        LOGGER.info("IMPERIUM: AETERNUM v1.2.0 Ready! 32x HD + Iris LabPBR 1.3 + 6 Custom .ogg Sounds + Book & Config GUIs + 8 Advancements.");
+        LOGGER.info("IMPERIUM: AETERNUM v2.0.0 Ready! 10 Faction Structures + Foedus Diplomacy + Contubernium Cohorts + 64x HD LabPBR 1.3 + Nano Banana 3 GUIs & Frescoes.");
     }
 }

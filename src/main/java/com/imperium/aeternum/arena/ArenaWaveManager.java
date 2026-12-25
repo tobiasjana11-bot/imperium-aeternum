@@ -124,6 +124,9 @@ public final class ArenaWaveManager {
             if (mob != null) {
                 mob.refreshPositionAndAngles(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0, 0);
                 mob.initialize(arena.world, arena.world.getLocalDifficulty(spawnPos), SpawnReason.EVENT, null);
+                if (mob instanceof com.imperium.aeternum.entity.WarElephantEntity elephant) {
+                    elephant.setArenaBoss(true);
+                }
                 arena.world.spawnEntity(mob);
                 arena.waveMobs.add(mob.getUuid());
             }
@@ -135,14 +138,7 @@ public final class ArenaWaveManager {
             arena.world.playSound(null, arena.altarPos, com.imperium.aeternum.registry.ModSounds.TRIUMPH_FANFARE, SoundCategory.PLAYERS, 1.8f, 1.0f);
         }
         BlockPos chestPos = arena.altarPos.up();
-        arena.world.setBlockState(chestPos, Blocks.CHEST.getDefaultState());
-        if (arena.world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
-            chest.setStack(0, new ItemStack(ModItems.COIN_AUREUS, 3 * arena.tier));
-            chest.setStack(1, new ItemStack(ModItems.COIN_DENARIUS, 12 * arena.tier));
-            chest.setStack(2, new ItemStack(ModItems.FALERNIAN_WINE, 3));
-            chest.setStack(3, new ItemStack(ModItems.ORICHALCUM_INGOT, 2 * arena.tier));
-            chest.setStack(4, new ItemStack(arena.tier == 3 ? ModItems.CORONA_AUREA : ModItems.PRIMUS_PALUS_GLADIUS));
-        }
+        AmphitheaterGenerator.placeTriumphChest(arena.world, chestPos, net.minecraft.util.math.Direction.NORTH, arena.tier);
         for (ServerPlayerEntity p : arena.world.getPlayers()) {
             if (p.getBlockPos().isWithinDistance(arena.altarPos, 40)) {
                 TalentManager.addGloria(p, 150 * arena.tier);

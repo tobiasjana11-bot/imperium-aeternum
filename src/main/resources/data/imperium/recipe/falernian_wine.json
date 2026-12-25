@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "imperium:grapes",
+    "imperium:grapes",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "imperium:falernian_wine",
+    "count": 1
+  }
+}

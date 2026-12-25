@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imperium:item/scutum"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        35,
+        145,
+        0
+      ],
+      "translation": [
+        -1.5,
+        2.0,
+        -1.0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        35,
+        -145,
+        0
+      ],
+      "translation": [
+        -1.5,
+        2.0,
+        -1.0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        -6
+      ],
+      "translation": [
+        -5.0,
+        1.5,
+        -2.0
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        180,
+        6
+      ],
+      "translation": [
+        5.0,
+        1.5,
+        -2.0
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ]
+    }
+  }
+}

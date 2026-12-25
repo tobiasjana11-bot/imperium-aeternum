@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "imperium:coin_sestertius",
+    "imperium:coin_sestertius",
+    "imperium:coin_sestertius",
+    "imperium:coin_sestertius"
+  ],
+  "result": {
+    "id": "imperium:coin_denarius",
+    "count": 1
+  }
+}

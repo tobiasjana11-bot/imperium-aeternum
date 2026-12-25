@@ -75,7 +75,7 @@ public final class ModItems {
 
     public static final Item CELTIC_LONGSWORD = register("celtic_longsword", s -> new SwordItem(ToolMaterial.IRON, 5, -2.4f, s), new Item.Settings());
     public static final Item CARNYX = register("carnyx", s -> new WarHornItem("CARNYX! Der Kriegsruf der Kelten hallt über das Feld!", s), new Item.Settings().maxCount(1));
-    public static final Item PARTHIAN_BOW = register("parthian_bow", BowItem::new, new Item.Settings().maxDamage(640));
+    public static final Item PARTHIAN_BOW = register("parthian_bow", com.imperium.aeternum.combat.ParthianBowItem::new, new Item.Settings().maxDamage(640));
     public static final Item AKINAKES = register("akinakes", s -> new SwordItem(ToolMaterial.DIAMOND, 4, -2.0f, s), new Item.Settings());
     public static final Item KHOPESH = register("khopesh", s -> new SwordItem(ToolMaterial.GOLD, 6, -2.2f, s), new Item.Settings().maxDamage(480));
     public static final Item XIPHOS = register("xiphos", s -> new SwordItem(ToolMaterial.IRON, 4, -2.1f, s), new Item.Settings());
@@ -253,7 +253,10 @@ public final class ModItems {
                     e.add(ModBlocks.ROMAN_MOSAIC_SUN); e.add(ModBlocks.OPUS_RETICULATUM); e.add(ModBlocks.ARENA_SAND);
                     e.add(ModBlocks.ORICHALCUM_ORE); e.add(ModBlocks.ORICHALCUM_BLOCK); e.add(ModBlocks.CULINA_PRESS);
                     e.add(ModBlocks.ROMAN_BRAZIER); e.add(ModBlocks.AMPHORA_BLOCK);
-                    // Weapons & shields
+                    // Weapons, shields, standards & chariots
+                    for (Item combatItem : com.imperium.aeternum.combat.CombatContent.getCombatItems()) {
+                        e.add(combatItem);
+                    }
                     e.add(GLADIUS); e.add(PRIMUS_PALUS_GLADIUS); e.add(PILUM); e.add(SPATHA); e.add(HASTA); e.add(SCUTUM);
                     e.add(TRIDENS); e.add(RETE); e.add(SICA); e.add(FALCATA); e.add(PUNIC_SHIELD); e.add(CARTHAGE_WAR_HORN);
                     e.add(FRAMEA); e.add(FRANCISCA); e.add(SEAX); e.add(CELTIC_LONGSWORD); e.add(CARNYX);

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B B",
+    "BPB"
+  ],
+  "key": {
+    "B": "imperium:travertine_bricks",
+    "P": "imperium:polished_travertine"
+  },
+  "result": {
+    "id": "imperium:aqueduct_channel",
+    "count": 4
+  }
+}

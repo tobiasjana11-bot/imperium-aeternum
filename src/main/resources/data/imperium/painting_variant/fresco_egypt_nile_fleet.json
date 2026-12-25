@@ -1,0 +1,13 @@
+{
+  "asset_id": "imperium:fresco_egypt_nile_fleet",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "translate": "painting.imperium.fresco_egypt_nile_fleet.title",
+    "color": "gold"
+  },
+  "author": {
+    "translate": "painting.imperium.fresco_egypt_nile_fleet.author",
+    "color": "gray"
+  }
+}

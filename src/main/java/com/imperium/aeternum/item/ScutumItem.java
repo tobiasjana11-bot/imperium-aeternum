@@ -3,6 +3,7 @@ package com.imperium.aeternum.item;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.ShieldItem;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
@@ -13,7 +14,8 @@ import net.minecraft.world.World;
 
 /**
  * Roman Scutum / Punic Shield / Hoplite Aspis.
- * Sneak + Right-Click activates the Roman TESTUDO (Shield-Wall) stance (Resistance II + Absorption).
+ * - Normal Right-Click (Hold): Raises shield in 1.21.4 blocking stance (`using_item` -> `*_blocking` model).
+ * - Sneak + Right-Click: Activates TESTUDO (Shield-Wall) stance (Resistance II + Absorption) AND raises shield!
  */
 public class ScutumItem extends ShieldItem {
     public ScutumItem(Settings settings) {
@@ -22,15 +24,16 @@ public class ScutumItem extends ShieldItem {
 
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
-        if (user.isSneaking() && !user.getItemCooldownManager().isCoolingDown(user.getStackInHand(hand))) {
+        ItemStack stack = user.getStackInHand(hand);
+        if (user.isSneaking() && !user.getItemCooldownManager().isCoolingDown(stack)) {
             if (!world.isClient) {
                 user.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 120, 1));
                 user.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 120, 0));
-                user.getItemCooldownManager().set(user.getStackInHand(hand), 240);
                 user.playSound(SoundEvents.ITEM_SHIELD_BLOCK, 1.0f, 0.85f);
                 user.sendMessage(Text.literal("🛡️ TESTUDO! Schildwall aktiviert!").formatted(Formatting.GOLD), true);
             }
-            return ActionResult.SUCCESS;
+            user.setCurrentHand(hand);
+            return ActionResult.CONSUME;
         }
         return super.use(world, user, hand);
     }

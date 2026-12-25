@@ -1,0 +1,13 @@
+{
+  "asset_id": "imperium:mosaic_cave_canem",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "translate": "painting.imperium.mosaic_cave_canem.title",
+    "color": "gold"
+  },
+  "author": {
+    "translate": "painting.imperium.mosaic_cave_canem.author",
+    "color": "gray"
+  }
+}

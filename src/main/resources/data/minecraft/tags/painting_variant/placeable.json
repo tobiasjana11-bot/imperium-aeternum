@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:fresco_hannibal_alps",
+    "imperium:fresco_colosseum",
+    "imperium:fresco_caesar_rubicon",
+    "imperium:fresco_egypt_nile_fleet",
+    "imperium:fresco_teutoburg",
+    "imperium:mosaic_cave_canem",
+    "imperium:mosaic_spqr_aquila"
+  ]
+}

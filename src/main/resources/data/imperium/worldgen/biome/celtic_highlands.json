@@ -14,21 +14,33 @@
     "monster": [
       {
         "type": "imperium:celtic_warrior",
-        "weight": 14,
+        "weight": 12,
         "minCount": 1,
         "maxCount": 3
       },
       {
         "type": "imperium:celtic_druid",
-        "weight": 6,
+        "weight": 5,
         "minCount": 1,
-        "maxCount": 3
+        "maxCount": 2
       }
     ],
     "creature": [
       {
+        "type": "imperium:celtic_warrior",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "imperium:celtic_druid",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
         "type": "minecraft:sheep",
-        "weight": 8,
+        "weight": 10,
         "minCount": 2,
         "maxCount": 4
       },
@@ -59,20 +71,42 @@
     ],
     [],
     [],
-    [],
-    [],
     [
-      "minecraft:ore_coal_upper",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_gold",
-      "minecraft:ore_copper",
-      "minecraft:ore_diamond"
+      "imperium:celtic_nemeton_placed"
     ],
     [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "imperium:travertine_deposit_placed",
+      "imperium:carrara_marble_deposit_placed",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
+      "minecraft:ore_copper",
+      "imperium:orichalcum_ore_placed",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
     [],
     [
-      "minecraft:trees_plains",
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:trees_taiga",
+      "minecraft:flower_plains",
+      "minecraft:patch_tall_grass_2",
       "minecraft:patch_grass_plain"
+    ],
+    [
+      "minecraft:freeze_top_layer"
     ]
   ]
 }

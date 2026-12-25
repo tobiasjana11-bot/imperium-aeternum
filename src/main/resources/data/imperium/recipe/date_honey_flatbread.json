@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "imperium:dates",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "imperium:date_honey_flatbread",
+    "count": 2
+  }
+}

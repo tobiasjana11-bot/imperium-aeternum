@@ -1,0 +1,30 @@
+{
+  "de_de": {
+    "structure.imperium.spqr_castrum": "Römisches Legionskastell (Castrum)",
+    "structure.imperium.carthage_cothon": "Punisches Hafenkontor (Cothon)",
+    "structure.imperium.germanic_thing": "Germanische Methalle & Thingplatz",
+    "structure.imperium.celtic_nemeton": "Keltisches Steinkreis-Heiligtum (Nemeton)",
+    "structure.imperium.parthian_atashgah": "Parthischer Feuertempel (Atashgah)",
+    "structure.imperium.egyptian_pylon": "Ägyptischer Tempelpylon & Nilometer",
+    "structure.imperium.hellas_acropolis": "Griechischer Marmor-Peripteros (Akropolis)",
+    "structure.imperium.dacian_dava": "Dakische Bergfestung (Dava)",
+    "structure.imperium.rebel_camp": "Befestigtes Gladiatoren-Rebellenlager",
+    "structure.imperium.numidian_mausoleum": "Königliches Numidisches Rundmausoleum",
+    "structure.imperium.overworld_ruined_arcus": "Verfallener Römischer Triumphbogen (Arcus Temporis)",
+    "container.imperium.triumph_chest": "Triumph-Schatztruhe der Arena"
+  },
+  "en_us": {
+    "structure.imperium.spqr_castrum": "Roman Legionary Fortress (Castrum)",
+    "structure.imperium.carthage_cothon": "Punic Harbor Emporium (Cothon)",
+    "structure.imperium.germanic_thing": "Germanic Mead Hall & Thingstead",
+    "structure.imperium.celtic_nemeton": "Celtic Stone Circle Sanctuary (Nemeton)",
+    "structure.imperium.parthian_atashgah": "Parthian Eternal Fire Temple (Atashgah)",
+    "structure.imperium.egyptian_pylon": "Egyptian Temple Pylon & Nilometer",
+    "structure.imperium.hellas_acropolis": "Hellenic Marble Peripteros (Acropolis)",
+    "structure.imperium.dacian_dava": "Dacian Mountain Citadel (Dava)",
+    "structure.imperium.rebel_camp": "Fortified Gladiator Rebel Camp",
+    "structure.imperium.numidian_mausoleum": "Royal Numidian Stepped Mausoleum",
+    "structure.imperium.overworld_ruined_arcus": "Ruined Roman Triumphal Arch (Arcus Temporis)",
+    "container.imperium.triumph_chest": "Arena Triumph Treasure Chest"
+  }
+}

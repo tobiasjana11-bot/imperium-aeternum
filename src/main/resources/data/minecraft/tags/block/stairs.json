@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:travertine_stairs",
+    "imperium:travertine_bricks_stairs",
+    "imperium:carrara_marble_stairs"
+  ]
+}

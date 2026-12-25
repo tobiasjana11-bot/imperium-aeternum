@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "imperium:raw_orichalcum",
+  "result": {
+    "id": "imperium:orichalcum_ingot"
+  },
+  "experience": 1.2,
+  "cookingtime": 100
+}

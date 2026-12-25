@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "G": "imperium:grapes"
+  },
+  "result": {
+    "id": "imperium:grapevine_trellis",
+    "count": 2
+  }
+}

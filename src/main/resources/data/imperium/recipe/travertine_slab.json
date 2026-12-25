@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM"
+  ],
+  "key": {
+    "M": "imperium:travertine"
+  },
+  "result": {
+    "id": "imperium:travertine_slab",
+    "count": 6
+  }
+}

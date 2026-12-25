@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:puls",
+    "imperium:panis_quadratus",
+    "imperium:garum",
+    "imperium:moretum",
+    "imperium:lucanica",
+    "imperium:globuli",
+    "imperium:mulsum",
+    "imperium:posca",
+    "imperium:falernian_wine",
+    "imperium:olives",
+    "imperium:grapes",
+    "imperium:pomegranate",
+    "imperium:dates",
+    "imperium:date_honey_flatbread"
+  ]
+}

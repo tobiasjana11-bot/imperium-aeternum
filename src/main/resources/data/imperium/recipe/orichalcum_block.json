@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OOO",
+    "OOO",
+    "OOO"
+  ],
+  "key": {
+    "O": "imperium:orichalcum_ingot"
+  },
+  "result": {
+    "id": "imperium:orichalcum_block",
+    "count": 1
+  }
+}

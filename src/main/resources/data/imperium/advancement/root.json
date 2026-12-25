@@ -5,7 +5,7 @@
     },
     "title": "IMPERIUM: AETERNUM",
     "description": "Erhalte den Codex Imperii und betritt das Zeitalter des Antiken Roms!",
-    "background": "imperium:textures/block/travertine_bricks.png",
+    "background": "imperium:textures/gui/advancements/roman_marble_relief_bg.png",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false

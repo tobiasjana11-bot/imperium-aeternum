@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BCB",
+    "CSC",
+    "BCB"
+  ],
+  "key": {
+    "B": "minecraft:blue_wool",
+    "C": "minecraft:copper_ingot",
+    "S": "minecraft:shield"
+  },
+  "result": {
+    "id": "imperium:punic_shield",
+    "count": 1
+  }
+}

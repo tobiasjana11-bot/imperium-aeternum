@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CQ",
+    "QC"
+  ],
+  "key": {
+    "C": "minecraft:calcite",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "imperium:carrara_marble",
+    "count": 4
+  }
+}

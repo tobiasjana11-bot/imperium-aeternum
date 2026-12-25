@@ -1,16 +1,117 @@
-// IMPERIUM: AETERNUM — Interactive Flagship Website Logic (Factions, Arena Simulator, Cursus Honorum, Armory, i18n)
+// IMPERIUM: AETERNUM v2.0.0 — Interactive Flagship Website Logic
+// (Before/After Iris LabPBR Comparison Slider, 10 Worldgen Empires & Foedus Diplomacy, Arena Simulator, Cursus Honorum, Codex)
 
 const FACTIONS = [
-  { name: 'SPQR (Römisches Reich)', region: 'spqr', relation: 'ally', biome: 'Latium-Ebenen · Toskanische Zypressenhügel · Vesuv-Basaltgipfel', units: 'Römischer Legionär, Zenturio', gear: 'Gladius, Pilum, 3D-Scutum (Testudo), Lorica Segmentata & Musculata', desc: 'Die zentrale Macht der Antiken Welt. Verbündet mit dem Spieler, bekämpft aktiv feindliche Invasoren und Bürgerkriegs-Rebellen.' },
-  { name: 'Karthago (Punisches Reich)', region: 'med', relation: 'hostile', biome: 'Punische Küstendünen · Mare Nostrum', units: 'Punischer Speerkämpfer, 3D-Kriegselefant (Boss)', gear: 'Falcata, Punischer Schild, Kriegshorn von Karthago, Heilige-Schar-Rüstung', desc: 'Roms größter Rivale im Mittelmeer. Entsendet gepanzerte Kriegselefanten mit hölzernem Kampfturm!' },
-  { name: 'Germania Magna', region: 'north', relation: 'hostile', biome: 'Teutoburger Urwald', units: 'Germanischer Berserker (Enrage <50% HP)', gear: 'Framea, Francisca (Wurfaxt), Seax, Berserker-Rüstung', desc: 'Furchtlose Krieger des dunklen Nordwaldes. Unter 50 % Leben verfallen Berserker in blutigen Kampfrausch.' },
-  { name: 'Gallia & Kelten', region: 'north', relation: 'hostile', biome: 'Keltisches Hochland', units: 'Keltischer Schwertkämpfer, Keltischer Druide (Heiler)', gear: 'Keltisches Langschwert, Carnyx-Kriegshorn', desc: 'Stolze keltische Stämme, deren Druiden verbündete Krieger im Gefecht heilen.' },
-  { name: 'Parther & Sassaniden', region: 'east', relation: 'hostile', biome: 'Parthische Steppen', units: 'Parthischer Kataphrakt (Schwere Panzerung)', gear: 'Parthischer Kompositbogen, Akinakes', desc: 'Das mächtige Ost-Imperium der Antike (historisches Äquivalent vor den Osmanen 1299) mit extrem gepanzerten Kataphrakten.' },
-  { name: 'Ptolemäisches Ägypten', region: 'east', relation: 'hostile', biome: 'Nildelta-Oase', units: 'Ägyptischer Khopesh-Wächter', gear: 'Khopesh-Sichelschwert, Dattel-Honig-Fladen', desc: 'Wächter der goldenen Nil-Oase mit gebogenen Khopesh-Klingen.' },
-  { name: 'Hellas / Magna Graecia', region: 'med', relation: 'hostile', biome: 'Ägäische Kalksteinküste', units: 'Griechischer Hoplit (Phalanx-Rüstung)', gear: 'Xiphos, Griechischer Hopliten-Aspis', desc: 'Disziplinierte Hopliten mit schwerer Bronze-Phalanx-Panzerung.' },
-  { name: 'Dacia (Daker)', region: 'north', relation: 'hostile', biome: 'Karpatische Daker-Gipfel', units: 'Dakischer Falx-Krieger', gear: 'Dakische Zweihand-Falx (Hoher Schaden)', desc: 'Gefürchtete Gebirgskrieger der Karpaten mit rüstungsbrechenden Falx-Klingen.' },
-  { name: 'Römische Bürgerkriegs-Rebellen', region: 'civil', relation: 'hostile', biome: 'Rubikon-Schlachtfeld', units: 'Abtrünniger Rebellen-Legionär (Spartacus / Populares)', gear: 'Gladius, Scutum, dunkle Rebellen-Rüstung', desc: 'Aufständische Legionäre & Spartacus-Kämpfer — führen offene Feldschlachten gegen SPQR und den Spieler!' },
-  { name: 'Numidien', region: 'east', relation: 'hostile', biome: 'Numidische Savanne', units: 'Numidischer Speerwerfer, Arena-Löwen', gear: 'Schnelle Wurfspeere, hohe Mobilität', desc: 'Blitzschnelle Wüsten-Plänkler der nordafrikanischen Savanne.' }
+  {
+    name: 'SPQR (Römisches Reich)',
+    region: 'spqr',
+    relation: 'ally',
+    relationLabel: 'Socius · Verbündet',
+    structure: 'Römisches Legionskastell (Castrum) + Overworld Arcus Temporis',
+    biome: 'Latium-Ebenen · Toskanische Zypressenhügel · Vesuv-Basaltgipfel',
+    units: 'Römischer Legionär, Zenturio, Römische Quadriga',
+    gear: 'Gladius, Pilum, 3D-Scutum (Testudo), Goldener Aquila, Lorica Segmentata & Musculata',
+    desc: 'Die zentrale Ordnungsmacht der Antike. Rekrutiere bis zu 8 Legionäre in dein Contubernium ([R]) und verteidige den goldenen Legionsadler!'
+  },
+  {
+    name: 'Karthago (Punisches Reich)',
+    region: 'med',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Punisches Hafenkontor (Cothon)',
+    biome: 'Punische Küstendünen · Mare Nostrum',
+    units: 'Punischer Speerkämpfer, Zähmbarer 3D-Kriegselefant (3-Sitzer Howdah)',
+    gear: 'Falcata, Punischer Schild, Kriegshorn von Karthago, Heilige-Schar-Rüstung',
+    desc: 'Maritime Handels- & Militärmacht. Schließe ein Foedus-Bündnis oder stelle dich Hannibals gepanzerten Kriegselefanten mit 3-Sitzer-Kampfturm!'
+  },
+  {
+    name: 'Germania Magna',
+    region: 'north',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Germanische Methalle & Thingplatz',
+    biome: 'Teutoburger Urwald',
+    units: 'Germanischer Berserker (Enrage <50% HP)',
+    gear: 'Framea, Francisca (Wurfaxt), Seax, Berserker-Rüstung, Bernstein',
+    desc: 'Stolze Waldstämme Germaniens. Als Verbündete rekrutierbare Stoßtruppen – als Hostis verfallen Berserker unter 50 % HP in tödlichen Kampfrausch.'
+  },
+  {
+    name: 'Gallia & Kelten',
+    region: 'north',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Keltisches Steinkreis-Heiligtum (Nemeton)',
+    biome: 'Keltisches Hochland',
+    units: 'Keltischer Schwertkämpfer, Keltischer Druide (AoE-Heiler)',
+    gear: 'Keltisches Langschwert, Carnyx-Kriegshorn, Keltische Häuptlingsrüstung',
+    desc: 'Hochland-Clans um mystische Nemeton-Steinkreise, deren Druiden verbündete Krieger im Gefecht regenerieren.'
+  },
+  {
+    name: 'Parther & Sassaniden',
+    region: 'east',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Parthischer Feuertempel (Atashgah)',
+    biome: 'Parthische Steppen',
+    units: 'Parthischer Kataphrakt (Schwere Vollpanzerung)',
+    gear: 'Parthischer Kompositbogen, Akinakes, Kataphrakt-Lamellenpanzer',
+    desc: 'Das östliche Großreich rund um ewige Atashgah-Feuertempel mit schwer gepanzerten Kataphrakten.'
+  },
+  {
+    name: 'Ptolemäisches Ägypten',
+    region: 'east',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Ägyptischer Tempelpylon & Nilometer',
+    biome: 'Nildelta-Oase',
+    units: 'Ägyptischer Khopesh-Wächter',
+    gear: 'Khopesh-Sichelschwert, Pharao-Wächterrüstung, Dattel-Honig-Fladen',
+    desc: 'Antike Hochkultur des Nildeltas mit monumentalen Sandstein-Pylonen, Nilometern und vergoldeten Pharao-Wächtern.'
+  },
+  {
+    name: 'Hellas / Magna Graecia',
+    region: 'med',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Griechischer Marmor-Peripteros (Akropolis)',
+    biome: 'Ägäische Kalksteinküste',
+    units: 'Griechischer Hoplit (Phalanx-Rüstung)',
+    gear: 'Xiphos, Griechischer Hopliten-Aspis, Korinthische Hopliten-Rüstung',
+    desc: 'Marmorne Akropolis-Tempel an der Ägäis, bewacht von disziplinierten Bronze-Hopliten in Phalanx-Tradition.'
+  },
+  {
+    name: 'Dacia (Daker)',
+    region: 'north',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Dakische Bergfestung (Dava)',
+    biome: 'Karpatische Daker-Gipfel',
+    units: 'Dakischer Falx-Krieger',
+    gear: 'Dakische Zweihand-Falx (Schildbrecher)',
+    desc: 'Uneinnehmbare Dava-Gipfelfestungen in den Karpaten mit gefürchteten Zweihand-Falx-Kriegern.'
+  },
+  {
+    name: 'Römische Bürgerkriegs-Rebellen',
+    region: 'civil',
+    relation: 'hostile',
+    relationLabel: 'Hostis · Staatsfeind',
+    structure: 'Befestigtes Gladiatoren-Rebellenlager',
+    biome: 'Rubikon-Schlachtfeld',
+    units: 'Abtrünniger Rebellen-Legionär (Spartacus / Bürgerkrieg)',
+    gear: 'Gladius, Scutum, dunkle Rebellen-Rüstung',
+    desc: 'Aufständische Legionen & Spartacus-Rebellen – führen kompromisslose Feldschlachten gegen SPQR und den Spieler!'
+  },
+  {
+    name: 'Numidien',
+    region: 'east',
+    relation: 'neutral',
+    relationLabel: 'Peregrinus · Foedus-fähig',
+    structure: 'Königliches Numidisches Rundmausoleum',
+    biome: 'Numidische Savanne',
+    units: 'Numidischer Speerwerfer, 3D Atlas-Arenalöwen',
+    gear: 'Schnelle Wurfspeere, leichte Plänkler-Ausrüstung',
+    desc: 'Blitzschnelle Plänkler der nordafrikanischen Savanne rund um königliche Stufen-Mausoleen und wilde Atlas-Löwen.'
+  }
 ];
 
 const ARENA_TIERS = {
@@ -21,10 +122,10 @@ const ARENA_TIERS = {
     chest: '3× Aureus · 12× Denarius · 2× Orichalcum-Barren · Gladius des Primus Palus',
     waves: [
       'Welle 1 — Tirones: 3× Gladiatoren',
-      'Welle 2 — Venatio: 2× Arena-Löwen · Gladiator · Numidischer Speerwerfer',
+      'Welle 2 — Venatio: 2× 3D Atlas-Arenalöwen · Gladiator · Numidischer Speerwerfer',
       'Welle 3 — Provinzen I: Karthager · Germanen-Berserker · Kelte · Druide',
       'Welle 4 — Provinzen II: Parther-Kataphrakt · Ägypter · Hoplit · Daker · Rebell',
-      'Welle 5 — BOSS: Maximus, Primus Palus + Arena-Löwe & Gladiator'
+      'Welle 5 — BOSS: Maximus, Primus Palus + 3D Arenalöwe & Gladiator'
     ]
   },
   2: {
@@ -34,7 +135,7 @@ const ARENA_TIERS = {
     chest: '6× Aureus · 24× Denarius · 4× Orichalcum-Barren · Gladius des Primus Palus',
     waves: [
       'Welle 1 — Tirones+: 4× Gladiatoren',
-      'Welle 2 — Venatio+: 3× Arena-Löwen · Gladiator · Numidier',
+      'Welle 2 — Venatio+: 3× 3D Atlas-Arenalöwen · Gladiator · Numidier',
       'Welle 3 — Provinzen I+: Verstärkte Punier, Germanen & Kelten',
       'Welle 4 — Provinzen II+: Verstärkte Kataphrakte, Daker & Bürgerkriegs-Rebellen',
       'Welle 5 — BOSS: Maximus, Primus Palus + Elite-Gladiatoren'
@@ -47,7 +148,7 @@ const ARENA_TIERS = {
     chest: '9× Aureus · 36× Denarius · 6× Orichalcum-Barren · Corona Aurea (Goldener Lorbeerkranz)',
     waves: [
       'Welle 1 — Bluttaufe: 5× Gladiatoren',
-      'Welle 2 — Große Venatio: Arena-Löwen & Numidische Plänkler',
+      'Welle 2 — Große Venatio: 3D Atlas-Arenalöwen & Numidische Plänkler',
       'Welle 3 — Koalition des Nordens: Germanische Berserker, Kelten & Druiden',
       'Welle 4 — Weltmächte: Kataphrakte, Ägypter, Hopliten, Daker & Rebellen',
       'Welle 5 — END-BOSS: Hannibals 3D-Kriegselefant + Punische Garde!'
@@ -91,53 +192,87 @@ const RANKS = [
 
 const CODEX_DATA = {
   weapons: [
-    ['Römischer Gladius & Primus-Palus-Gladius', 'Schnelles Stichschwert mit Schild-Combo-Bonus in Kombination mit dem Scutum.'],
-    ['Römisches Pilum & Germanische Francisca', 'Werfbare Wurfspeere & Streitaxt-Projektile für den Eröffnungsschlag.'],
+    ['Goldener Aquila-Legionsadler (NEU v2.0)', 'Standarte der Legion („SIGNIFER, AVANTI!“) mit Moral-Aura und dynamischem IGNOMINIA / AQUILA RECEPTA Rückeroberungs-Event!'],
+    ['Römischer Quadriga-Streitwagen (NEU v2.0)', 'Steuerbarer 3D-GeckoLib-Streitwagen mit rotierenden 8-Speichen-Bronzerädern & vergoldetem SPQR-Wagenkorb.'],
+    ['Römischer Gladius, Spatha & Primus-Palus-Gladius', 'Schnelle Stich- & Reiterklingen mit Schild-Combo-Bonus und Better-Combat-Integration.'],
+    ['Römisches Pilum & Germanische Francisca', 'Werfbare Wurfspeere & Streitaxt-Projektile – auf Befehl [R] „Pila Mittite!“ auch als koordinierte Kohorten-Salve!'],
     ['3D-Scutum, Punischer Schild & Hopliten-Aspis', 'Schleichen + Rechtsklick aktiviert die römische TESTUDO-Schildwall-Abwehr!'],
-    ['Tridens, Rete (Wurfnetz) & Sica', 'Klassische Gladiatoren-Ausrüstung – das Rete fesselt Gegner im Umkreis!'],
-    ['Falcata, Khopesh, Dakische Falx, Akinakes & Parthischer Bogen', 'Einzigartige historische Signatur-Waffen jeder der 10 Fraktionen.'],
-    ['Kriegshorn von Karthago & Keltisches Carnyx', 'Verleiht dem Spieler und Verbündeten Stärke- & Tempo-Buffs mit Kriegshorn-Sound.']
+    ['Tridens, Rete (Wurfnetz), Falcata, Khopesh & Falx', 'Klassische Gladiatoren-Waffen & historische Signaturklingen aller 10 Imperien.']
   ],
   armor: [
-    ['Lorica Segmentata (4 Teile)', 'Ikonische römische Schienenrüstung + Galea-Helm mit rotem Helmbusch.'],
-    ['Lorica Musculata (4 Teile)', 'Vergoldete Zenturio- & Legaten-Prunkrüstung mit hoher Zähigkeit.'],
-    ['Heilige-Schar-Rüstung (Karthago)', 'Purpur-goldene Elite-Rüstung der punischen Kerntruppen.'],
-    ['Germanische Berserker-Rüstung', 'Wilde Fell- und Eisenrüstung aus dem Teutoburger Urwald.'],
-    ['Corona Aurea (Goldener Lorbeerkranz)', 'Legendäre Arena-Trophäe mit höchster Verzauberbarkeit & +3 Zähigkeit.']
+    ['12 Färbbare 128×64 HD Rüstungssets (49 Teile)', 'Lorica Segmentata, Hamata, Squamata, Musculata, Prätorianer, Murmillo, Heilige Schar, Hoplit, Kataphrakt, Berserker, Kelte & Pharao.'],
+    ['12 Armor-Trim-Materialien inkl. Orichalcum', 'Verziere jedes Teil am Schmiedetisch mit Gold, Smaragd, Diamant, Harz oder eigenem Orichalcum-Trim!'],
+    ['Selektive #minecraft:dyeable Textur-Architektur', 'Metallplatten bleiben glänzend – nur Helmbusch, Tunika & Paludamentum-Umhang werden gefärbt.'],
+    ['Corona Aurea (Goldener Lorbeerkranz)', 'Legendäre Arena-Trophäe des Gold-Edikts mit höchster Verzauberbarkeit & +3 Zähigkeit.']
   ],
   cuisine: [
-    ['Panis Quadratus & Puls', 'Authentisches Pompeji-Brot und klassischer Legionärs-Getreidebrei.'],
-    ['Mulsum (Honigwein)', 'Verleiht Regeneration – unverzichtbar zwischen Arena-Wellen.'],
-    ['Posca (Legionärs-Essigwasser)', 'Erfrischungsgetränk der Legionen mit Resistenz-Buff.'],
-    ['Falerner Jahrgangswein', 'Legendärer römischer Spitzenwein mit Stärke II im Kampf!'],
-    ['Garum, Moretum, Lucanica, Globuli & Dattel-Honig-Fladen', 'Antike Feinkost mit Tempo-, Eile- und Sättigungs-Effekten.']
+    ['Jahrgangs-Weinamphore & Terroir-Falerner (NEU v2.0)', 'Mit Bienenwachs versiegeln, Biom-Terroir erfassen, im Weinkeller reifen lassen & für Kampf-Buffs + Gloria-XP abfüllen!'],
+    ['Culina-Amphoren-Kelter (NEU v2.0)', 'Presst 3× Antike Weintrauben zu Mulsum, 3× Oliven zu Moretum oder fermentiert 2× Fisch zu echtem Garum.'],
+    ['Aquädukt-Rinnen & Hypokaust-Thermen (NEU v2.0)', 'Leite frisches Bergwasser in beheizte Römische Thermen für 20 Minuten „Mens Sana in Corpore Sano“-Segen!'],
+    ['Panis Quadratus, Puls, Posca, Lucanica & Globuli', 'Authentische Pompeji-Bäckerei & Legionärs-Verpflegung mit Regeneration, Resistenz und Sättigung.']
   ],
   villagers: [
     ['Fabrus (Waffenschmied · Bronzene Feuerschale)', 'Handelt Gladius, Scutum & Lorica Segmentata gegen Silber-Denare.'],
     ['Lanista (Gladiatoren-Trainer · Ara Arenae)', 'Verkauft Bronze-, Silber- & Gold-Arena-Edikte sowie das Rete-Wurfnetz.'],
-    ['Popinarius (Weinhändler & Koch · Culina-Kelter)', 'Verkauft Panis Quadratus, Mulsum, Lucanica & Falerner Wein.'],
-    ['Mercator (Fernhändler · Römische Amphore)', 'Tauscht karthagischen Purpur, germanischen Bernstein & ägyptische Khopesh.'],
-    ['Praetor (Orichalcum-Block)', 'Vergibt kaiserliche Relikte, Ignis Vestae & Tabula Honorum gegen Gold-Aurei.']
+    ['Popinarius (Weinhändler & Koch · Culina-Kelter)', 'Verkauft Jahrgangs-Amphoren, Panis Quadratus, Mulsum, Lucanica & Falerner Wein.'],
+    ['Mercator (Fernhändler · Römische Amphore)', 'Tauscht karthagischen Purpur, germanischen Bernstein, Gemälde & ägyptische Khopesh.'],
+    ['Praetor (Orichalcum-Block)', 'Vergibt kaiserliche Relikte, Aquila-Standarten, Ignis Vestae & Tabula Honorum gegen Gold-Aurei.']
   ]
 };
+
+// --- Interactive v2.0.0 Before/After Iris LabPBR Comparison Slider ---
+const shaderStage = document.getElementById('shader-compare-stage');
+const shaderRange = document.getElementById('shader-compare-range');
+const shaderReadout = document.getElementById('shader-split-readout');
+
+function updateShaderComparison(rawVal) {
+  if (!shaderStage || !shaderRange) return;
+  const val = Math.max(0, Math.min(100, Number(rawVal)));
+  shaderRange.value = String(val);
+  shaderRange.style.setProperty('--attr-min', '0');
+  shaderRange.style.setProperty('--attr-max', '100');
+  shaderRange.style.setProperty('--control-value', String(val));
+  shaderStage.style.setProperty('--split', `${val}%`);
+  const vanillaPct = Math.round(val);
+  const irisPct = 100 - vanillaPct;
+  const text = `Links ${vanillaPct}% Vanilla 64x HD · Rechts ${irisPct}% Iris Shaders LabPBR 1.3`;
+  shaderRange.setAttribute('aria-valuetext', text);
+  if (shaderReadout) shaderReadout.textContent = text;
+
+  document.querySelectorAll('[data-shader-split]').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.shaderSplit) === vanillaPct);
+  });
+}
+
+if (shaderRange) {
+  shaderRange.addEventListener('input', (e) => updateShaderComparison(e.target.value));
+  document.querySelectorAll('[data-shader-split]').forEach((btn) => {
+    btn.addEventListener('click', () => updateShaderComparison(btn.dataset.shaderSplit));
+  });
+  updateShaderComparison(shaderRange.value || 50);
+}
 
 // --- Render Factions ---
 function renderFactions(filter = 'all') {
   const grid = document.getElementById('factions-grid');
   if (!grid) return;
   const list = filter === 'all' ? FACTIONS : FACTIONS.filter((f) => f.region === filter);
-  grid.innerHTML = list.map((f) => `
+  grid.innerHTML = list.map((f) => {
+    const tagCls = f.relation === 'ally' ? 'tag-ally' : (f.relation === 'hostile' ? 'tag-hostile' : 'tag-neutral');
+    return `
     <article class="card">
       <div class="card-top">
         <h3>${f.name}</h3>
-        <span class="tag ${f.relation === 'ally' ? 'tag-ally' : 'tag-hostile'}">${f.relation === 'ally' ? 'Verbündet' : 'Feindlich'}</span>
+        <span class="tag ${tagCls}">${f.relationLabel}</span>
       </div>
+      <p><strong>Worldgen-Metropole:</strong> ${f.structure}</p>
       <p><strong>Biom:</strong> ${f.biome}</p>
       <p><strong>Einheiten:</strong> ${f.units}</p>
       <p><strong>Ausrüstung:</strong> ${f.gear}</p>
       <p>${f.desc}</p>
     </article>
-  `).join('');
+  `;
+  }).join('');
 }
 
 document.querySelectorAll('[data-region]').forEach((btn) => {
@@ -211,6 +346,7 @@ function renderTalents() {
   document.getElementById('stat-spd').textContent = `+${spd}%`;
 
   const container = document.getElementById('talent-branches');
+  if (!container) return;
   const branches = ['Via Martis (Legionär)', 'Via Arenae (Gladiator)', 'Via Imperii (Imperium)'];
   container.innerHTML = branches.map((bName) => {
     const nodes = TALENTS.filter((t) => t.branch === bName);

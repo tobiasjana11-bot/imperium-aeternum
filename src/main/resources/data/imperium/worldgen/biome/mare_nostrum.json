@@ -14,30 +14,56 @@
     "monster": [
       {
         "type": "imperium:punic_spearman",
-        "weight": 6,
+        "weight": 4,
         "minCount": 1,
-        "maxCount": 3
+        "maxCount": 2
       }
     ],
     "creature": [
       {
-        "type": "minecraft:sheep",
-        "weight": 8,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:horse",
+        "type": "imperium:punic_spearman",
         "weight": 6,
         "minCount": 1,
-        "maxCount": 3
+        "maxCount": 2
+      },
+      {
+        "type": "imperium:greek_hoplite",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "ambient": [],
     "axolotls": [],
     "underground_water_creature": [],
-    "water_creature": [],
-    "water_ambient": [],
+    "water_creature": [
+      {
+        "type": "minecraft:dolphin",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:squid",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "water_ambient": [
+      {
+        "type": "minecraft:cod",
+        "weight": 15,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "minecraft:tropical_fish",
+        "weight": 20,
+        "minCount": 4,
+        "maxCount": 8
+      }
+    ],
     "misc": []
   },
   "spawn_costs": {},
@@ -53,20 +79,43 @@
     ],
     [],
     [],
-    [],
-    [],
     [
-      "minecraft:ore_coal_upper",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_gold",
-      "minecraft:ore_copper",
-      "minecraft:ore_diamond"
+      "imperium:carthage_cothon_placed"
     ],
     [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "imperium:travertine_deposit_placed",
+      "imperium:carrara_marble_deposit_placed",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
+      "minecraft:ore_copper",
+      "imperium:orichalcum_ore_placed",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
     [],
     [
-      "minecraft:trees_plains",
-      "minecraft:patch_grass_plain"
+      "minecraft:spring_water"
+    ],
+    [
+      "imperium:olive_grove_tree_placed",
+      "minecraft:patch_grass_plain",
+      "minecraft:warm_ocean_vegetation",
+      "minecraft:seagrass_warm",
+      "minecraft:sea_pickle"
+    ],
+    [
+      "minecraft:freeze_top_layer"
     ]
   ]
 }

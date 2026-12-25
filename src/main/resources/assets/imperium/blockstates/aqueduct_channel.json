@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "imperium:block/aqueduct_channel"
+    },
+    "axis=x": {
+      "model": "imperium:block/aqueduct_channel",
+      "y": 90,
+      "uvlock": true
+    }
+  }
+}

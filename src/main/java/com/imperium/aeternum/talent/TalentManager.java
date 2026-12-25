@@ -31,6 +31,9 @@ public final class TalentManager extends PersistentState {
     private static final Identifier ARMOR_MOD = ImperiumMod.id("talent_armor");
     private static final Identifier SPD_MOD = ImperiumMod.id("talent_spd");
     private static final Identifier ASPD_MOD = ImperiumMod.id("talent_aspd");
+    private static final Identifier BREAK_SPD_MOD = ImperiumMod.id("talent_break_spd");
+    private static final Identifier LUCK_MOD = ImperiumMod.id("talent_luck");
+    private static final Identifier KB_RES_MOD = ImperiumMod.id("talent_kb_res");
 
     private final Map<UUID, CursusHonorumData> playerData = new HashMap<>();
 
@@ -48,6 +51,11 @@ public final class TalentManager extends PersistentState {
         if (player.getServer() == null) return new CursusHonorumData();
         TalentManager state = getState(player.getServer());
         return state.playerData.computeIfAbsent(player.getUuid(), k -> new CursusHonorumData());
+    }
+
+    public static float getBonusCoinChance(ServerPlayerEntity player) {
+        if (player == null) return 0.0f;
+        return get(player).getBonusCoinChance();
     }
 
     public static void addGloria(ServerPlayerEntity player, int amount) {
@@ -76,6 +84,11 @@ public final class TalentManager extends PersistentState {
         if (data.hasTalent(TalentNode.ARENAE_BLOODTHIRST)) {
             player.heal(2.0f);
         }
+        float bonusCoinChance = getBonusCoinChance(player);
+        if (bonusCoinChance > 0.0f && player.getRandom().nextFloat() < bonusCoinChance) {
+            int bonusCoins = gloriaReward >= 100 ? (3 + player.getRandom().nextInt(4)) : (1 + player.getRandom().nextInt(2));
+            player.getInventory().offerOrDrop(new net.minecraft.item.ItemStack(com.imperium.aeternum.registry.ModItems.COIN_DENARIUS, bonusCoins));
+        }
     }
 
     public static boolean tryUnlock(ServerPlayerEntity player, String talentId) {
@@ -93,12 +106,33 @@ public final class TalentManager extends PersistentState {
         return false;
     }
 
+    public static int resetTalents(ServerPlayerEntity player) {
+        if (player == null || player.getServer() == null) return 0;
+        TalentManager state = getState(player.getServer());
+        CursusHonorumData data = state.playerData.computeIfAbsent(player.getUuid(), k -> new CursusHonorumData());
+        int refunded = data.resetTalents();
+        state.markDirty();
+        applyAttributes(player, data);
+        if (player.getHealth() > player.getMaxHealth()) {
+            player.setHealth(player.getMaxHealth());
+        }
+        ImperiumNetworking.syncTalentData(player, false);
+        player.sendMessage(Text.translatableWithFallback(
+                "imperium.talent.reset",
+                "🏛️ Cursus Honorum zurückgesetzt! %s Talentpunkte erstattet (%s verfügbar).",
+                refunded, data.getAvailablePoints()).formatted(Formatting.GOLD), false);
+        return refunded;
+    }
+
     public static void applyAttributes(ServerPlayerEntity player, CursusHonorumData data) {
         setModifier(player.getAttributeInstance(EntityAttributes.MAX_HEALTH), HP_MOD, data.getBonusHealth(), EntityAttributeModifier.Operation.ADD_VALUE);
         setModifier(player.getAttributeInstance(EntityAttributes.ATTACK_DAMAGE), DMG_MOD, data.getBonusAttackDamage(), EntityAttributeModifier.Operation.ADD_VALUE);
         setModifier(player.getAttributeInstance(EntityAttributes.ARMOR), ARMOR_MOD, data.getBonusArmor(), EntityAttributeModifier.Operation.ADD_VALUE);
         setModifier(player.getAttributeInstance(EntityAttributes.MOVEMENT_SPEED), SPD_MOD, data.getBonusSpeedRatio(), EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         setModifier(player.getAttributeInstance(EntityAttributes.ATTACK_SPEED), ASPD_MOD, data.getBonusAttackSpeedRatio(), EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        setModifier(player.getAttributeInstance(EntityAttributes.BLOCK_BREAK_SPEED), BREAK_SPD_MOD, data.getBonusBlockBreakSpeedRatio(), EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        setModifier(player.getAttributeInstance(EntityAttributes.LUCK), LUCK_MOD, data.getBonusLuck(), EntityAttributeModifier.Operation.ADD_VALUE);
+        setModifier(player.getAttributeInstance(EntityAttributes.KNOCKBACK_RESISTANCE), KB_RES_MOD, data.getBonusKnockbackResistance(), EntityAttributeModifier.Operation.ADD_VALUE);
     }
 
     private static void setModifier(EntityAttributeInstance inst, Identifier id, double value, EntityAttributeModifier.Operation op) {

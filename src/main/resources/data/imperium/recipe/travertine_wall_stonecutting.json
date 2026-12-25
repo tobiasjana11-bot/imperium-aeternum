@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "imperium:travertine",
+  "result": {
+    "id": "imperium:travertine_wall",
+    "count": 1
+  }
+}

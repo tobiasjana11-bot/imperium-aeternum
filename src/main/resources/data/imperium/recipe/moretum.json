@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "imperium:olives",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "imperium:moretum",
+    "count": 2
+  }
+}

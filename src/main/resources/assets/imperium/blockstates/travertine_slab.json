@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "imperium:block/travertine_slab"
+    },
+    "type=top": {
+      "model": "imperium:block/travertine_slab_top"
+    },
+    "type=double": {
+      "model": "imperium:block/travertine"
+    }
+  }
+}

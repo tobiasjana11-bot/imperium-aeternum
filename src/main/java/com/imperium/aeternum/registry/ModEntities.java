@@ -1,6 +1,7 @@
 package com.imperium.aeternum.registry;
 
 import com.imperium.aeternum.ImperiumMod;
+import com.imperium.aeternum.combat.ArenaLionEntity;
 import com.imperium.aeternum.entity.Faction;
 import com.imperium.aeternum.entity.FactionWarriorEntity;
 import com.imperium.aeternum.entity.PrimusPalusEntity;
@@ -28,7 +29,8 @@ public final class ModEntities {
     public static final EntityType<FactionWarriorEntity> DACIAN_FALXMAN = registerWarrior("dacian_falxman", Faction.DACIA, 0.6f, 1.95f);
     public static final EntityType<FactionWarriorEntity> REBEL_LEGIONARY = registerWarrior("rebel_legionary", Faction.ROMAN_REBELS, 0.6f, 1.95f);
     public static final EntityType<FactionWarriorEntity> NUMIDIAN_SKIRMISHER = registerWarrior("numidian_skirmisher", Faction.NUMIDIA, 0.6f, 1.9f);
-    public static final EntityType<FactionWarriorEntity> ARENA_LION = registerWarrior("arena_lion", Faction.ARENA, 0.9f, 1.1f);
+    public static final EntityType<ArenaLionEntity> ARENA_LION = register("arena_lion",
+            EntityType.Builder.create(ArenaLionEntity::new, SpawnGroup.MONSTER).dimensions(0.95f, 1.25f));
 
     public static final EntityType<PrimusPalusEntity> PRIMUS_PALUS = register("primus_palus",
             EntityType.Builder.create(PrimusPalusEntity::new, SpawnGroup.MONSTER).dimensions(0.85f, 2.4f));
@@ -59,10 +61,10 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(DACIAN_FALXMAN, FactionWarriorEntity.createWarriorAttributes(34, 9.5, 0.30, 3));
         FabricDefaultAttributeRegistry.register(REBEL_LEGIONARY, FactionWarriorEntity.createWarriorAttributes(34, 7, 0.29, 6));
         FabricDefaultAttributeRegistry.register(NUMIDIAN_SKIRMISHER, FactionWarriorEntity.createWarriorAttributes(26, 6, 0.36, 2));
-        FabricDefaultAttributeRegistry.register(ARENA_LION, FactionWarriorEntity.createWarriorAttributes(30, 7.5, 0.36, 2));
+        FabricDefaultAttributeRegistry.register(ARENA_LION, ArenaLionEntity.createLionAttributes());
         FabricDefaultAttributeRegistry.register(PRIMUS_PALUS, PrimusPalusEntity.createBossAttributes());
         FabricDefaultAttributeRegistry.register(WAR_ELEPHANT, WarElephantEntity.createElephantAttributes());
 
-        ImperiumMod.LOGGER.info("Registered 16 IMPERIUM: AETERNUM entities across 10 historical factions + 3D GeckoLib bosses.");
+        ImperiumMod.LOGGER.info("Registered IMPERIUM: AETERNUM v2.0 entities across 10 historical factions + 3D GeckoLib bosses & mounts.");
     }
 }

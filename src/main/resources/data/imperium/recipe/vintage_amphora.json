@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "SAS",
+    " T "
+  ],
+  "key": {
+    "H": "minecraft:honeycomb",
+    "S": "#minecraft:wooden_slabs",
+    "A": "imperium:amphora_block",
+    "T": "minecraft:terracotta"
+  },
+  "result": {
+    "id": "imperium:vintage_amphora",
+    "count": 1
+  }
+}

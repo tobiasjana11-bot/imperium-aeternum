@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "imperium:travertine",
+  "result": {
+    "id": "imperium:roman_pillar",
+    "count": 1
+  }
+}

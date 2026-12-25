@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "PIP",
+    "P P"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:smooth_stone_slab",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "imperium:culina_press",
+    "count": 1
+  }
+}

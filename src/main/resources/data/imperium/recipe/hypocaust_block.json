@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TBT",
+    "BCB",
+    "TBT"
+  ],
+  "key": {
+    "T": "imperium:terracotta_tiles",
+    "B": "minecraft:brick",
+    "C": "minecraft:campfire"
+  },
+  "result": {
+    "id": "imperium:hypocaust_block",
+    "count": 2
+  }
+}

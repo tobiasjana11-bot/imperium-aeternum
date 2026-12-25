@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "heated=false": {
+      "model": "imperium:block/hypocaust_block"
+    },
+    "heated=true": {
+      "model": "imperium:block/hypocaust_block_heated"
+    }
+  }
+}

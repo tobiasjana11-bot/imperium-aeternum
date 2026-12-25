@@ -1,0 +1,201 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "imperium:block/grapevine_trellis_stage1",
+    "vine": "imperium:block/grapevine_trellis_stage1"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        16,
+        4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#vine"
+        },
+        "up": {
+          "texture": "#vine"
+        },
+        "north": {
+          "texture": "#vine"
+        },
+        "south": {
+          "texture": "#vine"
+        },
+        "west": {
+          "texture": "#vine"
+        },
+        "east": {
+          "texture": "#vine"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#vine"
+        },
+        "up": {
+          "texture": "#vine"
+        },
+        "north": {
+          "texture": "#vine"
+        },
+        "south": {
+          "texture": "#vine"
+        },
+        "west": {
+          "texture": "#vine"
+        },
+        "east": {
+          "texture": "#vine"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        16,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#vine"
+        },
+        "up": {
+          "texture": "#vine"
+        },
+        "north": {
+          "texture": "#vine"
+        },
+        "south": {
+          "texture": "#vine"
+        },
+        "west": {
+          "texture": "#vine"
+        },
+        "east": {
+          "texture": "#vine"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#vine"
+        },
+        "up": {
+          "texture": "#vine"
+        },
+        "north": {
+          "texture": "#vine"
+        },
+        "south": {
+          "texture": "#vine"
+        },
+        "west": {
+          "texture": "#vine"
+        },
+        "east": {
+          "texture": "#vine"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        12,
+        4
+      ],
+      "to": [
+        14,
+        14,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#vine"
+        },
+        "up": {
+          "texture": "#vine"
+        },
+        "north": {
+          "texture": "#vine"
+        },
+        "south": {
+          "texture": "#vine"
+        },
+        "west": {
+          "texture": "#vine"
+        },
+        "east": {
+          "texture": "#vine"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#vine"
+        },
+        "up": {
+          "texture": "#vine"
+        },
+        "north": {
+          "texture": "#vine"
+        },
+        "south": {
+          "texture": "#vine"
+        },
+        "west": {
+          "texture": "#vine"
+        },
+        "east": {
+          "texture": "#vine"
+        }
+      }
+    }
+  ]
+}

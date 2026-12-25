@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "imperium:block/travertine_bricks",
+    "top": "imperium:block/travertine_bricks",
+    "side": "imperium:block/travertine_bricks"
+  }
+}

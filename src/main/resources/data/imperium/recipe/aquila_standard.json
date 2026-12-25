@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    " O ",
+    " S "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "O": "imperium:orichalcum_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "imperium:aquila_standard",
+    "count": 1
+  }
+}

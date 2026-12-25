@@ -1,20 +1,19 @@
 package com.imperium.aeternum.item;
 
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
+import com.imperium.aeternum.combat.ReteProjectileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.text.Text;
+import net.minecraft.stat.Stats;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 
 /**
- * Retiarius Gladiator Net (Rete) — ensnares nearby foes in front of the player with heavy Slowness & Weakness.
+ * Retiarius Gladiator Net (Rete) — launches a 3D ReteProjectileEntity in the player's aim direction,
+ * ensnaring targets in a 2.5-block radius for 120 ticks with Slowness V + Weakness II.
  */
 public class ReteItem extends Item {
     public ReteItem(Settings settings) {
@@ -23,20 +22,22 @@ public class ReteItem extends Item {
 
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
+        ItemStack stack = user.getStackInHand(hand);
+        world.playSound(
+                null,
+                user.getX(), user.getY(), user.getZ(),
+                SoundEvents.ENTITY_FISHING_BOBBER_THROW,
+                SoundCategory.PLAYERS,
+                1.0f,
+                0.78f
+        );
         if (!world.isClient) {
-            Box box = user.getBoundingBox().expand(5.5);
-            int caught = 0;
-            for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, box, e -> e != user && !(e instanceof PlayerEntity))) {
-                target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 4));
-                target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 100, 1));
-                caught++;
-            }
-            user.playSound(SoundEvents.ENTITY_FISHING_BOBBER_THROW, 1.0f, 0.8f);
-            user.sendMessage(Text.literal(caught > 0
-                    ? "🕸️ Rete geworfen! " + caught + " Gegner im Gladiatoren-Netz gefangen!"
-                    : "🕸️ Rete geworfen — kein Gegner in Reichweite.").formatted(Formatting.AQUA), true);
-            user.getItemCooldownManager().set(user.getStackInHand(hand), 140);
+            ReteProjectileEntity netProj = new ReteProjectileEntity(world, user, stack.copyWithCount(1));
+            netProj.setVelocity(user, user.getPitch(), user.getYaw(), 0.0f, 1.55f, 0.9f);
+            world.spawnEntity(netProj);
         }
+        user.incrementStat(Stats.USED.getOrCreateStat(this));
+        user.getItemCooldownManager().set(stack, 120);
         return ActionResult.SUCCESS;
     }
 }

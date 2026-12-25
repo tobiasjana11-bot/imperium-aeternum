@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PYP",
+    "GPG",
+    "PYP"
+  ],
+  "key": {
+    "P": "imperium:polished_travertine",
+    "Y": "minecraft:yellow_dye",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "imperium:roman_mosaic_sun",
+    "count": 4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "imperium:gladius",
+    "imperium:primus_palus_gladius",
+    "imperium:spatha",
+    "imperium:hasta",
+    "imperium:tridens",
+    "imperium:sica",
+    "imperium:falcata",
+    "imperium:framea",
+    "imperium:seax",
+    "imperium:celtic_longsword",
+    "imperium:akinakes",
+    "imperium:khopesh",
+    "imperium:xiphos",
+    "imperium:dacian_falx"
+  ]
+}

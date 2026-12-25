@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:cod",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "imperium:garum",
+    "count": 2
+  }
+}

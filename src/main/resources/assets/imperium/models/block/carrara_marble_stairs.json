@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "imperium:block/carrara_marble",
+    "top": "imperium:block/carrara_marble",
+    "side": "imperium:block/carrara_marble"
+  }
+}

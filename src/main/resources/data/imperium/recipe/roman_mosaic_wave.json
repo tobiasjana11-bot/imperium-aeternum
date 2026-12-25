@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PLP",
+    "QPQ",
+    "PLP"
+  ],
+  "key": {
+    "P": "imperium:polished_travertine",
+    "L": "minecraft:lapis_lazuli",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "imperium:roman_mosaic_wave",
+    "count": 4
+  }
+}

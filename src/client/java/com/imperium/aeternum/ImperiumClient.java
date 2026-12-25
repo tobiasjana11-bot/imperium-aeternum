@@ -3,9 +3,11 @@ package com.imperium.aeternum;
 import com.imperium.aeternum.client.gui.CodexImperiiScreen;
 import com.imperium.aeternum.client.gui.CursusHonorumScreen;
 import com.imperium.aeternum.client.gui.ImperiumConfigScreen;
+import com.imperium.aeternum.client.render.CombatClientInit;
 import com.imperium.aeternum.client.render.FactionWarriorRenderer;
 import com.imperium.aeternum.client.render.PrimusPalusRenderer;
 import com.imperium.aeternum.client.render.WarElephantRenderer;
+import com.imperium.aeternum.living.LivingAntiquityContent;
 import com.imperium.aeternum.network.ImperiumNetworking;
 import com.imperium.aeternum.registry.ModBlocks;
 import com.imperium.aeternum.registry.ModEntities;
@@ -27,6 +29,7 @@ import java.util.HashSet;
 public class ImperiumClient implements ClientModInitializer {
     private static KeyBinding openTalentKey;
     private static KeyBinding openConfigKey;
+    private static KeyBinding cohortCommandKey;
     private static final CursusHonorumData CLIENT_DATA = new CursusHonorumData();
 
     @Override
@@ -35,12 +38,17 @@ public class ImperiumClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ANTIQUITAS_PORTAL, RenderLayer.getTranslucent());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ROMAN_BRAZIER, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.AMPHORA_BLOCK, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(LivingAntiquityContent.GRAPEVINE_TRELLIS, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(LivingAntiquityContent.OLIVE_LEAVES, RenderLayer.getCutoutMipped());
+        BlockRenderLayerMap.INSTANCE.putBlock(LivingAntiquityContent.VINTAGE_AMPHORA, RenderLayer.getCutout());
 
-        // 3D GeckoLib Boss Renderers (with Iris-compatible AutoGlowingGeoLayer!)
+        // 3D GeckoLib Boss, Lion, Quadriga & Projectile Renderers
         EntityRendererRegistry.register(ModEntities.WAR_ELEPHANT, WarElephantRenderer::new);
         EntityRendererRegistry.register(ModEntities.PRIMUS_PALUS, PrimusPalusRenderer::new);
+        CombatClientInit.registerLionRenderer(ModEntities.ARENA_LION);
+        CombatClientInit.initializeClient();
 
-        // 14 Faction Warrior & Arena Entity Renderers
+        // 13 Faction Warrior Renderers (now with visible 1.21.4 ArmorFeatureRenderer!)
         EntityRendererRegistry.register(ModEntities.ROMAN_LEGIONARY, ctx -> new FactionWarriorRenderer(ctx, "roman_legionary"));
         EntityRendererRegistry.register(ModEntities.ROMAN_CENTURION, ctx -> new FactionWarriorRenderer(ctx, "roman_centurion"));
         EntityRendererRegistry.register(ModEntities.GLADIATOR, ctx -> new FactionWarriorRenderer(ctx, "gladiator"));
@@ -54,13 +62,14 @@ public class ImperiumClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.DACIAN_FALXMAN, ctx -> new FactionWarriorRenderer(ctx, "dacian_falxman"));
         EntityRendererRegistry.register(ModEntities.REBEL_LEGIONARY, ctx -> new FactionWarriorRenderer(ctx, "rebel_legionary"));
         EntityRendererRegistry.register(ModEntities.NUMIDIAN_SKIRMISHER, ctx -> new FactionWarriorRenderer(ctx, "numidian_skirmisher"));
-        EntityRendererRegistry.register(ModEntities.ARENA_LION, ctx -> new FactionWarriorRenderer(ctx, "arena_lion"));
 
-        // Keybind [K] -> Cursus Honorum Talent Tree; [O] -> Imperium Settings GUI
+        // Keybinds: [K] -> Cursus Honorum; [O] -> Tabula Cerata Settings; [R] -> Contubernium Cohort Command
         openTalentKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.imperium.cursus_honorum", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.imperium"));
         openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.imperium.config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_O, "key.categories.imperium"));
+        cohortCommandKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.imperium.cohort_command", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.imperium"));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openTalentKey.wasPressed()) {
@@ -71,6 +80,11 @@ public class ImperiumClient implements ClientModInitializer {
             while (openConfigKey.wasPressed()) {
                 if (client.player != null) {
                     client.setScreen(new ImperiumConfigScreen(null));
+                }
+            }
+            while (cohortCommandKey.wasPressed()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(new ImperiumNetworking.CycleCohortCommandPayload(true));
                 }
             }
         });
@@ -91,6 +105,6 @@ public class ImperiumClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ImperiumNetworking.OpenCodexPayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new CodexImperiiScreen())));
 
-        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM v1.2.0 — Client renderers, Book GUI, Config GUI [O] & Talent GUI [K] registered!");
+        ImperiumMod.LOGGER.info("IMPERIUM: AETERNUM v2.0.0 — Client renderers, Nano Banana 3 GUIs, 3D Projectiles & Cohort Key [R] registered!");
     }
 }

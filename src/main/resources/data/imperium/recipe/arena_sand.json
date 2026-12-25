@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SB",
+    "BS"
+  ],
+  "key": {
+    "S": "minecraft:sand",
+    "B": "minecraft:bone_meal"
+  },
+  "result": {
+    "id": "imperium:arena_sand",
+    "count": 4
+  }
+}

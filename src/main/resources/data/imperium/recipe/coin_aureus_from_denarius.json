@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius",
+    "imperium:coin_denarius"
+  ],
+  "result": {
+    "id": "imperium:coin_aureus",
+    "count": 1
+  }
+}

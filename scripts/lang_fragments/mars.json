@@ -1,0 +1,28 @@
+{
+  "de_de": {
+    "item.imperium.quadriga_chariot": "Römischer Quadriga-Streitwagen",
+    "item.imperium.aquila_standard": "Goldener Aquila-Legionsadler",
+    "entity.imperium.quadriga": "Römische Quadriga (Streitwagen)",
+    "entity.imperium.pilum_projectile": "Geworfenes Pilum",
+    "entity.imperium.rete_projectile": "Geworfenes Gladiatoren-Netz (Rete)",
+    "message.imperium.rete_hit": "🕸️ Rete-Treffer! %s Gegner im Gladiatoren-Netz gefesselt!",
+    "message.imperium.rete_miss": "🕸️ Rete geworfen — kein Gegner im Aufprallradius.",
+    "message.imperium.aquila_rally": "🦅 SIGNIFER, AVANTI! Der Goldene Aquila stärkt die Legion!",
+    "message.imperium.elephant_tamed": "🐘 Kriegselefant gezähmt! Steige auf den 3-Sitzer-Howdah-Kampfturm auf!",
+    "message.imperium.elephant_not_owner": "🐘 Dieser Kriegselefant gehorcht als Lenker nur seinem Besitzer!",
+    "message.imperium.elephant_howdah_boarded": "🐘 %s verbündete Legionäre haben den Howdah-Kampfturm besetzt!"
+  },
+  "en_us": {
+    "item.imperium.quadriga_chariot": "Roman Quadriga Chariot",
+    "item.imperium.aquila_standard": "Golden Aquila Legionary Standard",
+    "entity.imperium.quadriga": "Roman Quadriga (Chariot)",
+    "entity.imperium.pilum_projectile": "Thrown Pilum",
+    "entity.imperium.rete_projectile": "Thrown Gladiator Net (Rete)",
+    "message.imperium.rete_hit": "🕸️ Rete Hit! Ensnared %s enemies in the Gladiator Net!",
+    "message.imperium.rete_miss": "🕸️ Rete thrown — no enemies in impact radius.",
+    "message.imperium.aquila_rally": "🦅 SIGNIFER, AVANTI! The Golden Aquila rallies the Legion!",
+    "message.imperium.elephant_tamed": "🐘 War Elephant tamed! Mount the 3-seat Howdah Battle Tower!",
+    "message.imperium.elephant_not_owner": "🐘 Only its owner may take the driver seat of this War Elephant!",
+    "message.imperium.elephant_howdah_boarded": "🐘 %s allied legionaries boarded the Howdah Battle Tower!"
+  }
+}

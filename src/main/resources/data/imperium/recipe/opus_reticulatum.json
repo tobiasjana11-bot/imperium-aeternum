@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TC",
+    "CT"
+  ],
+  "key": {
+    "T": "imperium:travertine",
+    "C": "minecraft:cobblestone"
+  },
+  "result": {
+    "id": "imperium:opus_reticulatum",
+    "count": 4
+  }
+}

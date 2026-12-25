@@ -1,0 +1,42 @@
+{
+  "parent": "imperium:item/parthian_bow",
+  "textures": {
+    "layer0": "imperium:item/parthian_bow"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        28
+      ],
+      "translation": [
+        1.13,
+        2.88,
+        0.7299999999999999
+      ],
+      "scale": [
+        0.728,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -28
+      ],
+      "translation": [
+        1.13,
+        2.88,
+        0.7299999999999999
+      ],
+      "scale": [
+        0.728,
+        0.7,
+        0.7
+      ]
+    }
+  }
+}

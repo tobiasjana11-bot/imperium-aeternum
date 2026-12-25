@@ -441,6 +441,7 @@ section {
 
 .tag-hostile { background: rgba(184, 40, 44, 0.24); color: #ff8e91; }
 .tag-ally { background: rgba(70, 184, 116, 0.2); color: #7ef2aa; }
+.tag-neutral { background: rgba(229, 184, 75, 0.16); color: var(--gold-bright); border: 1px solid rgba(229, 184, 75, 0.35); }
 
 .card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 
@@ -586,6 +587,292 @@ section {
 
 .cmd-box code { color: var(--gold-bright); font-size: 0.86rem; }
 
+/* v2.0.0 Interactive Before/After Iris LabPBR Comparison Slider */
+.shader-compare-wrap {
+  margin-bottom: 1.6rem;
+}
+
+.shader-compare {
+  --split: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  background: #0c0a08;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.shader-compare:has(.shader-overlay-range:focus-visible) {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+
+.shader-compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.shader-img-after {
+  z-index: 2;
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.shader-corner-badge {
+  position: absolute;
+  top: 1rem;
+  z-index: 3;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(12, 10, 8, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  pointer-events: none;
+}
+
+.shader-corner-badge.before {
+  left: 1rem;
+  color: #dfd6c7;
+}
+
+.shader-corner-badge.after {
+  right: 1rem;
+  color: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(229, 184, 75, 0.25);
+}
+
+.shader-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  z-index: 3;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold), var(--gold-bright));
+  box-shadow: 0 0 16px rgba(229, 184, 75, 0.75);
+  pointer-events: none;
+}
+
+.shader-medallion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a173e 0%, #2a1026 70%);
+  border: 2.5px solid var(--gold-bright);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65), 0 0 18px rgba(229, 184, 75, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 800;
+  color: var(--gold-bright);
+  line-height: 1.05;
+}
+
+.shader-medallion span {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+}
+
+.shader-medallion small {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.shader-overlay-range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.shader-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* v2.0.0 Key Art Showcase Grids, Foedus Scale & Keycaps */
+.showcase-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.6rem;
+}
+
+.showcase-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+.showcase-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.showcase-figure figcaption {
+  padding: 0.85rem 1.1rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.showcase-figure figcaption strong {
+  color: var(--gold-bright);
+}
+
+.foedus-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
+  margin: 1.2rem 0 1.5rem;
+}
+
+.foedus-tier {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+}
+
+.foedus-tier.hostis { border-top-color: #d62828; }
+.foedus-tier.suspectus { border-top-color: #f77f00; }
+.foedus-tier.peregrinus { border-top-color: #b9ae9d; }
+.foedus-tier.hospes { border-top-color: #46b874; }
+.foedus-tier.socius { border-top-color: var(--gold-bright); background: linear-gradient(180deg, rgba(229, 184, 75, 0.14), var(--surface-elevated)); }
+
+.foedus-tier strong {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.foedus-tier span {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--gold-bright);
+  margin-bottom: 0.25rem;
+}
+
+.foedus-tier p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  background: #241c14;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 0 rgba(229, 184, 75, 0.35);
+}
+
+/* v2.0.0 Pompeii Frescoes & Mosaic Museum Gallery */
+.museum-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.museum-grid-square {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.museum-card {
+  background: linear-gradient(180deg, #1b1410 0%, #120e0b 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+.fresco-frame {
+  position: relative;
+  padding: 8px;
+  background: linear-gradient(135deg, #5a201d 0%, #2a1026 50%, #4d3513 100%);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px rgba(12, 10, 8, 0.85), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.fresco-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.museum-plaque {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.museum-plaque h3 {
+  font-size: 1.04rem;
+  margin: 0 0 0.2rem;
+  color: var(--gold-bright);
+}
+
+.museum-plaque small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* Dialog (Modern Web Guidance light-dismiss) */
 dialog {
   background: var(--surface);
@@ -616,7 +903,8 @@ footer {
   gap: 1rem;
 }
 
-@media (max-width: 900px) {
-  .viewer-grid, .arena-layout, .talent-branches { grid-template-columns: 1fr; }
+@media (max-width: 960px) {
+  .viewer-grid, .arena-layout, .talent-branches, .showcase-duo { grid-template-columns: 1fr; }
+  .foedus-scale { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
   .nav-links { display: none; }
 }

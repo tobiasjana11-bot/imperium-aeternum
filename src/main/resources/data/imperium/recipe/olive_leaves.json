@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:leaves",
+    "minecraft:wheat_seeds",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "imperium:olive_leaves",
+    "count": 2
+  }
+}

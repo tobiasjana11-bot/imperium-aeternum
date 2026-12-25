@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "olives=0": {
+      "model": "imperium:block/olive_leaves"
+    },
+    "olives=1": {
+      "model": "imperium:block/olive_leaves_flowering"
+    },
+    "olives=2": {
+      "model": "imperium:block/olive_leaves_ripe"
+    }
+  }
+}

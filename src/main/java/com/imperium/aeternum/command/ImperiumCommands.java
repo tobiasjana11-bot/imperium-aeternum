@@ -1,6 +1,11 @@
 package com.imperium.aeternum.command;
 
 import com.imperium.aeternum.arena.AmphitheaterGenerator;
+import com.imperium.aeternum.diplomacy.CohortManager;
+import com.imperium.aeternum.diplomacy.DiplomacyData;
+import com.imperium.aeternum.diplomacy.DiplomacyManager;
+import com.imperium.aeternum.diplomacy.ReputationTier;
+import com.imperium.aeternum.entity.Faction;
 import com.imperium.aeternum.talent.CursusHonorumData;
 import com.imperium.aeternum.talent.TalentManager;
 import com.imperium.aeternum.world.ImperiumDimension;
@@ -41,7 +46,34 @@ public final class ImperiumCommands {
                                 .executes(ctx -> {
                                     ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
                                     CursusHonorumData data = TalentManager.get(player);
-                                    player.sendMessage(Text.literal("🏛️ Rang: " + data.getRank().title + " | Gloria: " + data.getGloria() + " | Talentpunkte: " + data.getAvailablePoints()).formatted(Formatting.GOLD), false);
+                                    player.sendMessage(Text.literal("🏛️ Rang: " + data.getRank().title + " | Gloria: " + data.getGloria() + " | Talentpunkte: " + data.getAvailablePoints() + " | Max. Kohorte: " + CohortManager.getMaxCohortSize(player)).formatted(Formatting.GOLD), false);
+                                    return 1;
+                                }))
+                        .then(CommandManager.literal("reputation")
+                                .executes(ctx -> {
+                                    ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                                    DiplomacyData dip = DiplomacyManager.get(player);
+                                    player.sendMessage(Text.literal("⚖️ FOEDUS & FAMA — Diplomatischer Ruf:").formatted(Formatting.GOLD, Formatting.BOLD), false);
+                                    for (Faction f : Faction.values()) {
+                                        if (f.isAlwaysHostileArena()) continue;
+                                        int rep = dip.getReputation(f);
+                                        ReputationTier tier = dip.getTier(f);
+                                        Formatting col = tier.isHostile() ? Formatting.RED : (tier.isAllied() ? Formatting.GREEN : Formatting.YELLOW);
+                                        player.sendMessage(Text.literal(" • " + f.displayName + ": " + tier.displayName + " (" + rep + ")").formatted(col), false);
+                                    }
+                                    return 1;
+                                }))
+                        .then(CommandManager.literal("cohort")
+                                .executes(ctx -> {
+                                    ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                                    CohortManager.cycleCommand(player);
+                                    return 1;
+                                }))
+                        .then(CommandManager.literal("reset_talents")
+                                .executes(ctx -> {
+                                    ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                                    TalentManager.resetTalents(player);
+                                    player.sendMessage(Text.literal("🔄 Alle Talentpunkte im Cursus Honorum wurden zurückgesetzt!").formatted(Formatting.GREEN), false);
                                     return 1;
                                 }))
                         .then(CommandManager.literal("factions")

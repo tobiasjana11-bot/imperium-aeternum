@@ -146,4 +146,41 @@ public class CursusHonorumData {
         if (hasTalent(TalentNode.ARENAE_NET_MASTER)) aspd += 0.10;
         return aspd;
     }
+
+    public double getBonusBlockBreakSpeedRatio() {
+        double breakSpd = 0;
+        if (hasTalent(TalentNode.IMPERII_ARCHITECT)) breakSpd += 0.20;
+        return breakSpd;
+    }
+
+    public double getBonusLuck() {
+        double luck = 0;
+        if (hasTalent(TalentNode.IMPERII_DENARIUS_BLESSING)) luck += 1.0;
+        if (hasTalent(TalentNode.IMPERII_SENATE_FAVOR)) luck += 1.0;
+        return luck;
+    }
+
+    public double getBonusKnockbackResistance() {
+        double kb = 0;
+        if (hasTalent(TalentNode.MARTIS_TESTUDO_WALL)) kb += 0.35;
+        return kb;
+    }
+
+    public float getBonusCoinChance() {
+        if (!hasTalent(TalentNode.IMPERII_DENARIUS_BLESSING)) return 0.0f;
+        return hasTalent(TalentNode.IMPERII_SENATE_FAVOR) ? 0.60f : 0.45f;
+    }
+
+    /**
+     * Refunds all spent talent points and clears unlocked nodes while preserving Gloria XP and RomanRank.
+     *
+     * @return number of refunded talent points
+     */
+    public int resetTalents() {
+        int refunded = this.spentPoints;
+        this.unlockedTalents.clear();
+        this.spentPoints = 0;
+        return refunded;
+    }
 }
+

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM"
+  ],
+  "key": {
+    "M": "imperium:carrara_marble"
+  },
+  "result": {
+    "id": "imperium:carrara_marble_slab",
+    "count": 6
+  }
+}

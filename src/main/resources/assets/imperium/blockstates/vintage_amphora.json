@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "sealed=false,vintage_stage=0": {
+      "model": "imperium:block/vintage_amphora"
+    },
+    "sealed=false,vintage_stage=1": {
+      "model": "imperium:block/vintage_amphora"
+    },
+    "sealed=false,vintage_stage=2": {
+      "model": "imperium:block/vintage_amphora"
+    },
+    "sealed=false,vintage_stage=3": {
+      "model": "imperium:block/vintage_amphora"
+    },
+    "sealed=true,vintage_stage=0": {
+      "model": "imperium:block/vintage_amphora"
+    },
+    "sealed=true,vintage_stage=1": {
+      "model": "imperium:block/vintage_amphora_sealed"
+    },
+    "sealed=true,vintage_stage=2": {
+      "model": "imperium:block/vintage_amphora_sealed"
+    },
+    "sealed=true,vintage_stage=3": {
+      "model": "imperium:block/vintage_amphora_sealed"
+    }
+  }
+}

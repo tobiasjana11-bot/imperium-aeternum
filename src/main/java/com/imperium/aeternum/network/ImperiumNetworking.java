@@ -66,17 +66,32 @@ public final class ImperiumNetworking {
         public Id<? extends CustomPayload> getId() { return ID; }
     }
 
+    public record CycleCohortCommandPayload(boolean cycle) implements CustomPayload {
+        public static final Id<CycleCohortCommandPayload> ID = new Id<>(ImperiumMod.id("cycle_cohort_cmd"));
+        public static final PacketCodec<RegistryByteBuf, CycleCohortCommandPayload> CODEC = PacketCodec.tuple(
+                PacketCodecs.BOOLEAN, CycleCohortCommandPayload::cycle,
+                CycleCohortCommandPayload::new
+        );
+
+        @Override
+        public Id<? extends CustomPayload> getId() { return ID; }
+    }
+
     public static void registerPayloads() {
         PayloadTypeRegistry.playS2C().register(SyncTalentPayload.ID, SyncTalentPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(OpenCodexPayload.ID, OpenCodexPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(UnlockTalentPayload.ID, UnlockTalentPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(RequestSyncPayload.ID, RequestSyncPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(CycleCohortCommandPayload.ID, CycleCohortCommandPayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(UnlockTalentPayload.ID, (payload, context) ->
                 context.server().execute(() -> TalentManager.tryUnlock(context.player(), payload.talentId())));
 
         ServerPlayNetworking.registerGlobalReceiver(RequestSyncPayload.ID, (payload, context) ->
                 context.server().execute(() -> syncTalentData(context.player(), payload.openGui())));
+
+        ServerPlayNetworking.registerGlobalReceiver(CycleCohortCommandPayload.ID, (payload, context) ->
+                context.server().execute(() -> com.imperium.aeternum.diplomacy.CohortManager.cycleCommand(context.player())));
     }
 
     public static void syncTalentData(ServerPlayerEntity player, boolean openGui) {

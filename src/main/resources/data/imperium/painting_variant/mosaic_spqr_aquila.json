@@ -1,0 +1,13 @@
+{
+  "asset_id": "imperium:mosaic_spqr_aquila",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "translate": "painting.imperium.mosaic_spqr_aquila.title",
+    "color": "gold"
+  },
+  "author": {
+    "translate": "painting.imperium.mosaic_spqr_aquila.author",
+    "color": "gray"
+  }
+}

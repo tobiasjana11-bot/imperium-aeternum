@@ -1,0 +1,13 @@
+{
+  "asset_id": "imperium:fresco_caesar_rubicon",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "translate": "painting.imperium.fresco_caesar_rubicon.title",
+    "color": "gold"
+  },
+  "author": {
+    "translate": "painting.imperium.fresco_caesar_rubicon.author",
+    "color": "gray"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "asset_name": "gold_darker",
+  "description": {
+    "color": "#F0B93A",
+    "translate": "trim_material.imperium.orichalcum"
+  },
+  "ingredient": "imperium:orichalcum_ingot"
+}
